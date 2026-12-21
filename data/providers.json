@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-16",
+  "updatedAt": "2026-12-22",
   "providers": [
     {
       "id": "openai",
@@ -169,11 +169,14 @@
           "baseURL": "https://api.anthropic.com",
           "billing": "payg",
           "default": true,
-          "path": "/v1/messages"
+          "path": "/v1/messages",
+          "headers": {
+            "anthropic-version": "2023-06-01"
+          }
         }
       ],
       "probe": {
-        "modelsUrl": "/models",
+        "modelsUrl": "/v1/models",
         "method": "GET"
       },
       "externalIds": {
@@ -1557,7 +1560,10 @@
           "baseURL": "https://openrouter.ai/api/v1",
           "path": "/messages",
           "billing": "payg",
-          "note": "官方 Anthropic Messages 接入面；Authorization: Bearer 鉴权，与 Chat 面同一把 Key。"
+          "note": "官方 Anthropic Messages 接入面；Authorization: Bearer 鉴权，与 Chat 面同一把 Key。",
+          "headers": {
+            "anthropic-version": "2023-06-01"
+          }
         }
       ],
       "probe": {
@@ -1916,48 +1922,6 @@
       "externalIds": {
         "omniroute": "cloudflare-ai"
       },
-      "formFields": [
-        {
-          "key": "apiToken",
-          "label": "API Token",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "建议创建仅具备 Workers AI 权限的 Token"
-        },
-        {
-          "key": "accountId",
-          "label": "Account ID",
-          "type": "text",
-          "group": "endpoint",
-          "required": true,
-          "placeholder": "32 位账户 ID",
-          "help": "Cloudflare 仪表盘右侧可复制"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -2276,60 +2240,6 @@
       "aliases": [
         "agnes-cn"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "endpoint",
-          "label": "接入方式",
-          "type": "select",
-          "group": "endpoint",
-          "required": true,
-          "default": "default",
-          "options": [
-            {
-              "label": "默认端点",
-              "value": "default",
-              "description": "https://apihub.agnes-ai.com/v1/chat/completions"
-            },
-            {
-              "label": "Agnes AI 中国站",
-              "value": "cn",
-              "description": "https://api.agnes-ai.cn/v1/chat/completions"
-            }
-          ],
-          "help": "不同套餐使用不同端点；选错端点会出现 401，即使 Key 本身有效"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -2532,39 +2442,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -2636,39 +2513,6 @@
         "omniroute",
         "api-key",
         "imported"
-      ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
       ],
       "verifiedAt": "2026-11-16"
     },
@@ -2742,39 +2586,6 @@
         "omniroute",
         "api-key",
         "imported"
-      ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
       ],
       "verifiedAt": "2026-11-16"
     },
@@ -2981,39 +2792,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -3087,39 +2865,6 @@
         "omniroute",
         "api-key",
         "imported"
-      ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
       ],
       "verifiedAt": "2026-11-16"
     },
@@ -3260,39 +3005,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -3430,39 +3142,6 @@
         "omniroute",
         "api-key",
         "imported"
-      ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
       ],
       "verifiedAt": "2026-11-16"
     },
@@ -3671,39 +3350,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -3843,39 +3489,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -3952,39 +3565,6 @@
         "omniroute",
         "api-key",
         "imported"
-      ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
       ],
       "verifiedAt": "2026-11-16"
     },
@@ -4125,39 +3705,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -4232,39 +3779,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -4338,39 +3852,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -4443,39 +3924,6 @@
         "omniroute",
         "api-key",
         "imported"
-      ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
       ],
       "verifiedAt": "2026-11-16"
     },
@@ -4617,39 +4065,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -4788,39 +4203,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -4891,39 +4273,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -4992,39 +4341,6 @@
         "omniroute",
         "api-key",
         "imported"
-      ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
       ],
       "verifiedAt": "2026-11-16"
     },
@@ -5231,39 +4547,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -5331,39 +4614,6 @@
         "omniroute",
         "api-key",
         "imported"
-      ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
       ],
       "verifiedAt": "2026-11-16"
     },
@@ -5499,39 +4749,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -5605,39 +4822,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -5709,39 +4893,6 @@
         "omniroute",
         "api-key",
         "imported"
-      ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
       ],
       "verifiedAt": "2026-11-16"
     },
@@ -5816,39 +4967,6 @@
         "api-key",
         "imported"
       ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
-      ],
       "verifiedAt": "2026-11-16"
     },
     {
@@ -5916,39 +5034,6 @@
         "omniroute",
         "api-key",
         "imported"
-      ],
-      "formFields": [
-        {
-          "key": "apiKey",
-          "label": "API Key",
-          "type": "password",
-          "group": "auth",
-          "required": true,
-          "secret": true,
-          "help": "只写入本地配置或系统密钥库，不要提交到仓库或日志。"
-        },
-        {
-          "key": "model",
-          "label": "默认模型",
-          "type": "text",
-          "group": "model",
-          "required": false,
-          "placeholder": "模型 ID（留空则由服务端决定）",
-          "help": "只影响默认值，配置页可让用户在会话里切换"
-        },
-        {
-          "key": "timeout",
-          "label": "请求超时（秒）",
-          "type": "number",
-          "group": "advanced",
-          "required": false,
-          "default": 60,
-          "advanced": true,
-          "validate": {
-            "min": 5,
-            "max": 600
-          }
-        }
       ],
       "verifiedAt": "2026-11-16"
     },
@@ -6211,7 +5296,10 @@
           "protocol": "anthropic-messages",
           "baseURL": "https://api.nano-gpt.com/api/v1",
           "path": "/messages",
-          "billing": "payg"
+          "billing": "payg",
+          "headers": {
+            "anthropic-version": "2023-06-01"
+          }
         }
       ],
       "probe": {
@@ -6748,7 +5836,10 @@
           "auth": {
             "scheme": "bearer"
           },
-          "note": "Anthropic 形态路径识别 x-api-key 头；OpenAI 形态走 Bearer。"
+          "note": "Anthropic 形态路径识别 x-api-key 头；OpenAI 形态走 Bearer。",
+          "headers": {
+            "anthropic-version": "2023-06-01"
+          }
         }
       ],
       "risk": {
@@ -8205,7 +7296,10 @@
           "auth": {
             "scheme": "bearer"
           },
-          "note": "官方支持 x-api-key 或 Authorization: Bearer 两种鉴权形式；Anthropic SDK 指向该 baseURL 即可。"
+          "note": "官方支持 x-api-key 或 Authorization: Bearer 两种鉴权形式；Anthropic SDK 指向该 baseURL 即可。",
+          "headers": {
+            "anthropic-version": "2023-06-01"
+          }
         }
       ],
       "risk": {
@@ -8710,7 +7804,7 @@
       "name": "SGLang",
       "kind": "local",
       "category": "local",
-      "authType": "none",
+      "authType": "bearer",
       "baseURL": "http://localhost:30000/v1",
       "baseURLEditable": true,
       "docs": "https://docs.sglang.io/docs/basic_usage/openai_api_completions",
@@ -8744,10 +7838,11 @@
         {
           "key": "apiKey",
           "label": "API Key（可选）",
-          "type": "text",
+          "type": "password",
           "group": "auth",
           "required": false,
-          "help": "仅当服务端启用 --api-key 时填；否则留空"
+          "help": "仅当服务端启用 --api-key 时填；否则留空",
+          "secret": true
         }
       ],
       "notes": [
@@ -8755,8 +7850,8 @@
         "模型加载、张量并行、上下文长度都在启动参数里，不在 API 层。"
       ],
       "auth": {
-        "mode": "none",
-        "scheme": "none"
+        "mode": "api-key",
+        "scheme": "bearer"
       },
       "billing": {
         "mode": "free",
@@ -9038,7 +8133,10 @@
           "protocol": "anthropic-messages",
           "baseURL": "https://aigw.portkey.ai",
           "path": "/v1/messages",
-          "billing": "payg"
+          "billing": "payg",
+          "headers": {
+            "anthropic-version": "2023-06-01"
+          }
         }
       ],
       "tags": [
@@ -9136,7 +8234,10 @@
           "protocol": "anthropic-messages",
           "baseURL": "https://router.requesty.ai/anthropic",
           "path": "/v1/messages",
-          "billing": "payg"
+          "billing": "payg",
+          "headers": {
+            "anthropic-version": "2023-06-01"
+          }
         }
       ],
       "tags": [

@@ -20,16 +20,17 @@ description: "从公开的 LLM Provider 注册表生成可运行的模型 Key / 
 | tiers.json | `https://lawson2019.github.io/llm-provider-kit/data/tiers.json` | `https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/data/tiers.json` |
 | 本 Skill | `https://lawson2019.github.io/llm-provider-kit/skills/llm-provider-kit/SKILL.md` | `https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/skills/llm-provider-kit/SKILL.md` |
 
-先下载到临时目录，再把快照路径传给生成器的 `--data`：
+**读取数据不需要 clone 仓库**，有两条路线：
+
+- **无 clone（推荐）**：直接按第 3、4 节用 AI 编程助手读上面的公开 URL，自己生成配置界面；不需要运行脚手架。
+- **用仓库自带脚手架**：先 `git clone https://github.com/lawson2019/llm-provider-kit.git`，在仓库根目录执行第 5.1 节的命令。`npx skills add` 只安装 skill 目录，不包含仓库根的 `scripts/`、`src/` 与 `assets/`，因此 wrapper 不能脱离克隆单独运行。
+
+脚手架需要外部数据快照时，可先下载到临时目录再传 `--data`：
 
 ```bash
 mkdir -p /tmp/llm-providers
 curl -fsSL https://lawson2019.github.io/llm-provider-kit/data/providers.json -o /tmp/llm-providers/providers.json
 curl -fsSL https://lawson2019.github.io/llm-provider-kit/data/tiers.json    -o /tmp/llm-providers/tiers.json
-
-node skills/llm-provider-kit/scripts/scaffold.mjs \
-  --data /tmp/llm-providers/providers.json \
-  --tier starter --stack react --out ../my-key-page
 ```
 
 **回退方案**：如果公开 URL 不可达，且当前环境能访问本仓库，直接用仓库内 `data/providers.json`（不传 `--data` 即可）。`--data` 指向的目录下若存在同名 `tiers.json` 会一并使用；否则回退到仓库内置分层。
@@ -38,7 +39,7 @@ node skills/llm-provider-kit/scripts/scaffold.mjs \
 
 ## 2. 技术栈决策表
 
-先确认项目技术栈，再选 `--stack`。生成器只产出最小可运行实现，视觉样式可后续替换。
+先确认项目技术栈，再选 `--stack`。**生成器只产出最小可运行表单**（Provider 搜索/选择、注册表字段、接入点切换、请求预览与 `?provider=` 深链），视觉样式可后续替换；第 5.4 节的快速运行配置、模型拉取、自定义模型、图标开关，以及 manifest 提示词中的三种范围切换，需要由 AI 按第 3、4 节在生成产物上补全（或直接体验在线 Demo）。
 
 | 项目技术栈 | `--stack` | 产物结构 | 启动入口 | 注意事项 |
 |---|---|---|---|---|
@@ -142,7 +143,7 @@ options: [
 
 ### 5.1 命令
 
-在仓库根目录（或从 skill 目录调用 wrapper）执行：
+**需要已克隆仓库**，在仓库根目录执行（或从克隆后的 skill 目录调用 wrapper）：
 
 ```bash
 # 五选一：react / vue / svelte / vanilla / html
@@ -186,7 +187,8 @@ node skills/llm-provider-kit/scripts/scaffold.mjs \
 3. 多接入面 Provider 出现接入方式选择器，切换后请求头 / 地址随之变化；
 4. 预览显示 `requestURL`、`headers`、`query`、`missing`、`warnings`，密钥已脱敏；
 5. 必填项为空时 `missing` 有对应 key；
-6. 本地仓库根目录跑 `npm run validate`、`npm run test:all`、`npm run build:demo` 均通过。
+6. 本地仓库根目录跑 `npm run validate`、`npm run test:all`、`npm run build:demo` 均通过；
+7. 若验收要求包含范围切换、模型拉取、自定义模型或图标开关，不要只交脚手架原始产物——按第 5.4 节补全后再验收。
 
 ### 5.4 运行时简单配置（可选但推荐）
 
