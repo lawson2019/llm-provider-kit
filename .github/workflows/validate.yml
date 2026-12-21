@@ -27,12 +27,14 @@ jobs:
       - name: Build demo
         run: node scripts/build-demo.mjs
 
-      - name: Check demo is in sync (pull requests)
-        if: github.event_name == 'pull_request'
+      - name: Check demo is in sync
         run: git diff --exit-code demo/index.html
 
       - name: Scaffold tiers regression
         run: npm run test:scaffold
+
+      - name: npm pack smoke test
+        run: npm pack --dry-run
 
       - name: CLI smoke test
         run: |
