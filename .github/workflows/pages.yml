@@ -23,6 +23,11 @@ jobs:
         with:
           node-version: 20
 
+      - name: Validate before publish
+        run: |
+          node bin/cli.mjs validate
+          npm test
+
       - name: Build single-file demo
         run: node scripts/build-demo.mjs
 
@@ -30,15 +35,13 @@ jobs:
         run: |
           mkdir -p _site/data _site/skills/llm-provider-kit _site/schemas
           cp demo/index.html _site/index.html
-          cp demo/demo-intro.gif _site/demo-intro.gif
-          cp docs/preview.svg _site/preview.svg
           cp docs/x-card.png _site/x-card.png
           cp manifest.json llms.txt _site/
           cp schemas/provider.schema.json _site/schemas/provider.schema.json
           cp data/providers.json data/tiers.json _site/data/
           cp skills/llm-provider-kit/SKILL.md _site/skills/llm-provider-kit/SKILL.md
           if [ -f skills/llm-provider-kit/reference.md ]; then cp skills/llm-provider-kit/reference.md _site/skills/llm-provider-kit/reference.md; fi
-          if [ -f skills/llm-provider-kit/examples/example-prompt.md ]; then mkdir -p _site/skills/llm-provider-kit/examples && cp skills/llm-provider-kit/examples/example-prompt.md _site/skills/llm-provider-kit/examples/example-prompt.md; fi
+          if [ -f skills/llm-provider-kit/examples/README.md ]; then mkdir -p _site/skills/llm-provider-kit/examples && cp skills/llm-provider-kit/examples/README.md _site/skills/llm-provider-kit/examples/README.md; fi
           printf 'User-agent: *\nAllow: /\n' > _site/robots.txt
 
       - name: Publish to gh-pages
