@@ -7,8 +7,8 @@
 仓库还没有发布 npm 包时，可以直接引用源码，或先打包成本地 tgz：
 
 ```bash
-npm pack                       # 生成 llm-provider-kit-0.5.0.tgz
-npm install ./llm-provider-kit-0.5.0.tgz
+npm pack                       # 生成 llm-provider-kit-0.7.0.tgz
+npm install ./llm-provider-kit-0.7.0.tgz
 ```
 
 ```js
@@ -175,7 +175,7 @@ if (warning) renderBanner(warning); // 配置页顶部展示
 
 API Key 网关还要额外处理：
 
-- `endpoint.auth`：同一 Provider 的不同接入面可能用不同 header（例如 `agentrouter` 的 Anthropic 面 `x-api-key`、OpenAI 面 `bearer`），缺省时继承 Provider 级 `auth`；
+- `endpoint.auth`：同一 Provider 的不同接入面可能用不同 header（例如 `xiaomi-mimo` 的 Anthropic 面用 `api-key`、OpenAI 面用 `bearer`），缺省时继承 Provider 级 `auth`；
 - `endpoint.headers`：Anthropic 兼容面通常需要 `anthropic-version`；
 - `runtime.forceStream` / `strictChatHistory` / `bodyStringReplacements`：如果数据里声明了这些硬契约，必须在请求层执行。
 

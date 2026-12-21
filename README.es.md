@@ -50,7 +50,9 @@ Vas a añadir una interfaz de configuración de proveedores de LLM a mi proyecto
 
 ## Qué obtienes
 
-La interfaz generada admite cinco stacks — **React · Vue · Svelte · vanilla JS · HTML estático** — e incluye:
+> Nota: el conjunto completo de funciones de abajo es lo que **genera tu asistente de IA a partir del prompt anterior**. Las plantillas `scaffold` incluidas son un **formulario mínimo** (búsqueda/selección de proveedor, campos del registro, selección de endpoint, vista previa y enlace `?provider=`) como punto de partida local; pide a tu asistente que añada los tres modos de alcance, el listado de modelos, los modelos personalizados y el interruptor de iconos, o prueba la demo en vivo.
+
+La interfaz generada a partir del prompt admite cinco stacks — **React · Vue · Svelte · vanilla JS · HTML estático** — e incluye:
 
 - **Configuración rápida**: Base URL, API Key, Model ID, listado de modelos, modelos personalizados e interruptor de iconos.
 - **Niveles**: Starter (12), Mainstream (37) y Full (los 108).
@@ -74,4 +76,4 @@ La interfaz generada admite cinco stacks — **React · Vue · Svelte · vanilla
 
 ## Licencia
 
-MIT. Los nombres de marca y los logotipos pertenecen a sus respectivos propietarios.
+MIT. Las licencias de iconos de terceros y las marcas están en [NOTICE](NOTICE).

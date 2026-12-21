@@ -52,4 +52,6 @@
 
 ## 许可
 
-图标代码与组织方式遵循 Lobe Icons 项目的许可；**品牌名称、Logo、商标归各自所有者**，本仓库仅作引用与识别用途。
+- Lobe Icons（<https://github.com/lobehub/lobe-icons>）采用 **MIT License**（Copyright © 2023 LobeHub）；`data/icon-embeds.json` 中缓存的静态 SVG 同属该许可，完整许可证文本与署名见仓库根目录 [`NOTICE`](../../NOTICE)。
+- `icon.source: "favicon"` 的图标仅通过 `icon.horse` 引用厂商官网 favicon，本仓库不重新分发其文件。
+- **品牌名称、Logo、商标归各自所有者**，本仓库仅作引用与识别用途；如厂商要求下架，请提 Issue。

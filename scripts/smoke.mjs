@@ -12,7 +12,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { loadRegistry } from '../src/node.mjs';
+import { loadRegistry, validateAll } from '../src/node.mjs';
 import { buildRequestConfig, resolveEndpoint } from '../src/fields.mjs';
 import { getQuotaWarning } from '../src/registry.mjs';
 
@@ -189,5 +189,33 @@ assert.equal(manifest.fallbacks.agents, undefined, 'manifest 不应再有运行�
 assert.ok(llms.includes(`${registry.providers.length} providers`), 'llms.txt Provider 计数');
 assert.ok(llms.includes(`${endpointCount} endpoints`), 'llms.txt 接入点计数');
 assert.ok(!llms.includes('agents.json'), 'llms.txt 不应再指向运行时清单');
+
+// 12) 公开 JSON Schema 严格校验必须为 0 错误（不允许遗留未知字段）
+const validation = await validateAll();
+assert.equal(validation.schema.errors.length, 0, `JSON Schema 校验失败：${JSON.stringify(validation.schema.errors.slice(0, 3))}`);
+
+// 13) Anthropic modelsUrl 与 endpoint 的版本前缀保持一致
+assert.equal(registry.getProvider('anthropic').probe.modelsUrl, '/v1/models');
+
+// 14) 所有 anthropic-messages 接入面都必须携带 anthropic-version
+for (const provider of registry.providers) {
+  for (const endpoint of provider.endpoints) {
+    if (endpoint.protocol !== 'anthropic-messages') continue;
+    const headers = { ...(provider.auth?.extraHeaders ?? {}), ...(endpoint.headers ?? {}) };
+    assert.ok(headers['anthropic-version'], `${provider.id}/${endpoint.id} 缺少 anthropic-version`);
+  }
+}
+
+// 15) 任何 password 字段都必须标 secret，避免被提示词/复制内容带出
+for (const provider of registry.providers) {
+  for (const field of provider.fields) {
+    if (field.type === 'password') {
+      assert.equal(field.secret, true, `${provider.id}.${field.key} 是 password 但未标 secret`);
+    }
+  }
+}
+const sglangKey = registry.getProvider('sglang').fields.find((field) => field.key === 'apiKey');
+assert.equal(sglangKey.secret, true, 'SGLang apiKey 必须标记 secret');
+assert.equal(sglangKey.type, 'password', 'SGLang apiKey 必须是 password 类型');
 
 console.log(`smoke ok: ${registry.providers.length} providers / ${imported.length} imported`);

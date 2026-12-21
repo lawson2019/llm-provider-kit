@@ -14,8 +14,14 @@
       "types": "./types/index.d.ts",
       "import": "./src/index.mjs"
     },
-    "./node": "./src/node.mjs",
-    "./schema": "./schemas/provider.schema.json",
+    "./node": {
+      "types": "./types/node.d.ts",
+      "import": "./src/node.mjs"
+    },
+    "./schema": {
+      "types": "./types/schema.d.ts",
+      "default": "./schemas/provider.schema.json"
+    },
     "./data/providers.json": "./data/providers.json",
     "./data/tiers.json": "./data/tiers.json"
   },
@@ -33,7 +39,10 @@
     "LICENSE",
     "scripts",
     "skills",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "manifest.json",
+    "llms.txt",
+    "NOTICE"
   ],
   "scripts": {
     "validate": "node bin/cli.mjs validate",

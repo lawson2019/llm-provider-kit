@@ -2,6 +2,19 @@
 
 ## 0.7.0
 
+### Fixed（2026-12-22 独立评审修复）
+
+- **数据契约**：删除 27 条 Provider 上 Schema 不允许的遗留 `formFields`；`validateAll()` 现在按 `schemas/provider.schema.json` 做严格校验（未知字段会报错，不再静默通过）。
+- **SGLang**：可选 `apiKey` 改为 `password` 且标记 `secret: true`，`auth` 对齐 vLLM（`api-key` / `bearer`）。
+- **Anthropic**：`probe.modelsUrl` 修正为 `/v1/models`；为 6 个 `anthropic-messages` 接入面补齐 `anthropic-version: 2023-06-01`。
+- **Demo 安全**：复制 AI 提示词同时按 `secret`、`password` 类型与键名正则过滤（含 `accessKeyId`、`sessionToken`），测试覆盖全部 108 条 Provider。
+- **Demo 视觉与交互**：修复深色主题未选中分段按钮 1:1 对比度；浅色强调色与次级灰提升到 WCAG AA；`theme-color` 随主题切换；支持 `prefers-reduced-motion`；表单控件补 `label for`；自定义 Provider 弹窗增加焦点圈定、Esc 关闭与焦点归还；空搜索结果不再显示上一个 Provider。
+- **Demo 模型拉取**：失败提示按鉴权失败、404、其他 HTTP 状态、网络/CORS、非 JSON、空列表、超时分别说明。
+- **图标许可**：新增 `NOTICE`（Lobe Icons MIT 全文与品牌商标声明），清理 `icon-embeds.json` 中多余的 `codestral`，Demo 页脚与图标说明补署名。
+- **脚手架**：HTML 内联 JSON 转义 `<`；README、SKILL、llms.txt 如实标注 `scaffold` 只是最小表单，完整运行时面板由 AI 按提示词生成。
+- **发布卫生**：`package.json` 的 `files` 补 `manifest.json`、`llms.txt`、`NOTICE`，补 `./node` 与 `./schema` 的 `types`；CLI 与 Skill 脚本加可执行权限；Pages 移除未引用的 `demo-intro.gif` / `preview.svg`，修复 `examples/README.md` 发布路径；`validate` 工作流在 `main` 推送时也校验 Demo 同步并新增 `npm pack --dry-run`。
+- **文档**：`docs/integration.md` 版本号与示例 Provider 更新；`docs/platforms.md` 标明为历史快照。
+
 ### Changed
 
 - **收敛为 Provider-only（breaking）**：注销第二数据域（运行时清单），Demo 移除对应页签、统计、详情与深链；`src/`、`bin/`、`types/`、`scripts/` 只保留 Provider 读取、校验与导出路径。

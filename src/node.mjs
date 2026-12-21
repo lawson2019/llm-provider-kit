@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 import { validateRegistry } from './schema.mjs';
+import { validateAgainstSchema } from './json-schema.mjs';
 import { createRegistry } from './registry.mjs';
 
 export const REPO_ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -32,10 +33,19 @@ export async function loadRegistry(rootDir = REPO_ROOT) {
 export async function validateAll(rootDir = REPO_ROOT) {
   const providersData = await readJson(path.join(rootDir, 'data/providers.json'));
   const providers = validateRegistry(providersData);
+  const schema = await readJson(path.join(rootDir, 'schemas/provider.schema.json'));
+  const schemaErrors = validateAgainstSchema(providersData, schema);
+
+  for (const item of schemaErrors) {
+    providers.errors.push(`schema ${item.path}: ${item.message}`);
+  }
 
   return {
     ok: providers.errors.length === 0,
     providers,
+    schema: {
+      errors: schemaErrors,
+    },
     stats: {
       providers: providersData.providers.length,
     },

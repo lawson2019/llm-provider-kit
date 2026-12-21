@@ -30,6 +30,12 @@ async function loadGenerated(out, stack) {
     );
     assert.equal(readFileSync(join(out, 'src/data/tier.json'), 'utf8').includes('count'), true, '生成物必须带 tier 元信息');
     const registry = await import(pathToFileURL(join(out, 'src/registry/index.mjs')).href);
+    if (stack === 'vanilla') {
+      for (const file of ['app.js', 'src/data.js']) {
+        const check = spawnSync(process.execPath, ['--check', join(out, file)], { encoding: 'utf8' });
+        assert.equal(check.status, 0, `${stack} ${file} 语法错误：${check.stderr}`);
+      }
+    }
     return { registry, payload };
   }
 
@@ -50,6 +56,10 @@ async function loadGenerated(out, stack) {
   vm.createContext(sandbox);
   vm.runInContext(scripts[0], sandbox);
   vm.runInContext(scripts[1], sandbox);
+  // 内联数据不得出现裸 `</script`，避免提前闭合脚本标签
+  assert.equal(scripts[1].includes('</script'), false, 'html 内联 DATA 必须转义 <');
+  // 应用脚本做语法检查（不在 stub DOM 上真正执行）
+  new vm.Script(scripts[2], { filename: 'generated-html-app.js' });
   const registry = sandbox.Kit;
   const payload = sandbox.DATA;
   return { registry, payload };

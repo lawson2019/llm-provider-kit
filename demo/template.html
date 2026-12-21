@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="No clone: let your coding agent read manifest.json + SKILL.md, then generate a provider settings screen.">
 <meta name="twitter:image" content="https://lawson2019.github.io/llm-provider-kit/x-card.png">
 <meta name="twitter:image:alt" content="LLM Provider Kit cover: one registry, 108 providers, 142 endpoints, five stacks.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f2efe6">
 <style>
   :root {
     --bg: #f6f5f2;
@@ -318,6 +318,9 @@
     .picker-foot { align-items: flex-start; flex-direction: column; }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
 </style>
 <style id="ascii-pixel-theme">
   :root {
@@ -326,9 +329,9 @@
     --panel: #f7f4eb;
     --panel-2: #e9e4d7;
     --ink: #121513;
-    --muted: #6d7266;
+    --muted: #5f6459;
     --line: #bbb5a5;
-    --accent: #e64b2e;
+    --accent: #ad2e18;
     --accent-soft: #f4d7ce;
     --accent-ink: #fffaf2;
     --warn: #a65c0a;
@@ -533,7 +536,6 @@
     font-size: 10.5px;
     letter-spacing: .04em;
   }
-  html[data-theme="dark"] .seg button { color: var(--ink); }
   .seg button.on { background: var(--accent); color: var(--accent-ink); }
   .search {
     border: 2px solid var(--ink);
@@ -818,7 +820,7 @@
     <span class="stat" id="stats">—</span>
     <button class="repo-link lang-btn" id="langBtn" type="button"></button>
     <a class="repo-link" href="https://github.com/lawson2019/llm-provider-kit" target="_blank" rel="noopener">GitHub ↗</a>
-    <button class="icon-btn" id="themeBtn" title="切换深浅色">◐</button>
+    <button class="icon-btn" id="themeBtn" type="button" title="切换深浅色" aria-label="切换深浅色">◐</button>
   </div>
 </header>
 
@@ -862,14 +864,13 @@
       <div class="tour-term">
         <div class="tour-term-bar"><span>● ● ●</span><b>~/projects</b></div>
         <div class="tour-term-body">
-          <p><span class="prompt">$</span> node skills/llm-provider-kit/scripts/scaffold.mjs \</p>
-          <p>&nbsp;&nbsp;--tier starter --stack react \</p>
-          <p>&nbsp;&nbsp;--out ../my-key-page</p>
+          <p><span class="prompt">$</span> your-coding-agent "read manifest.json</p>
+          <p>&nbsp;&nbsp;+ SKILL.md, build a provider settings page"</p>
           <p class="tour-ok">✓ 108 providers · 142 endpoints</p>
           <p class="tour-ok">✓ schema v2 validated · 0 runtime deps</p>
           <p class="tour-ok">→ generated ./my-key-page</p>
         </div>
-        <div class="tour-term-foot">NO CLONE / NO INSTALL <span class="tour-cursor"></span></div>
+        <div class="tour-term-foot">NO CLONE / NO INSTALL / NO STORED KEYS <span class="tour-cursor"></span></div>
       </div>
       <div class="tour-ui">
         <div class="tour-ui-head"><span>Provider settings</span><b>REACT</b></div>
@@ -893,7 +894,7 @@
     <span class="scope-label" id="scopeLabel"></span>
     <div class="seg" id="scopeSeg" role="group" aria-labelledby="scopeLabel"></div>
   </div>
-  <input class="search" id="search" placeholder="">
+  <input class="search" id="search" type="search" placeholder="" aria-label="搜索 Provider">
   <div class="chips" id="chips"></div>
 </section>
 
@@ -916,7 +917,7 @@
       <button class="picker-close" id="pickerClose" type="button" aria-label="Close">×</button>
     </div>
     <div class="picker-tools">
-      <input id="pickerSearch" type="search" autocomplete="off">
+      <input id="pickerSearch" type="search" autocomplete="off" aria-label="搜索 Provider">
       <button class="mini" id="pickerSelectAll" type="button"></button>
       <button class="mini" id="pickerClear" type="button"></button>
     </div>
@@ -1029,7 +1030,14 @@ const I18N = {
     modelsUnsupported: '该 Provider 没有公开的模型列表接口，请手动填写 Model ID。',
     modelsHint: '按注册表的 probe.modelsUrl 拉取；仅在此处使用 Key。',
     modelsSelect: '选择模型',
-    modelsFailed: '无法直接拉取（可能是浏览器 CORS 限制，或 Key / URL 无效）；可手动填写 Model ID。',
+    modelsFailed: '无法直接拉取；可手动填写 Model ID。',
+    modelsHttpAuth: '鉴权失败（HTTP {status}）：请检查 API Key 或权限，也可手动填写 Model ID。',
+    modelsHttpMissing: '模型列表接口不存在（HTTP 404）：请检查 Base URL，或手动填写 Model ID。',
+    modelsHttpOther: '接口返回 HTTP {status}：请稍后重试，或手动填写 Model ID。',
+    modelsNetwork: '网络不可达或被浏览器 CORS 拦截；请检查网络，或手动填写 Model ID。',
+    modelsBadJson: '接口返回的内容不是 JSON：请确认 Base URL 指向 API 根路径。',
+    modelsTimeout: '请求超时（12 秒）：请检查网络，或手动填写 Model ID。',
+    emptyDetailSearch: '没有匹配的 Provider；请调整搜索词或分类筛选。',
     showIcons: '显示 Provider 图标',
     iconsHint: '关闭后不渲染 logo，适合纯文本配置页。',
     quickCustom: '＋ 自定义模型',
@@ -1063,7 +1071,7 @@ const I18N = {
     oauthDetail: '　登录发起：{initiate}　轮询：{poll}',
     riskTitle: '风险 {level} / {variant}',
     footLeft: 'LLM Provider Kit · 数据来自 {link} · MIT',
-    footRight: '接入前请按厂商官方文档复核端点、鉴权与计费。',
+    footRight: '接入前请按厂商官方文档复核端点、鉴权与计费。图标：Lobe Icons（MIT）与厂商 favicon，商标归各自所有者。',
     listSep: '、',
   },
   en: {
@@ -1147,7 +1155,14 @@ const I18N = {
     modelsUnsupported: 'This provider has no public model-list endpoint; enter a Model ID manually.',
     modelsHint: 'Uses probe.modelsUrl from the registry; the key is only used here.',
     modelsSelect: 'Select a model',
-    modelsFailed: 'Could not fetch directly (browser CORS, or invalid key / URL). Enter a Model ID manually.',
+    modelsFailed: 'Could not fetch directly. Enter a Model ID manually.',
+    modelsHttpAuth: 'Authentication failed (HTTP {status}): check the API key or permissions, or enter a Model ID manually.',
+    modelsHttpMissing: 'Model-list endpoint not found (HTTP 404): check the Base URL, or enter a Model ID manually.',
+    modelsHttpOther: 'The endpoint returned HTTP {status}: retry later or enter a Model ID manually.',
+    modelsNetwork: 'Network unreachable or blocked by browser CORS; check your connection or enter a Model ID manually.',
+    modelsBadJson: 'The endpoint did not return JSON: make sure the Base URL points to the API root.',
+    modelsTimeout: 'Request timed out after 12s: check your connection or enter a Model ID manually.',
+    emptyDetailSearch: 'No providers match the current search or category filter.',
     showIcons: 'Show provider icons',
     iconsHint: 'Turn off to skip logos for a plain-text config screen.',
     quickCustom: '+ Custom model',
@@ -1181,7 +1196,7 @@ const I18N = {
     oauthDetail: '  Initiate: {initiate}  Poll: {poll}',
     riskTitle: 'Risk {level} / {variant}',
     footLeft: 'LLM Provider Kit · Data from {link} · MIT',
-    footRight: 'Before integrating, verify endpoints, auth and billing against the vendor\u2019s official docs.',
+    footRight: 'Before integrating, verify endpoints, auth and billing against the vendor\u2019s official docs. Icons: Lobe Icons (MIT) and vendor favicons; trademarks belong to their owners.',
     listSep: ', ',
   },
 };
@@ -1573,7 +1588,10 @@ function renderPicker() {
   if (clearBtn) clearBtn.textContent = t('pickerClear');
 }
 
+let pickerTrigger = null;
+
 function openPicker() {
+  pickerTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   pickerDraft = new Set(state.customIds);
   pickerQuery = '';
   const search = document.getElementById('pickerSearch');
@@ -1587,11 +1605,23 @@ function openPicker() {
   const overlay = document.getElementById('pickerOverlay');
   if (overlay) overlay.classList.add('on');
   renderPicker();
+  const focusTarget = document.getElementById('pickerSearch') ?? document.getElementById('pickerClose');
+  if (focusTarget) focusTarget.focus();
 }
 
 function closePicker() {
   const overlay = document.getElementById('pickerOverlay');
-  if (overlay) overlay.classList.remove('on');
+  if (!overlay?.classList.contains('on')) return;
+  overlay.classList.remove('on');
+  if (pickerTrigger && document.contains(pickerTrigger)) pickerTrigger.focus();
+  pickerTrigger = null;
+}
+
+function pickerFocusables() {
+  const overlay = document.getElementById('pickerOverlay');
+  if (!overlay) return [];
+  return [...overlay.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')]
+    .filter((node) => node.getClientRects().length > 0);
 }
 
 function applyPicker() {
@@ -1793,9 +1823,9 @@ async function loadModels(provider, values) {
     status.className = 'quick-status';
     status.textContent = t('modelsLoading');
   }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
     let response;
     try {
       response = await fetch(request.url, {
@@ -1804,18 +1834,31 @@ async function loadModels(provider, values) {
         signal: controller.signal,
         cache: 'no-store',
       });
-    } finally {
-      clearTimeout(timer);
+    } catch (error) {
+      state.modelCache[provider.id] = { error: error?.name === 'AbortError' ? 'timeout' : 'network' };
+      return;
     }
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const payload = await response.json();
+    if (!response.ok) {
+      const status = response.status;
+      const kind = status === 401 || status === 403 ? 'auth' : status === 404 ? 'missing' : 'http';
+      state.modelCache[provider.id] = { error: kind, status };
+      return;
+    }
+    let payload;
+    try {
+      payload = await response.json();
+    } catch {
+      state.modelCache[provider.id] = { error: 'bad-json' };
+      return;
+    }
     const models = parseModels(payload);
-    if (!models.length) throw new Error('empty');
-    state.modelCache[provider.id] = { models, at: Date.now() };
-  } catch {
-    state.modelCache[provider.id] = { error: 'failed' };
+    state.modelCache[provider.id] = models.length
+      ? { models, at: Date.now() }
+      : { error: 'empty' };
+  } finally {
+    clearTimeout(timer);
+    renderDetail();
   }
-  renderDetail();
 }
 
 function customModelsFor(provider) {
@@ -1850,7 +1893,9 @@ function renderQuickConfig(provider, values) {
 
   const baseField = el('div', 'quick-field');
   const baseLabel = el('label', '', t('quickBase'));
+  baseLabel.htmlFor = 'quickBase';
   const base = el('input');
+  base.id = 'quickBase';
   base.type = 'url';
   base.value = baseURLFor(provider, values);
   base.placeholder = 'https://api.example.com/v1';
@@ -1877,6 +1922,8 @@ function renderQuickConfig(provider, values) {
   const secret = secretField(provider);
   if (secret) {
     const key = el('input');
+    key.id = 'quickKey';
+    keyLabel.htmlFor = 'quickKey';
     key.type = 'password';
     key.value = values[secret.key] ?? secret.default ?? '';
     key.placeholder = secret.placeholder ?? 'sk-...';
@@ -1901,9 +1948,11 @@ function renderQuickConfig(provider, values) {
     keyField.append(keyLabel, row);
   } else {
     const empty = el('input');
+    empty.id = 'quickKey';
     empty.type = 'text';
     empty.disabled = true;
     empty.placeholder = t('quickNoKey');
+    keyLabel.htmlFor = 'quickKey';
     keyField.append(keyLabel, empty);
   }
   keyField.appendChild(el('div', 'help', t('quickKeyNote')));
@@ -1911,7 +1960,9 @@ function renderQuickConfig(provider, values) {
 
   const modelField = el('div', 'quick-field');
   const modelLabel = el('label', '', t('quickModel'));
+  modelLabel.htmlFor = 'quickModel';
   const modelInput = el('input');
+  modelInput.id = 'quickModel';
   modelInput.type = 'text';
   modelInput.value = values.model ?? '';
   modelInput.placeholder = 'gpt-4o-mini / claude-sonnet-4-5';
@@ -1951,12 +2002,14 @@ function renderQuickConfig(provider, values) {
     idInput.type = 'text';
     idInput.value = values.customModel ? (values.model ?? '') : '';
     idInput.placeholder = t('customId');
+    idInput.setAttribute('aria-label', t('customId'));
     idInput.autocomplete = 'off';
     idInput.spellcheck = false;
     const labelInput = el('input');
     labelInput.type = 'text';
     labelInput.value = values.customModel ? (values.modelLabel ?? '') : '';
     labelInput.placeholder = t('customLabel');
+    labelInput.setAttribute('aria-label', t('customLabel'));
     labelInput.autocomplete = 'off';
     const acts = el('div', 'acts');
     const save = el('button', 'btn primary', t('customSave'));
@@ -2046,9 +2099,14 @@ function renderQuickConfig(provider, values) {
     foot.appendChild(el('span', 'quick-status ok', loaded));
   } else {
     const status = el('span', `quick-status${cache?.error ? ' err' : ''}`);
-    if (cache?.error === 'failed') status.textContent = t('modelsFailed');
-    else if (cache?.error === 'unsupported') status.textContent = t('modelsUnsupported');
-    else if (cache?.error === 'unsupported-auth') status.textContent = t('modelsUnsupported');
+    if (cache?.error === 'auth' || cache?.error === 'http') status.textContent = t(cache.error === 'auth' ? 'modelsHttpAuth' : 'modelsHttpOther', { status: cache.status });
+    else if (cache?.error === 'missing') status.textContent = t('modelsHttpMissing');
+    else if (cache?.error === 'network') status.textContent = t('modelsNetwork');
+    else if (cache?.error === 'bad-json') status.textContent = t('modelsBadJson');
+    else if (cache?.error === 'timeout') status.textContent = t('modelsTimeout');
+    else if (cache?.error === 'empty') status.textContent = t('modelsEmpty');
+    else if (cache?.error === 'unsupported' || cache?.error === 'unsupported-auth') status.textContent = t('modelsUnsupported');
+    else if (cache?.error === 'failed') status.textContent = t('modelsFailed');
     else status.textContent = provider.probe?.modelsUrl ? t('modelsHint') : t('modelsUnsupported');
     foot.appendChild(status);
   }
@@ -2187,6 +2245,8 @@ function renderGroup(provider, group, fields, values) {
     if (field.secret) label.appendChild(el('span', 'tag secret', t('tagSecret')));
     if (field.advanced) label.appendChild(el('span', 'tag', t('tagAdvanced')));
     body.appendChild(row);
+    const fieldId = `field-${provider.id}-${field.key}`.replace(/[^a-zA-Z0-9_-]/g, '-');
+    label.htmlFor = fieldId;
     row.appendChild(label);
 
     const control = fieldControl(field, values[field.key], (v) => {
@@ -2197,6 +2257,8 @@ function renderGroup(provider, group, fields, values) {
       syncFieldInputs(provider, values);
       refreshOutput(provider, values);
     }, Boolean(state.errors[field.key]));
+    const controlInput = control.querySelector('input, select, textarea');
+    if (controlInput) controlInput.id = fieldId;
     row.appendChild(control);
 
     if (field.help) row.appendChild(el('div', 'help', field.help));
@@ -2403,6 +2465,10 @@ function renderProviderDetail() {
   const detail = document.getElementById('detail');
   detail.replaceChildren();
   const provider = currentProvider();
+  if (currentProviders().length === 0) {
+    detail.appendChild(el('div', 'empty', t('emptyDetailSearch')));
+    return;
+  }
   if (!provider) {
     detail.appendChild(el('div', 'empty', t('emptyDetailProvider')));
     return;
@@ -2515,7 +2581,7 @@ function buildAiPrompt(provider, values) {
   const customModels = customModelsFor(provider);
   const formLines = [];
   for (const field of provider.formFields ?? []) {
-    if (field.secret === true) continue;
+    if (field.secret === true || field.type === 'password' || /(?:api[_-]?key|access[_-]?(?:key|token)|private[_-]?key|session[_-]?token|token|secret|password|cookie|credential|authorization)/i.test(field.key)) continue;
     if (['model', 'modelLabel', 'customModel'].includes(field.key)) continue;
     const value = values[field.key] ?? field.default;
     if (value === undefined || value === null || String(value).trim() === '') continue;
@@ -2726,15 +2792,38 @@ document.getElementById('pickerOverlay').addEventListener('click', (event) => {
   if (event.target.id === 'pickerOverlay') closePicker();
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closePicker();
+  const overlay = document.getElementById('pickerOverlay');
+  if (!overlay?.classList.contains('on')) return;
+  if (event.key === 'Escape') {
+    closePicker();
+    return;
+  }
+  if (event.key !== 'Tab') return;
+  const items = pickerFocusables();
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (event.shiftKey && (document.activeElement === first || !overlay.contains(document.activeElement))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || !overlay.contains(document.activeElement))) {
+    event.preventDefault();
+    first.focus();
+  }
 });
+
+const THEME_COLORS = { light: '#f2efe6', dark: '#0d1410' };
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = THEME_COLORS[theme] ?? THEME_COLORS.light;
+}
 document.getElementById('themeBtn').addEventListener('click', () => {
-  const root = document.documentElement;
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  root.dataset.theme = next;
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
   localStorage.setItem('pr-theme', next);
 });
-if (localStorage.getItem('pr-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+applyTheme(localStorage.getItem('pr-theme') === 'dark' ? 'dark' : 'light');
 
 document.getElementById('langBtn').addEventListener('click', () => {
   lang = lang === 'zh' ? 'en' : 'zh';
@@ -2767,7 +2856,8 @@ async function copyProviderPrompt() {
 }
 
 document.getElementById('introBrowse').addEventListener('click', () => {
-  document.querySelector('.toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  document.querySelector('.toolbar').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   document.getElementById('search').focus();
 });
 document.getElementById('introCopy').addEventListener('click', copyProviderPrompt);

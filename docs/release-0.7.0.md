@@ -70,3 +70,9 @@ node scripts/scaffold.mjs --tier starter --stack react --out ../my-key-page
 
 - `provider-registry-builder` 旧 Skill 目录仍作为兼容入口保留，脚本转发到根 `scripts/scaffold.mjs`。
 - 依赖旧运行时清单的导入方需要改为只读 `data/providers.json`；Provider 条目结构未变。
+
+## 2026-12-22 修订（独立评审修复）
+
+- 数据契约：清理 27 条遗留 `formFields`；`validate` 改为按公开 JSON Schema 严格校验，未知字段直接报错；SGLang、Anthropic `probe.modelsUrl` 与 6 个 `anthropic-messages` 接入面的 `anthropic-version` 已修正。
+- Demo：AI 提示词过滤全部凭据字段（含 `accessKeyId`、`sessionToken`）；修复深色分段按钮对比度、空搜索残留详情、弹窗焦点圈定与表单 label；模型拉取按鉴权 / 404 / 网络 / 非 JSON / 空列表 / 超时分类提示。
+- 文档与发布：README / SKILL / llms.txt 明确 `scaffold` 为最小表单、完整界面由 AI 按提示词生成；新增 `NOTICE` 图标许可与商标声明；`package.json` 补齐发布文件与类型入口；Pages 去掉未引用资源并修复 examples 路径；更新社交分享图。

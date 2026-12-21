@@ -50,7 +50,9 @@
 
 ## 能生成什么
 
-生成的界面支持五种技术栈——**React · Vue · Svelte · Vanilla JS · 静态 HTML**——包含：
+> 说明：下面的完整能力指**按上方提示词由 AI 助手生成的界面**。仓库自带的 `scaffold` 模板是**最小表单**（Provider 搜索/选择、注册表字段、接入点切换、请求预览与 `?provider=` 深链），用于本地快速起手；三种范围切换、模型拉取、自定义模型与图标开关请让 AI 按提示词补全，或直接体验在线 Demo。
+
+按提示词生成的界面支持五种技术栈——**React · Vue · Svelte · Vanilla JS · 静态 HTML**——包含：
 
 - **快速运行配置**：Base URL、API Key、Model ID、拉取模型列表、自定义模型与图标开关。
 - **分层**：Starter（12）、Mainstream（37）、Full（全部 108）。
@@ -74,4 +76,4 @@
 
 ## 许可证
 
-MIT。品牌名称与 Logo 归各自所有者。
+MIT。第三方图标许可与品牌商标归属见 [NOTICE](NOTICE)。

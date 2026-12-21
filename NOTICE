@@ -1,0 +1,40 @@
+# NOTICE
+
+本仓库的代码与数据以 MIT 许可证发布（见 `LICENSE`）。第三方组件与品牌资源的归属如下。
+
+## Lobe Icons
+
+- 项目：Lobe Icons（<https://github.com/lobehub/lobe-icons>）
+- 用途：`data/providers.json` 中 `icon.source: "lobe-icons"` 的图标引用，以及 `data/icon-embeds.json` 中缓存的对应静态 SVG（data URI）。
+- 许可证：MIT License
+
+```text
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## 品牌名称与商标
+
+- `data/providers.json` 中出现的 Provider 名称、品牌名称与 Logo 归各自所有者所有。
+- 本仓库仅以引用方式用于识别与说明，不代表任何厂商的赞助、认可或合作。
+- `icon.source: "favicon"` 的图标通过 `https://icon.horse/icon/{host}` 指向厂商官网 favicon；如厂商要求下架，请在仓库 Issue 中提出。
+- 使用方在产品中展示这些图标时，应自行遵守各厂商的商标与品牌使用规范。

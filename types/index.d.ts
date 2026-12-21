@@ -68,7 +68,7 @@ export interface ProviderCapabilities {
 
 export interface ProviderIcon {
   slug: string;
-  source: 'lobe-icons';
+  source: 'lobe-icons' | 'favicon';
   color?: string;
   url?: string;
 }

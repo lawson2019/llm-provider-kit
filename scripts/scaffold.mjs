@@ -159,7 +159,7 @@ if (MODULE_STACKS.includes(stack)) {
   const runtime = bundleRegistry(join(ROOT, 'src'));
   const styles = readFileSync(join(template, 'styles.css'), 'utf8');
   const app = readFileSync(join(template, 'app.js'), 'utf8');
-  const dataScript = `globalThis.DATA = ${JSON.stringify({ ...providerPayload, tier: tierMeta }, null, 2)};`;
+  const dataScript = `globalThis.DATA = ${JSON.stringify({ ...providerPayload, tier: tierMeta }, null, 2).replaceAll('<', '\\u003c')};`;
 
   let html = readFileSync(join(template, 'index.html'), 'utf8');
   html = html

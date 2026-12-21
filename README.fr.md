@@ -50,7 +50,9 @@ Vous ajoutez une interface de configuration de fournisseurs LLM à mon projet. N
 
 ## Ce que vous obtenez
 
-L'interface générée prend en charge cinq stacks — **React · Vue · Svelte · vanilla JS · HTML statique** — et comprend :
+> Remarque : l'ensemble complet des fonctionnalités ci-dessous est ce que **votre assistant IA génère à partir du prompt ci-dessus**. Les modèles `scaffold` fournis sont un **formulaire minimal** (recherche/sélection de fournisseur, champs issus du registre, choix de l'endpoint, aperçu de la requête et lien `?provider=`) servant de point de départ local ; demandez à votre assistant d'ajouter les trois modes de périmètre, la liste des modèles, les modèles personnalisés et l'interrupteur d'icônes, ou essayez la démo en ligne.
+
+L'interface générée à partir du prompt prend en charge cinq stacks — **React · Vue · Svelte · vanilla JS · HTML statique** — et comprend :
 
 - **Configuration rapide** : Base URL, API Key, Model ID, liste des modèles, modèles personnalisés et interrupteur d'icônes.
 - **Niveaux** : Starter (12), Mainstream (37) et Full (les 108).
@@ -74,4 +76,4 @@ L'interface générée prend en charge cinq stacks — **React · Vue · Svelte 
 
 ## Licence
 
-MIT. Les noms de marque et les logos appartiennent à leurs propriétaires respectifs.
+MIT. Les licences des icônes tierces et les marques sont détaillées dans [NOTICE](NOTICE).

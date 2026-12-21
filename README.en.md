@@ -50,7 +50,9 @@ You are adding an LLM provider configuration UI to my project. Do NOT clone any 
 
 ## What you get
 
-The generated UI supports five stacks — **React · Vue · Svelte · vanilla JS · static HTML** — and includes:
+> Note: the full feature set below is what **your AI assistant generates from the prompt above**. The bundled `scaffold` templates are a **minimal form** (provider search/select, registry-driven fields, endpoint selection, request preview and `?provider=` deep link) meant as a local starting point; ask your assistant to add the three scope modes, model listing, custom models and the icon toggle, or try the live demo.
+
+The UI generated from the prompt supports five stacks — **React · Vue · Svelte · vanilla JS · static HTML** — and includes:
 
 - **Quick runtime config**: Base URL, API Key, Model ID, model listing, custom models, and an icon toggle.
 - **Tiers**: Starter (12), Mainstream (37), and Full (all 108).
@@ -74,4 +76,4 @@ The generated UI supports five stacks — **React · Vue · Svelte · vanilla JS
 
 ## License
 
-MIT. Brand names and logos belong to their respective owners.
+MIT. Third-party icon licenses and brand trademarks are listed in [NOTICE](NOTICE).

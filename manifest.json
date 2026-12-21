@@ -2,7 +2,7 @@
   "name": "llm-provider-kit",
   "version": "0.7.0",
   "schemaVersion": 2,
-  "updatedAt": "2026-11-17",
+  "updatedAt": "2026-12-22",
   "license": "MIT",
   "counts": {
     "providers": 108,
@@ -32,6 +32,7 @@
   "providerPrompt": "Start from this manifest: read resources.skill, then fetch resources.providers and resources.tiers, validating entries against resources.schema (use the fallbacks when a Pages URL is unavailable). Detect the user's project stack (React, Vue, Svelte, vanilla JS, or static HTML) and generate a matching provider configuration UI that renders only fields defined in the registry. Offer three provider scopes: common (starter tier), all, and custom checkboxes using only IDs from providers.json. Add a compact runtime panel with Base URL, API key, and Model ID; when probe.modelsUrl exists, list models with the endpoint auth and let the user pick one, with manual entry as fallback. Support custom model entries with an optional display name; store model metadata only. Make provider icons optional. Never store or log API keys; send one only to the selected provider when the user explicitly lists models.",
   "notes": [
     "Public, read-only metadata registry for LLM providers. No API keys are stored or sent.",
-    "No repository clone is required; fetch the JSON and SKILL.md URLs directly."
+    "No repository clone is required; fetch the JSON and SKILL.md URLs directly.",
+    "The bundled scaffold CLI (skills/llm-provider-kit/scripts/scaffold.mjs) requires a cloned repository; the no-clone path is to give manifest.json + SKILL.md to a coding agent."
   ]
 }
