@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACP 配置 · LLM Provider Kit</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ad2e18'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='21' font-weight='700' text-anchor='middle' fill='white'%3EACP%3C/text%3E%3C/svg%3E">
+<meta name="description" content="给编码 Agent 的 ACP 配置入口：读完 acp.md + acp.json，为你的项目生成 Zed / JetBrains 的 agent_servers 配置，并可把 Claude Agent、Codex、OpenCode、Qwen Code、Gemini CLI 接到第三方 LLM Provider。">
+<meta property="og:title" content="ACP 配置 · LLM Provider Kit">
+<meta property="og:description" content="One link for your coding agent: read acp.md + acp.json, generate ACP configs for Zed / JetBrains and bind Claude Agent, Codex, OpenCode, Qwen Code or Gemini CLI to a provider.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lawson2019.github.io/llm-provider-kit/acp/">
+<meta property="og:site_name" content="LLM Provider Kit">
+<meta property="og:image" content="https://lawson2019.github.io/llm-provider-kit/x-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2efe6">
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --panel: #ffffff;
+    --panel-2: #fbfaf8;
+    --ink: #1c1f1e;
+    --muted: #5f6459;
+    --line: #e3e0da;
+    --accent: #ad2e18;
+    --accent-ink: #ffffff;
+    --accent-soft: #f7e9e5;
+    --term-bg: #171c19;
+    --term-ink: #dce8e1;
+    --term-muted: #91a39a;
+    --term-accent: #7fe0c4;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(20, 24, 22, .06), 0 8px 24px rgba(20, 24, 22, .06);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  html[data-theme="dark"] {
+    --bg: #0d1410;
+    --panel: #131b16;
+    --panel-2: #18221c;
+    --ink: #e7ede9;
+    --muted: #9eaaa2;
+    --line: #2a362f;
+    --accent: #f08a70;
+    --accent-ink: #1f0b06;
+    --accent-soft: #33201b;
+    --term-bg: #0a100c;
+    --term-ink: #dce8e1;
+    --term-muted: #8fa198;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 28px rgba(0, 0, 0, .28);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.65; }
+  a { color: var(--accent); }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 22px; padding-bottom: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .mark { width: 38px; height: 38px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 800; font-family: var(--mono); font-size: 13px; flex: none; }
+  .brand h1 { margin: 0; font-size: 18px; letter-spacing: .2px; }
+  .brand p { margin: 1px 0 0; color: var(--muted); font-size: 12px; font-family: var(--mono); }
+  .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .pill-link, .icon-btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 12.5px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); padding: 6px 11px; border-radius: 9px; }
+  .pill-link:hover, .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .icon-btn { width: 34px; height: 34px; justify-content: center; padding: 0; }
+  .strip { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 14px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px; align-items: stretch; margin-bottom: 26px; }
+  .hero-copy { padding: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .eyebrow { margin: 0 0 8px; color: var(--accent); font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .hero h2 { margin: 0; font-size: clamp(26px, 4.6vw, 38px); line-height: 1.14; letter-spacing: -.03em; }
+  .hero .lede { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.75; max-width: 62ch; }
+  .entry-box { display: flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 8px 8px 12px; border: 1px dashed var(--line); border-radius: 10px; background: var(--panel-2); }
+  .entry-box code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 7px 13px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 13px; text-decoration: none; white-space: nowrap; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.05); color: var(--accent-ink); }
+  .btn.small { min-height: 28px; padding: 4px 9px; font-size: 12px; border-radius: 7px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .hero-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .stat { padding: 13px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); text-align: center; box-shadow: var(--shadow); }
+  .stat strong { display: block; font-size: 24px; line-height: 1.1; color: var(--accent); letter-spacing: -.02em; }
+  .stat span { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); line-height: 1.3; }
+  .term { flex: 1; display: flex; flex-direction: column; min-height: 190px; background: var(--term-bg); color: var(--term-ink); border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+  .term-bar { display: flex; justify-content: space-between; gap: 10px; padding: 9px 13px; border-bottom: 1px solid rgba(255,255,255,.08); color: var(--term-muted); font-family: var(--mono); font-size: 11px; }
+  .term-body { flex: 1; padding: 14px 16px; font-family: var(--mono); font-size: 12px; line-height: 1.85; overflow-x: auto; }
+  .term-body p { margin: 0; white-space: nowrap; }
+  .term-body .prompt { color: var(--term-accent); }
+  .term-body .ok { color: var(--term-accent); }
+  .term-body .dim { color: var(--term-muted); }
+  .section { margin-bottom: 28px; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 10px; flex-wrap: wrap; }
+  .section-head h3 { margin: 0; font-size: 19px; letter-spacing: -.01em; }
+  .section-head p { margin: 0; color: var(--muted); font-size: 12.5px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .step { padding: 16px 16px 14px; }
+  .step .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-family: var(--mono); font-weight: 700; font-size: 12px; }
+  .step h4 { margin: 10px 0 5px; font-size: 15px; }
+  .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+  .step code { font-family: var(--mono); font-size: 12px; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 10px 12px; background: var(--panel-2); color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td code, .cmd { font-family: var(--mono); font-size: 12px; }
+  .cmd { display: inline-block; max-width: 430px; overflow-wrap: anywhere; color: var(--ink); }
+  .agent-name { font-weight: 650; white-space: nowrap; }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); font-family: var(--mono); font-size: 10.5px; white-space: nowrap; }
+  .tag.accent { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .tag.ok { border-color: #2c8f76; color: #1f7a64; background: #e6f4f1; }
+  html[data-theme="dark"] .tag.ok { color: #7fe0c4; background: #12312c; border-color: #2f6f5f; }
+  .copy-btn { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 7px; font-size: 11px; padding: 3px 8px; white-space: nowrap; }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .copy-btn.done { border-color: #2c8f76; color: #1f7a64; }
+  html[data-theme="dark"] .copy-btn.done { color: #7fe0c4; }
+  .bindings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .binding { padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .binding h4 { margin: 0; font-size: 15px; }
+  .binding .where { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+  .binding .where code { font-family: var(--mono); font-size: 11.5px; }
+  .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+  pre { margin: 0; padding: 12px; background: var(--term-bg); color: var(--term-ink); border-radius: 10px; overflow-x: auto; font-family: var(--mono); font-size: 11.5px; line-height: 1.65; tab-size: 2; }
+  pre code { font-family: inherit; }
+  .code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; color: var(--muted); font-size: 12px; }
+  .code-head b { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
+  .client-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .client { padding: 16px; min-width: 0; }
+  .client h4 { margin: 0 0 2px; font-size: 15px; }
+  .client .path { margin: 0 0 10px; color: var(--muted); font-size: 12px; font-family: var(--mono); overflow-wrap: anywhere; }
+  .safety { padding: 16px 18px; }
+  .safety ul { margin: 0; padding-left: 19px; display: grid; gap: 7px; color: var(--muted); font-size: 13px; }
+  .safety li::marker { color: var(--accent); }
+  .safety strong { color: var(--ink); }
+  .foot { margin-top: 34px; padding: 18px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; gap: 10px 22px; flex-wrap: wrap; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .foot a { color: var(--muted); }
+  .foot a:hover { color: var(--accent); }
+  .noscript { margin: 16px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); color: var(--muted); }
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(10px); padding: 8px 14px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 50; }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .bindings, .client-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 15px; }
+    .hero-copy { padding: 20px 16px; }
+    .topbar { padding-top: 16px; }
+    .brand p { display: none; }
+    .entry-box { align-items: stretch; flex-direction: column; }
+    .entry-box .copy-btn { align-self: flex-start; }
+    .stat strong { font-size: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .toast { transition: none; }
+  }
+  @media print {
+    .top-right, .actions, .copy-btn, .toast { display: none !important; }
+    body { background: #fff; }
+    .card, .table-wrap, .hero-copy { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">ACP</span>
+      <div>
+        <h1>ACP 配置</h1>
+        <p>LLM Provider Kit · Agent Client Protocol</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <a class="pill-link" href="https://lawson2019.github.io/llm-provider-kit/">Provider Demo ↗</a>
+      <a class="pill-link" href="https://github.com/lawson2019/llm-provider-kit" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色" title="切换深浅色">◐</button>
+    </div>
+  </header>
+
+  <div class="strip" aria-hidden="true">
+    <span>[ ACP + PROVIDER KIT ]</span>
+    <span id="stripMid">15 AGENTS · 5 BINDINGS · 2 CLIENTS</span>
+    <span>NO KEYS IN REPO</span>
+  </div>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="eyebrow">One link for your coding agent</p>
+      <h2 id="heroTitle">把这条链接丢给 AI，<br>让它替你生成 ACP 配置。</h2>
+      <p class="lede">Agent 读完 <code>acp.md</code> 和 <code>acp.json</code>，就会按你的客户端（Zed / JetBrains AI Assistant）写入 <code>agent_servers</code>，并在需要时把 Claude Agent、Codex、OpenCode、Qwen Code 或 Gemini CLI 接到第三方 LLM Provider。命令、版本与 Provider 映射全部来自可核对的快照，不靠猜。</p>
+      <div class="entry-box" aria-label="Agent 入口链接">
+        <code id="entryUrl">https://lawson2019.github.io/llm-provider-kit/acp.md</code>
+        <button class="copy-btn" type="button" data-copy-target="entryUrl">复制链接</button>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="copyPromptBtn" type="button">复制给 AI 的提示词</button>
+        <a class="btn" href="https://lawson2019.github.io/llm-provider-kit/acp.md" target="_blank" rel="noopener">阅读 acp.md</a>
+        <a class="btn" href="https://lawson2019.github.io/llm-provider-kit/acp.json" target="_blank" rel="noopener">acp.json</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="stat-row" aria-label="配置目录统计">
+        <div class="stat"><strong id="statAgents">—</strong><span>ACP Agents</span></div>
+        <div class="stat"><strong id="statBindings">—</strong><span>Provider 绑定</span></div>
+        <div class="stat"><strong id="statProviders">—</strong><span>可选 Provider</span></div>
+      </div>
+      <div class="term" aria-label="终端示意">
+        <div class="term-bar"><span>● ● ●</span><b>~/my-project</b></div>
+        <div class="term-body">
+          <p><span class="prompt">$</span> your-agent "read acp.md"</p>
+          <p class="dim">&nbsp;&nbsp;+ acp.json, providers.json</p>
+          <p class="ok">✓ client: Zed / JetBrains</p>
+          <p class="ok">✓ agent_servers merged, config backed up</p>
+          <p class="ok">→ provider bound by protocol · no key committed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <noscript><p class="noscript">此页需要 JavaScript 来渲染 Agent 表格与复制按钮；你也可以直接阅读 <a href="https://lawson2019.github.io/llm-provider-kit/acp.md">acp.md</a> 或 <a href="https://lawson2019.github.io/llm-provider-kit/acp.json">acp.json</a>。</p></noscript>
+
+  <section class="section" aria-labelledby="flowTitle">
+    <div class="section-head">
+      <div><p class="eyebrow">How it works</p><h3 id="flowTitle">三步完成，不覆盖你的现有配置</h3></div>
+      <p>完整规则见 <a href="https://lawson2019.github.io/llm-provider-kit/acp.md">acp.md</a></p>
+    </div>
+    <div class="steps">
+      <article class="card step">
+        <span class="num">1</span>
+        <h4>选客户端</h4>
+        <p>Zed 写 <code>~/.config/zed/settings.json</code>（或 <code>.zed/settings.json</code>）；JetBrains 写 <code>~/.jetbrains/acp.json</code>。两者都用顶层 <code>agent_servers</code>，Zed 自定义条目多一个 <code>"type": "custom"</code>。</p>
+      </article>
+      <article class="card step">
+        <span class="num">2</span>
+        <h4>选 ACP Agent</h4>
+        <p>从下表挑一个或多个 Agent，直接使用快照里的 <code>command</code> + <code>args</code>。<code>npx</code> 型开箱即用；<code>binary</code> 型先按来源文档安装。</p>
+      </article>
+      <article class="card step">
+        <span class="num">3</span>
+        <h4>按协议绑定 Provider</h4>
+        <p>从 <code>providers.json</code> 选 Provider 与接入点，看 <code>endpoint.protocol</code> 是否匹配绑定（如 Anthropic Messages → Claude Agent、OpenAI Responses → Codex）。不匹配就停下说明。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="agentsTitle">
+    <div class="section-head">
+      <div><p class="eyebrow">ACP Registry snapshot · 2026-12-28</p><h3 id="agentsTitle">ACP Agent 目录</h3></div>
+      <p>命令与版本来自官方 Registry；更新前先查 <a href="https://agentclientprotocol.com/get-started/registry" target="_blank" rel="noopener">Registry</a></p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Agent</th><th>版本</th><th>启动命令</th><th>安装</th><th>Provider 绑定</th><th>来源</th></tr>
+        </thead>
+        <tbody id="agentRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="bindTitle">
+    <div class="section-head">
+      <div><p class="eyebrow">Bind by protocol, not by brand</p><h3 id="bindTitle">Provider 绑定模板</h3></div>
+      <p>端点、鉴权与协议以 <a href="https://lawson2019.github.io/llm-provider-kit/data/providers.json" target="_blank" rel="noopener">providers.json</a> 为准</p>
+    </div>
+    <div class="bindings" id="bindingCards"></div>
+  </section>
+
+  <section class="section" aria-labelledby="clientTitle">
+    <div class="section-head">
+      <div><p class="eyebrow">Client shapes</p><h3 id="clientTitle">客户端配置长什么样</h3></div>
+      <p>以 Claude Agent 接 DeepSeek Anthropic 接入面为例；Key 用占位符</p>
+    </div>
+    <div class="client-grid">
+      <article class="card client">
+        <h4>Zed</h4>
+        <p class="path">~/.config/zed/settings.json · 或项目 .zed/settings.json</p>
+        <div class="code-head"><b>JSON · type: custom</b><button class="copy-btn" type="button" data-copy-target="zedExample">复制 JSON</button></div>
+        <pre><code id="zedExample"></code></pre>
+      </article>
+      <article class="card client">
+        <h4>JetBrains AI Assistant</h4>
+        <p class="path">~/.jetbrains/acp.json</p>
+        <div class="code-head"><b>JSON · 无 type</b><button class="copy-btn" type="button" data-copy-target="jbExample">复制 JSON</button></div>
+        <pre><code id="jbExample"></code></pre>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="safetyTitle">
+    <div class="section-head">
+      <div><p class="eyebrow">Guardrails</p><h3 id="safetyTitle">安全与合并规则</h3></div>
+    </div>
+    <div class="card safety">
+      <ul id="safetyList"></ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-links">
+      <a href="https://lawson2019.github.io/llm-provider-kit/acp.md">acp.md</a>
+      <a href="https://lawson2019.github.io/llm-provider-kit/acp.json">acp.json</a>
+      <a href="https://lawson2019.github.io/llm-provider-kit/data/providers.json">providers.json</a>
+      <a href="https://lawson2019.github.io/llm-provider-kit/">Provider Demo</a>
+      <a href="https://github.com/lawson2019/llm-provider-kit" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <span id="footMeta">ACP snapshot 2026-12-28 · MIT</span>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const PAYLOAD = /*__ACP__*/ {};
+const ACP = PAYLOAD.acp;
+const STATS = PAYLOAD.stats;
+
+const $ = (id) => document.getElementById(id);
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const safeUrl = (url) => /^https?:\/\//.test(String(url || '')) ? String(url) : '#';
+
+let toastTimer = 0;
+function toast(message) {
+  const el = $('toast');
+  el.textContent = message;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 1600);
+}
+
+async function copyText(text, button) {
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (error) { ok = false; }
+  if (!ok) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { ok = document.execCommand('copy'); } catch (error) { ok = false; }
+    area.remove();
+  }
+  if (button) {
+    const original = button.dataset.label || button.textContent;
+    button.dataset.label = original;
+    button.textContent = ok ? '已复制' : '复制失败';
+    if (ok) button.classList.add('done');
+    setTimeout(() => { button.textContent = original; button.classList.remove('done'); }, 1500);
+  }
+  toast(ok ? '已复制到剪贴板' : '浏览器拒绝访问剪贴板，请手动复制');
+}
+
+function promptText() {
+  return [
+    '请先读取下面两个公开文件，再为我的项目配置 ACP（Agent Client Protocol）：',
+    '1. 规则与模板：' + ACP.canonical.guide,
+    '2. 机器可读目录：' + ACP.canonical.data,
+    '',
+    '如果我要接入第三方 LLM Provider，再读取：',
+    '3. Provider 注册表：' + ACP.providerRegistry.providers,
+    '',
+    '要求：',
+    '- 先问我用哪个 ACP 客户端（Zed 或 JetBrains AI Assistant），以及要启用哪些 ACP Agent。',
+    '- 如果我要用第三方 Provider，让我从 providers.json 里选 Provider、接入点和模型；模型 ID 我不知道就先问我，不要编。',
+    '- 严格使用 acp.md / acp.json 里的 command、args、env 映射和客户端 JSON 形状；不要自造命令、版本、端点或兼容性。',
+    '- 修改前备份我的客户端配置，只合并 agent_servers 条目，保留其它键。',
+    '- API Key 用占位符或用户级/已 gitignore 的本地配置，不要写进仓库，不要在输出里打印真实 Key。',
+    '- 完成后告诉我改了哪些文件、如何验证、如何回滚。'
+  ].join('\n');
+}
+
+function agentCommand(agent) {
+  return [agent.command, ...(agent.args || [])].join(' ');
+}
+
+function renderStats() {
+  $('statAgents').textContent = ACP.agents.length;
+  $('statBindings').textContent = ACP.providerBindings.length;
+  $('statProviders').textContent = STATS.providers;
+  $('stripMid').textContent = ACP.agents.length + ' AGENTS · ' + ACP.providerBindings.length + ' BINDINGS · ' + ACP.clientShapes.length + ' CLIENTS';
+  $('footMeta').textContent = 'ACP Registry snapshot ' + ACP.standard.registrySnapshot + ' · MIT';
+  $('entryUrl').textContent = ACP.canonical.guide;
+  $('zedExample').textContent = JSON.stringify(ACP.clientShapes.find((c) => c.id === 'zed').example, null, 2);
+  $('jbExample').textContent = JSON.stringify(ACP.clientShapes.find((c) => c.id === 'jetbrains').example, null, 2);
+}
+
+function renderAgents() {
+  const rows = ACP.agents.map((agent) => {
+    const cmd = agentCommand(agent);
+    const binding = agent.providerBinding
+      ? '<span class="tag accent">' + esc(agent.providerBinding) + '</span>'
+      : '<span class="tag">—</span>';
+    const install = agent.install === 'npx' ? '<span class="tag ok">npx</span>' : '<span class="tag">binary</span>';
+    const source = agent.source
+      ? '<a href="' + esc(safeUrl(agent.source)) + '" target="_blank" rel="noopener">' + (agent.source.includes('github.com') ? 'repo' : 'docs') + ' ↗</a>'
+      : '—';
+    return '<tr>' +
+      '<td><span class="agent-name">' + esc(agent.name) + '</span><div class="tag">' + esc(agent.id) + '</div></td>' +
+      '<td><code>' + esc(agent.version) + '</code></td>' +
+      '<td><span class="cmd">' + esc(cmd) + '</span> <button class="copy-btn" type="button" data-copy-text="' + esc(cmd) + '">复制</button></td>' +
+      '<td>' + install + '</td>' +
+      '<td>' + binding + '</td>' +
+      '<td>' + source + '</td>' +
+      '</tr>';
+  });
+  $('agentRows').innerHTML = rows.join('');
+}
+
+function bindingSample(binding) {
+  if (binding.id === 'claude-agent' && binding.example && binding.example.env) {
+    return JSON.stringify(binding.example.env, null, 2);
+  }
+  if (binding.id === 'codex' && binding.exampleConfigToml) {
+    return binding.exampleConfigToml;
+  }
+  if (binding.example) {
+    return JSON.stringify(binding.example, null, 2);
+  }
+  return JSON.stringify(binding.mapping || {}, null, 2);
+}
+
+function renderBindings() {
+  $('bindingCards').innerHTML = ACP.providerBindings.map((binding) => {
+    const protocols = binding.acceptsProtocols.map((p) => '<span class="tag">' + esc(p) + '</span>').join('');
+    const sample = bindingSample(binding);
+    const sampleId = 'sample-' + binding.id;
+    const notes = (binding.unsupported || []).slice(0, 2).map((item) => '不支持：' + esc(item)).join('<br>');
+    return '<article class="card binding">' +
+      '<div class="section-head" style="margin:0;align-items:flex-start"><h4>' + esc(binding.name) + '</h4>' +
+      '<button class="copy-btn" type="button" data-copy-target="' + esc(sampleId) + '">复制模板</button></div>' +
+      '<div class="chips">' + protocols + '</div>' +
+      '<p class="where"><b>写到哪里：</b>' + esc(binding.where) + '</p>' +
+      '<pre><code id="' + esc(sampleId) + '">' + esc(sample) + '</code></pre>' +
+      (notes ? '<p class="where">' + notes + '</p>' : '') +
+      '</article>';
+  }).join('');
+}
+
+function renderSafety() {
+  $('safetyList').innerHTML = ACP.safety.map((item) => '<li>' + esc(item) + '</li>').join('');
+}
+
+function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem('lpk-acp-theme'); } catch (error) { saved = null; }
+  const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#0d1410' : '#f2efe6');
+  $('themeBtn').setAttribute('aria-pressed', String(dark));
+  $('themeBtn').addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#0d1410' : '#f2efe6');
+    $('themeBtn').setAttribute('aria-pressed', String(next === 'dark'));
+    try { localStorage.setItem('lpk-acp-theme', next); } catch (error) { /* ignore */ }
+  });
+}
+
+renderStats();
+renderAgents();
+renderBindings();
+renderSafety();
+initTheme();
+
+$('copyPromptBtn').addEventListener('click', (event) => copyText(promptText(), event.currentTarget));
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('.copy-btn');
+  if (!button) return;
+  const targetId = button.dataset.copyTarget;
+  const text = button.dataset.copyText || (targetId ? $(targetId)?.textContent : '');
+  if (text) copyText(text, button);
+});
+</script>
+</body>
+</html>

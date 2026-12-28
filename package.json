@@ -1,7 +1,7 @@
 {
   "name": "llm-provider-kit",
-  "version": "0.7.0",
-  "description": "LLM Provider 配置注册表与配置页工具集（Schema v2）：Provider 的接入面、鉴权模式、计费、风险与运行时契约，可直接驱动表单与请求预览，并附在线 Demo 与配置页生成器。",
+  "version": "0.8.0",
+  "description": "LLM Provider 配置注册表与配置页工具集（Schema v2）：Provider 的接入面、鉴权模式、计费、风险与运行时契约，并附 ACP 配置目录（给编码 Agent 的客户端/Provider 绑定指南）、在线 Demo 与配置页生成器。",
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -42,7 +42,9 @@
     "CHANGELOG.md",
     "manifest.json",
     "llms.txt",
-    "NOTICE"
+    "NOTICE",
+    "acp.json",
+    "acp.md"
   ],
   "scripts": {
     "validate": "node bin/cli.mjs validate",
@@ -55,7 +57,9 @@
     "scaffold": "node scripts/scaffold.mjs",
     "test:scaffold": "node scripts/test-scaffold.mjs",
     "test:demo": "node scripts/test-demo-config.mjs",
-    "test:all": "npm test && npm run test:demo && npm run test:scaffold"
+    "test:all": "npm test && npm run test:demo && npm run test:scaffold && npm run test:acp",
+    "build:acp": "node scripts/build-acp.mjs",
+    "test:acp": "node scripts/test-acp.mjs"
   },
   "keywords": [
     "ai",
@@ -65,7 +69,8 @@
     "json-schema",
     "form-schema",
     "configuration",
-    "github-pages"
+    "github-pages",
+    "acp"
   ],
   "repository": {
     "type": "git",

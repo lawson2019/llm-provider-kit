@@ -1,6 +1,6 @@
 # 平台分发调研与授权缺口 — 2026-11-16
 
-> **历史快照说明**：本文写于 2026-11-16，当时 `package.json` 版本为 `0.6.0`，下文关于 tag / Release 的“现状”均指当时情况。当前版本为 **`0.7.0`**（2026-12-22 修订并发布 `v0.7.0` tag / Release）；最新发布状态以 GitHub Releases 为准。
+> **历史快照说明**：本文写于 2026-11-16，当时 `package.json` 版本为 `0.6.0`，下文关于 tag / Release 的“现状”均指当时情况。当前版本为 **`0.8.0`**（2026-12-28 加入 ACP 配置）；最新发布状态以 GitHub Releases 为准。
 
 发布物形态：Skill（`SKILL.md` frontmatter `name`/`description` + 脚本 + 公开数据 URL 引用），仓库 `lawson2019/llm-provider-kit`（public，默认分支 `main`）。
 

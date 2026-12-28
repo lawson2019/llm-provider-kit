@@ -65,6 +65,7 @@ LLM 프로바이더의 메타데이터 레지스트리로, 순수 JSON으로 제
 - [GitHub 저장소](https://github.com/lawson2019/llm-provider-kit)
 - [manifest.json](https://lawson2019.github.io/llm-provider-kit/manifest.json)
 - [llms.txt](https://lawson2019.github.io/llm-provider-kit/llms.txt)
+- [ACP 설정](https://lawson2019.github.io/llm-provider-kit/acp/)
 - [providers.json](https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/data/providers.json)
 - [tiers.json](https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/data/tiers.json)
 - [provider.schema.json](https://lawson2019.github.io/llm-provider-kit/schemas/provider.schema.json)

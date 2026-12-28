@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.0
+
+### Added（2026-12-28 ACP 配置）
+
+- **ACP 配置目录（Agent Client Protocol）**：新增 `acp.md`（给编码 Agent 读的配置指南 + 可直接复制的提示词）、`acp.json`（机器可读：15 个 ACP Agent、5 种 Provider 绑定、Zed / JetBrains `agent_servers` 形态、安全规则）与 `/acp/` 静态说明页（可复制入口链接、提示词、Agent 命令与绑定模板）。
+- **客户端形态**：Zed `~/.config/zed/settings.json`（或项目 `.zed/settings.json`）的自定义条目带 `"type": "custom"`；JetBrains AI Assistant `~/.jetbrains/acp.json` 不带 `type`；两者统一使用顶层 `agent_servers`。
+- **Agent 目录**：15 个条目取自官方 ACP Registry 2026-12-28 快照（`claude-acp`、`codex-acp`、`gemini`、`qwen-code`、`opencode`、`github-copilot-cli`、`codebuddy-code`、`kimi-code`、`cline`、`glm-acp-agent`、`factory-droid`、`kilo`、`goose`、`cursor`、`junie`）；`npx` 包固定到快照版本，`binary` 型标注需按官方文档安装。
+- **Provider 绑定（按协议，不按品牌）**：Claude Agent → `anthropic-messages`（`ANTHROPIC_BASE_URL` / `ANTHROPIC_MODEL` / `ANTHROPIC_AUTH_TOKEN` / `ANTHROPIC_API_KEY` / `ANTHROPIC_CUSTOM_HEADERS`）；Codex → `openai-responses`（`~/.codex/config.toml` 的 `wire_api = "responses"`）；OpenCode → `openai-chat` / `openai-responses`（`opencode.json`）；Qwen Code → `openai-chat` / `openai-responses` / `anthropic-messages`（`~/.qwen/settings.json` 的数组形 `modelProviders`）；Gemini CLI → `gemini-native`（`GEMINI_API_KEY` / `GEMINI_MODEL` / 自定义网关 `GOOGLE_GEMINI_BASE_URL`）。
+- **入口接入**：`manifest.json` 新增 `resources.acp` / `resources.acpGuide` / `resources.acpData`、对应 raw 回退与 `acpPrompt`；`llms.txt`、`SKILL.md`（第 7 节）、README（6 语言链接）与 Demo 介绍区新增 ACP 入口；`acp` 同时加入 npm `files`。
+- **构建与校验**：新增 `scripts/build-acp.mjs`（`acp/template.html` + `acp.json` → `acp/index.html`）与 `scripts/test-acp.mjs`（校验 Agent / 绑定 / 示例接入点与 `providers.json` 一致、指南与页面同步、无真实 Key 形态）；`npm run test:all` 纳入 `test:acp`；`pages.yml` 发布 `/acp/`、`/acp.md`、`/acp.json`；`validate.yml` 校验 `acp/index.html` 与提交版本一致。
+
+### Changed
+
+- 版本 `0.7.0` → `0.8.0`；`manifest.json` 与 `acp.json` 更新日期为 `2026-12-28`。
+- `docs/install.md`、`docs/integration.md`、`docs/platforms.md` 的当前版本说明同步到 `0.8.0`。
+
 ## 0.7.0
 
 ### Fixed（2026-12-22 独立评审修复）

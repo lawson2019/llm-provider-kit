@@ -65,6 +65,7 @@ The UI generated from the prompt supports five stacks — **React · Vue · Svel
 - [GitHub repository](https://github.com/lawson2019/llm-provider-kit)
 - [manifest.json](https://lawson2019.github.io/llm-provider-kit/manifest.json)
 - [llms.txt](https://lawson2019.github.io/llm-provider-kit/llms.txt)
+- [ACP configs](https://lawson2019.github.io/llm-provider-kit/acp/)
 - [providers.json](https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/data/providers.json)
 - [tiers.json](https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/data/tiers.json)
 - [provider.schema.json](https://lawson2019.github.io/llm-provider-kit/schemas/provider.schema.json)

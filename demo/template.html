@@ -839,6 +839,7 @@
       <button class="btn primary" id="introBrowse" type="button"></button>
       <button class="btn" id="introCopy" type="button" aria-live="polite"></button>
       <a class="btn" id="introSkill" href="https://lawson2019.github.io/llm-provider-kit/skills/llm-provider-kit/SKILL.md" target="_blank" rel="noopener"></a>
+      <a class="btn" id="introAcp" href="https://lawson2019.github.io/llm-provider-kit/acp/" target="_blank" rel="noopener"></a>
     </div>
   </div>
   <div class="intro-stats" aria-label="Registry statistics">
@@ -962,6 +963,7 @@ const I18N = {
     introCopy: '复制配置提示词',
     introCopied: '已复制',
     introSkill: '查看 Skill',
+    introAcp: 'ACP 配置',
     introProviders: 'Provider',
     introEndpoints: '接入点',
     introUpdated: '数据更新：{date}',
@@ -1087,6 +1089,7 @@ const I18N = {
     introCopy: 'Copy setup prompt',
     introCopied: 'Copied',
     introSkill: 'Read the Skill',
+    introAcp: 'ACP configs',
     introProviders: 'Providers',
     introEndpoints: 'Endpoints',
     introUpdated: 'Updated {date}',
@@ -2736,6 +2739,7 @@ function applyStaticTexts() {
   document.getElementById('introBrowse').textContent = t('introBrowse');
   document.getElementById('introCopy').textContent = t('introCopy');
   document.getElementById('introSkill').textContent = t('introSkill');
+  document.getElementById('introAcp').textContent = t('introAcp');
   document.getElementById('introProviders').textContent = DATA.providers.length;
   document.getElementById('introEndpoints').textContent = endpoints;
   document.getElementById('introProvidersLabel').textContent = t('introProviders');

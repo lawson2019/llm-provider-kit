@@ -48,6 +48,20 @@
 6. 只渲染各条目自己定义的字段，不要编造 Provider、接入点、分层、字段或状态标签。完成前把 Provider 与接入点计数与 manifest 基线核对；若不一致，停下并报告差异，不要靠猜测补齐。
 ```
 
+## ACP 配置（给编码 Agent 的链接）
+
+要把 Zed、JetBrains AI Assistant 等支持 ACP（Agent Client Protocol）的客户端配好，把这一条链接交给你的编码 Agent 即可：
+
+<https://lawson2019.github.io/llm-provider-kit/acp.md>
+
+它同时读取 [`acp.json`](https://lawson2019.github.io/llm-provider-kit/acp.json) 后，会按你的客户端写入 `agent_servers`（`command` / `args` / `env`），并在需要时把 Claude Agent、Codex、OpenCode、Qwen Code、Gemini CLI 接到注册表里的第三方 Provider：
+
+- [ACP 说明页](https://lawson2019.github.io/llm-provider-kit/acp/)：可复制给 AI 的提示词、Agent 目录与绑定模板。
+- [acp.md](https://lawson2019.github.io/llm-provider-kit/acp.md)：给 Agent 读的完整规则（2026-12-28 官方 ACP Registry 快照）。
+- [acp.json](https://lawson2019.github.io/llm-provider-kit/acp.json)：机器可读目录（15 个 Agent、5 种 Provider 绑定、Zed / JetBrains 配置形态）。
+
+> ACP 是客户端 ↔ 编码 Agent 的协议，不是 MCP。配置里的真实 API Key 不要写进仓库；仓库文件只用 `<YOUR_API_KEY>` 占位符。
+
 ## 能生成什么
 
 > 说明：下面的完整能力指**按上方提示词由 AI 助手生成的界面**。仓库自带的 `scaffold` 模板是**最小表单**（Provider 搜索/选择、注册表字段、接入点切换、请求预览与 `?provider=` 深链），用于本地快速起手；三种范围切换、模型拉取、自定义模型与图标开关请让 AI 按提示词补全，或直接体验在线 Demo。
@@ -65,6 +79,9 @@
 - [GitHub 仓库](https://github.com/lawson2019/llm-provider-kit)
 - [manifest.json](https://lawson2019.github.io/llm-provider-kit/manifest.json)
 - [llms.txt](https://lawson2019.github.io/llm-provider-kit/llms.txt)
+- [ACP 配置](https://lawson2019.github.io/llm-provider-kit/acp/)
+- [acp.md](https://lawson2019.github.io/llm-provider-kit/acp.md)
+- [acp.json](https://lawson2019.github.io/llm-provider-kit/acp.json)
 - [providers.json](https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/data/providers.json)
 - [tiers.json](https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/data/tiers.json)
 - [provider.schema.json](https://lawson2019.github.io/llm-provider-kit/schemas/provider.schema.json)

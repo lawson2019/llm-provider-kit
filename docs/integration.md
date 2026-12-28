@@ -7,8 +7,8 @@
 仓库还没有发布 npm 包时，可以直接引用源码，或先打包成本地 tgz：
 
 ```bash
-npm pack                       # 生成 llm-provider-kit-0.7.0.tgz
-npm install ./llm-provider-kit-0.7.0.tgz
+npm pack                       # 生成 llm-provider-kit-0.8.0.tgz
+npm install ./llm-provider-kit-0.8.0.tgz
 ```
 
 ```js
