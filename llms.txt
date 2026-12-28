@@ -9,8 +9,8 @@
 - [Provider registry](https://lawson2019.github.io/llm-provider-kit/data/providers.json): 108 providers with endpoints, auth, fields, billing, and risk metadata.
 - [Tiers](https://lawson2019.github.io/llm-provider-kit/data/tiers.json): Starter 12 / Mainstream 37 / Full 108.
 - [Schema](https://lawson2019.github.io/llm-provider-kit/schemas/provider.schema.json): Provider JSON schema.
-- [Live demo](https://lawson2019.github.io/llm-provider-kit/): searchable Chinese/English UI with request preview.
-- [ACP configs](https://lawson2019.github.io/llm-provider-kit/acp/): one link for coding agents — read [acp.md](https://lawson2019.github.io/llm-provider-kit/acp.md) + [acp.json](https://lawson2019.github.io/llm-provider-kit/acp.json) to generate Zed / JetBrains `agent_servers` entries and bind Claude Agent, Codex, OpenCode, Qwen Code or Gemini CLI to a provider.
+- [Live demo](https://lawson2019.github.io/llm-provider-kit/): searchable Chinese/English UI with request preview; switch to ACP mode via `?mode=acp` (or the Provider / ACP toggle in the page).
+- [ACP configs](https://lawson2019.github.io/llm-provider-kit/acp/): one link for coding agents — read [acp.md](https://lawson2019.github.io/llm-provider-kit/acp.md) + [acp.json](https://lawson2019.github.io/llm-provider-kit/acp.json) to configure **52 ACP agents** (46 official ACP Registry + TRAE CLI, OpenHands, Blackbox AI, Docker Agent, AgentPool from vendor docs + ZCode community bridge) across **19 ACP clients** (Zed, JetBrains, VS Code, Neovim, Emacs, Obsidian, TRAE, Cursor, Windsurf, …), and bind Claude Agent, Codex, OpenCode, Qwen Code or Gemini CLI to a provider.
 
 ## How to use
 
@@ -21,7 +21,7 @@
 5. Deep-link with `?provider=<id>` using IDs listed in `providers.json`.
 6. Keep API keys local. Never save or log secrets; send one only to the selected provider when the user explicitly lists models.
 7. The bundled `scaffold` CLI requires a cloned repository and generates only a minimal form (search/select, registry fields, request preview, deep link). For the full runtime panel described above, generate directly from this guide or try the live demo; do not claim the scaffold already has scope switching, model listing, custom models, or an icon toggle.
-8. For ACP (Agent Client Protocol) configuration, read `acp.md` and `acp.json`: pick a client (Zed / JetBrains AI Assistant), use the exact `command` and `args` from `acp.json` `agents[]`, and only bind a provider when `endpoint.protocol` matches a binding's `acceptsProtocols`. Keep real API keys out of repositories; ask the user for model IDs instead of inventing them.
+8. For ACP (Agent Client Protocol) configuration, read `acp.md` and `acp.json`: pick a client from `acp.json` `clients[]` (19 clients: Zed, JetBrains AI Assistant, VS Code, Neovim, Emacs, Obsidian, TRAE, Cursor, Windsurf, …), use the exact `command` and `args` from `acp.json` `agents[]` (52 agents; check `origin` — ZCode is a community bridge, not official), and only bind a provider when `endpoint.protocol` matches a binding's `acceptsProtocols`. Keep real API keys out of repositories; ask the user for model IDs instead of inventing them. The live demo also has an ACP mode: `https://lawson2019.github.io/llm-provider-kit/?mode=acp`.
 
 ## Fallback URLs
 

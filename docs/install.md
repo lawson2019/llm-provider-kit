@@ -1,4 +1,4 @@
-# 安装与引用指南 — llm-provider-kit 0.8.0
+# 安装与引用指南 — llm-provider-kit 0.9.0
 
 仓库：<https://github.com/lawson2019/llm-provider-kit>（public，默认分支 `main`）
 Skill 目录：`skills/llm-provider-kit/`（已在 `main` 上，Pages 与 raw 均可直接读取）

@@ -32,6 +32,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+
+## ACP 图标与客户端图标
+
+- `assets/acp-icons/agents/` 与 `assets/acp-icons/clients/` 中的图标用于在 Demo 与 `/acp/` 页面识别 ACP Agent 与客户端，均来自对应项目的公开资源（ACP 官方 Registry 的 `icon` 字段、各项目官方 GitHub 仓库 / 官网 favicon / 品牌头像，以及 Simple Icons 等公开图标库）。
+- 图标版权与商标归各自项目 / 厂商所有；本仓库仅作识别用途，不代表任何厂商的赞助、认可或合作。
+- 若某个图标权利人希望下架或更正署名，请在仓库 Issue 中提出，我们会移除或替换。
+
 ## 品牌名称与商标
 
 - `data/providers.json` 中出现的 Provider 名称、品牌名称与 Logo 归各自所有者所有。

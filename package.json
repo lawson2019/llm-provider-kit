@@ -1,7 +1,7 @@
 {
   "name": "llm-provider-kit",
-  "version": "0.8.0",
-  "description": "LLM Provider 配置注册表与配置页工具集（Schema v2）：Provider 的接入面、鉴权模式、计费、风险与运行时契约，并附 ACP 配置目录（给编码 Agent 的客户端/Provider 绑定指南）、在线 Demo 与配置页生成器。",
+  "version": "0.9.0",
+  "description": "LLM Provider 配置注册表与配置页工具集（Schema v2）：Provider 的接入面、鉴权模式、计费、风险与运行时契约，并附 ACP 配置目录（52 个 ACP Agent、19 个客户端、5 种 Provider 绑定）、在线 Demo（可在 Provider / ACP 间切换）与配置页生成器。",
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -44,7 +44,10 @@
     "llms.txt",
     "NOTICE",
     "acp.json",
-    "acp.md"
+    "acp.md",
+    "acp",
+    "demo",
+    "assets/acp-icons"
   ],
   "scripts": {
     "validate": "node bin/cli.mjs validate",

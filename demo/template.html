@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM Provider Kit · Provider 配置页</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121513'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%23c8ff65'%3ELP%3C/text%3E%3C/svg%3E">
 <meta name="description" content="AI Provider 的配置元数据：baseURL、鉴权头、多接入点、表单字段与请求预览。无运行时依赖，MIT。">
 <meta property="og:title" content="LLM Provider Kit — 108 providers, 142 endpoints, 5 stacks">
 <meta property="og:description" content="A public JSON registry for AI provider settings. 108 providers / 142 endpoints / 5 stacks. No clone: let your coding agent read manifest.json + SKILL.md.">
@@ -662,6 +663,64 @@
   .foot a { border-bottom: 1px solid var(--line); }
   .foot a:hover { color: var(--accent); border-color: var(--accent); }
 
+
+  /* ===== ACP directory + Provider/ACP mode switch ===== */
+  .mode-nav { max-width: 1280px; margin: 16px auto 0; padding: 0 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mode-tab { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; border: 2px solid var(--ink);
+    background: var(--panel); color: var(--ink); text-align: left; box-shadow: 4px 4px 0 var(--ink); cursor: pointer; }
+  .mode-tab:hover { background: var(--accent-soft); box-shadow: 2px 2px 0 var(--ink); transform: translate(1px, 1px); }
+  .mode-tab.on { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--accent); }
+  html[data-theme="dark"] .mode-tab.on { background: var(--accent); color: var(--accent-ink); box-shadow: 4px 4px 0 var(--paper); }
+  .mode-tab .mode-kicker { font-family: "Arial Black", "Helvetica Neue", Impact, var(--mono); font-size: 18px; letter-spacing: -.04em; line-height: 1; }
+  .mode-tab .mode-copy { min-width: 0; display: grid; gap: 2px; flex: 1; }
+  .mode-tab .mode-copy b { font-size: 12.5px; }
+  .mode-tab .mode-copy small { color: var(--muted); font-size: 10px; letter-spacing: .02em; }
+  .mode-tab.on .mode-copy small { color: var(--phosphor); }
+  html[data-theme="dark"] .mode-tab.on .mode-copy small { color: var(--accent-ink); }
+  .mode-tab .mode-state { font-size: 9px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid currentColor; padding: 2px 6px; white-space: nowrap; }
+  .mode-tab.on .mode-state { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  html[data-theme="dark"] .mode-tab.on .mode-state { background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); }
+  body[data-mode="acp"] .intro::before { content: "+ ACP / AGENTS + CLIENTS"; }
+  #tour[hidden] { display: none !important; }
+  .acp-desc { margin: 12px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--ink); }
+  .acp-quick-body { padding: 12px; display: grid; gap: 10px; }
+  .acp-target-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .acp-target-row .scope-label { color: var(--muted); }
+  .acp-target-seg { display: inline-flex; border: 1px solid var(--ink); background: var(--ink); gap: 1px; }
+  .acp-target-seg button { border: 0; background: var(--ink); color: var(--paper); padding: 4px 10px; font-size: 10.5px; cursor: pointer; letter-spacing: .03em; }
+  .acp-target-seg button.on { background: var(--accent); color: var(--accent-ink); }
+  .acp-target-path { color: var(--muted); font-size: 11px; }
+  .acp-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .acp-actions .quick-switch { margin-left: auto; }
+  .acp-json { border: 1px solid var(--ink); overflow: hidden; }
+  .acp-json-head { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; background: var(--ink); color: var(--paper); font-size: 10px; gap: 8px; letter-spacing: .04em; }
+  html[data-theme="dark"] .acp-json-head { background: var(--accent); color: var(--accent-ink); }
+  .acp-json pre { margin: 0; max-height: 300px; }
+  .acp-command-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border: 1px solid var(--line); background: var(--panel); padding: 8px 10px; }
+  .acp-command-box code { flex: 1; min-width: 180px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; word-break: break-all; }
+  .acp-meta-note { color: var(--muted); font-size: 11px; line-height: 1.65; }
+  .acp-block { border: 1px solid var(--line); background: var(--panel-2); padding: 11px 12px; margin-bottom: 10px; }
+  .acp-block h4 { margin: 0 0 6px; font-size: 11.5px; }
+  .acp-block p { margin: 0 0 6px; font-size: 11.5px; line-height: 1.65; }
+  .acp-block ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+  .acp-inline-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 8px; }
+  .acp-inline-tags span { font-size: 10px; border: 1px solid var(--line); background: var(--panel); padding: 1px 6px; }
+  .acp-pair { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .acp-pair button { border: 1px solid var(--ink); background: var(--panel); color: var(--ink); padding: 4px 9px; font-size: 10.5px; cursor: pointer; }
+  .acp-pair button:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .acp-banner-actions { margin-top: 8px; }
+  .acp-setup-text { margin: 0; font-size: 12px; line-height: 1.75; }
+  .acp-details { border: 1px solid var(--line); background: var(--panel); padding: 9px 11px; }
+  .acp-details summary { cursor: pointer; font-size: 11px; color: var(--muted); letter-spacing: .03em; }
+  .acp-details pre { margin-top: 8px; border: 0; }
+  .acp-links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; font-size: 11.5px; }
+  .acp-links a { color: var(--accent); word-break: break-all; }
+  @media (max-width: 600px) {
+    .mode-nav { grid-template-columns: 1fr; padding: 0 16px; margin-top: 12px; gap: 8px; }
+    .mode-tab { padding: 9px 11px; gap: 9px; }
+    .mode-tab .mode-kicker { font-size: 16px; }
+  }
+
   @media (max-width: 900px) {
     .intro { padding: 18px 16px; box-shadow: 5px 5px 0 var(--ink); }
     html[data-theme="dark"] .intro { box-shadow: 5px 5px 0 var(--accent); }
@@ -825,10 +884,23 @@
 </header>
 
 <div class="demo-strip" aria-hidden="true">
-  <span>[ ASCII + PIXELS ] / PROVIDER CONFIG</span>
-  <span class="strip-mid">108 PROVIDERS · 142 ENDPOINTS · 5 STACKS · 0 RUNTIME DEPS</span>
-  <span>NO CLONE / NO STORED KEYS</span>
+  <span id="stripLeft">[ ASCII + PIXELS ] / PROVIDER CONFIG</span>
+  <span class="strip-mid" id="stripMid">108 PROVIDERS · 142 ENDPOINTS · 5 STACKS · 0 RUNTIME DEPS</span>
+  <span id="stripRight">NO CLONE / NO STORED KEYS</span>
 </div>
+
+<nav class="mode-nav" id="modeNav" aria-label="配置类型">
+  <button class="mode-tab on" id="modeProvider" type="button" data-mode="provider" aria-pressed="true">
+    <span class="mode-kicker">PROVIDER</span>
+    <span class="mode-copy"><b id="modeProviderTitle"></b><small id="modeProviderSub"></small></span>
+    <span class="mode-state" id="modeProviderState"></span>
+  </button>
+  <button class="mode-tab" id="modeAcp" type="button" data-mode="acp" aria-pressed="false">
+    <span class="mode-kicker">ACP</span>
+    <span class="mode-copy"><b id="modeAcpTitle"></b><small id="modeAcpSub"></small></span>
+    <span class="mode-state" id="modeAcpState"></span>
+  </button>
+</nav>
 
 <section class="intro" aria-labelledby="introTitle">
   <div class="intro-copy">
@@ -852,7 +924,7 @@
   </div>
 </section>
 
-<section class="tour" aria-labelledby="tourTitle">
+<section class="tour" id="tour" aria-labelledby="tourTitle">
   <div class="tour-head">
     <div>
       <p class="eyebrow" id="tourEyebrow"></p>
@@ -1074,6 +1146,105 @@ const I18N = {
     riskTitle: '风险 {level} / {variant}',
     footLeft: 'LLM Provider Kit · 数据来自 {link} · MIT',
     footRight: '接入前请按厂商官方文档复核端点、鉴权与计费。图标：Lobe Icons（MIT）与厂商 favicon，商标归各自所有者。',
+
+    modeProviderTitle: 'Provider 配置',
+    modeProviderSub: '{p} 个 Provider · {e} 个接入点',
+    modeAcpTitle: 'ACP 配置',
+    modeAcpSub: '{a} 个 Agent · {c} 个客户端',
+    modeCurrent: '当前',
+    modeSwitch: '切换 →',
+    acpTitle: 'LLM Provider Kit · ACP 配置目录',
+    acpMetaDesc: 'ACP（Agent Client Protocol）Agent 与客户端目录：图标、启动命令、配置 JSON 与 AI 提示词，覆盖官方 Registry 与厂商 / 社区条目。',
+    acpOgDesc: '像浏览 Provider 一样浏览 ACP Agent 与客户端，一键复制配置 JSON 或 AI 提示词。',
+    acpSubtitle: '可校验的 ACP Agent / 客户端目录 + 配置提示词 · 公开只读',
+    acpIntroEyebrow: 'ACP DIRECTORY · AGENTS + CLIENTS',
+    acpIntroTitle: '把任意编码 Agent，接进你的编辑器。',
+    acpIntroLede: '收录 {a} 个 ACP Agent（官方 Registry {r} 个）与 {c} 个 ACP 客户端。和 Provider 配置一样按图标浏览、搜索、筛选；选好后复制配置 JSON，或让 AI 按提示词帮你写入项目。',
+    acpIntroBrowse: '浏览 ACP 目录',
+    acpIntroCopy: '复制 ACP 提示词',
+    acpIntroSkill: 'ACP 指南',
+    acpIntroLink: '独立 ACP 页',
+    acpIntroAgents: 'ACP Agent',
+    acpIntroClients: 'ACP 客户端',
+    acpIntroNote: 'Registry {r} · 厂商文档 {o} · 社区桥接 {c} · 不保存 Key',
+    acpStripLeft: '[ ACP / AGENTS + CLIENTS ]',
+    acpStripMid: '{a} AGENTS · {c} CLIENTS · {r} REGISTRY · {t} TOTAL',
+    acpStripRight: 'COPY JSON / COPY AI PROMPT',
+    acpStats: '{a} 个 ACP Agent / {c} 个客户端',
+    acpSearchPlaceholder: '搜索 ACP 名称 / id / 命令 / 描述，例如 trae、zcode、openhands…',
+    acpScopeLabel: 'ACP 范围',
+    acpScopeAll: '全部 {n}',
+    acpScopeAgents: 'Agent {n}',
+    acpScopeClients: '客户端 {n}',
+    acpScopeAllHint: '全部 ACP Agent 与客户端',
+    acpScopeAgentsHint: '仅编码 Agent',
+    acpScopeClientsHint: '仅 ACP 客户端 / 宿主',
+    acpChipAll: '全部 {n}',
+    acpOriginRegistry: '官方 Registry {n}',
+    acpOriginOfficialAgent: '官方文档 {n}',
+    acpOriginOfficialAll: '官方 / 客户端 {n}',
+    acpOriginCommunity: '社区桥接 {n}',
+    clientCatIde: 'IDE',
+    clientCatEditor: '编辑器',
+    clientCatDesktop: '桌面应用',
+    clientCatTerminal: '终端',
+    clientCatWeb: 'Web',
+    acpEmptyList: '没有匹配的 ACP 条目',
+    acpEmptyDetail: '选择左侧的 ACP Agent 或客户端查看配置；也可以调整搜索或筛选条件。',
+    kindAgent: 'Agent',
+    kindClient: '客户端',
+    badgeRegistry: '官方 Registry',
+    badgeOfficial: '官方文档',
+    badgeCommunity: '社区桥接',
+    badgeLegacy: '旧版 ID',
+    badgeBinding: 'Provider 绑定',
+    integrationBuiltin: '内置',
+    integrationExtension: '扩展',
+    integrationPlugin: '插件',
+    integrationCli: 'CLI',
+    acpQuickTitle: '客户端配置',
+    acpQuickHint: '选好写入哪个客户端；只合并 agent_servers 条目。',
+    acpTargetLabel: '写入客户端',
+    acpConfigPath: '配置文件：{path}',
+    acpConfigProjectPath: '或项目级：{path}',
+    acpCopyJson: '复制配置 JSON',
+    acpCopyTemplate: '复制模板',
+    acpCopyPrompt: '复制 AI 提示词',
+    acpCopyCommand: '复制命令',
+    acpCopyInstall: '复制安装命令',
+    acpJsonCopied: '已复制 JSON',
+    acpPromptCopied: '已复制提示词',
+    acpCommandCopied: '已复制命令',
+    acpShowIcons: '显示图标',
+    acpLaunchTitle: '启动命令',
+    acpLaunchNoInstall: 'npx 型不需要手动安装，客户端首次启动时会按需拉取固定版本。',
+    acpInstallTitle: '安装',
+    acpInstallLabel: '安装命令',
+    acpInstallNoteTitle: '安装说明',
+    acpBindingTitle: 'Provider 绑定 · {id}',
+    acpBindingNoneTitle: 'Provider 绑定',
+    acpNoBinding: '该 Agent 没有内置的第三方 Provider 绑定；模型与鉴权由 Agent 自己管理，以官方文档为准。',
+    acpBindingWhere: '写到哪里',
+    acpBindingProtocols: '接受的协议',
+    acpBindingMapping: '映射规则',
+    acpBindingUnsupported: '不支持',
+    acpBindingTemplate: '绑定模板（参考，Key 为占位符）',
+    acpBindingSelected: 'Provider 面板当前选择：{name}（{id}）· 模型：{model}',
+    acpBindingNoProvider: 'Provider 面板当前选择：{name}（{id}）· 尚未填写模型 ID',
+    acpBindingPickProvider: '去 Provider 面板选 Provider / 模型 →',
+    acpBindingPromptNote: '复制 AI 提示词时，会把当前 Provider 与模型一并交给 AI：它会从 providers.json 找到匹配接入点，再按上面的绑定规则生成配置。',
+    acpClientSetupTitle: '如何启用 ACP',
+    acpClientPromptHint: '把当前客户端、启用方式与官方文档链接交给你的 AI，让它帮你完成配置。',
+    acpClientPromptBtn: '复制 AI 提示词',
+    acpClientWebsite: '官网 ↗',
+    acpClientDocs: '文档 ↗',
+    acpClientPairTitle: '推荐搭配的 ACP Agent',
+    acpClientPairHint: '点一下直接跳到该 Agent 的配置；Key 用占位符。',
+    acpClientMeta: '类型：{cat} · 接入方式：{integration}',
+    acpSourcesTitle: '来源',
+    acpRelatedTitle: '相关链接',
+    acpFootLeft: 'LLM Provider Kit · ACP 数据来自 {link} · MIT',
+    acpFootRight: 'ACP 命令与版本来自官方 Registry、Zed ACP 目录与厂商文档；社区桥接已在条目中标注。图标来自 ACP Registry、Simple Icons、Lobe Icons、厂商站点与 GitHub 头像，商标归各自所有者。',
     listSep: '、',
   },
   en: {
@@ -1200,6 +1371,105 @@ const I18N = {
     riskTitle: 'Risk {level} / {variant}',
     footLeft: 'LLM Provider Kit · Data from {link} · MIT',
     footRight: 'Before integrating, verify endpoints, auth and billing against the vendor\u2019s official docs. Icons: Lobe Icons (MIT) and vendor favicons; trademarks belong to their owners.',
+
+    modeProviderTitle: 'Provider config',
+    modeProviderSub: '{p} providers · {e} endpoints',
+    modeAcpTitle: 'ACP config',
+    modeAcpSub: '{a} agents · {c} clients',
+    modeCurrent: 'Active',
+    modeSwitch: 'Switch →',
+    acpTitle: 'LLM Provider Kit · ACP directory',
+    acpMetaDesc: 'ACP (Agent Client Protocol) agents and clients with icons, launch commands, config JSON and copy-ready AI prompts — official Registry plus vendor and community entries.',
+    acpOgDesc: 'Browse ACP agents and clients like providers, then copy config JSON or an AI prompt.',
+    acpSubtitle: 'Verifiable ACP agent & client directory with copy-ready prompts · public read-only',
+    acpIntroEyebrow: 'ACP DIRECTORY · AGENTS + CLIENTS',
+    acpIntroTitle: 'Plug any coding agent into your editor.',
+    acpIntroLede: '{a} ACP agents ({r} from the official Registry) and {c} ACP clients. Browse, search and filter them with icons just like Provider config; then copy the config JSON or let your AI apply the prompt.',
+    acpIntroBrowse: 'Browse ACP directory',
+    acpIntroCopy: 'Copy ACP prompt',
+    acpIntroSkill: 'ACP guide',
+    acpIntroLink: 'Standalone ACP page',
+    acpIntroAgents: 'ACP agents',
+    acpIntroClients: 'ACP clients',
+    acpIntroNote: 'Registry {r} · vendor docs {o} · community {c} · no stored keys',
+    acpStripLeft: '[ ACP / AGENTS + CLIENTS ]',
+    acpStripMid: '{a} AGENTS · {c} CLIENTS · {r} REGISTRY · {t} TOTAL',
+    acpStripRight: 'COPY JSON / COPY AI PROMPT',
+    acpStats: '{a} ACP agents / {c} clients',
+    acpSearchPlaceholder: 'Search ACP name / id / command / description, e.g. trae, zcode, openhands…',
+    acpScopeLabel: 'ACP scope',
+    acpScopeAll: 'All {n}',
+    acpScopeAgents: 'Agents {n}',
+    acpScopeClients: 'Clients {n}',
+    acpScopeAllHint: 'All ACP agents and clients',
+    acpScopeAgentsHint: 'Coding agents only',
+    acpScopeClientsHint: 'ACP client apps and hosts only',
+    acpChipAll: 'All {n}',
+    acpOriginRegistry: 'Registry {n}',
+    acpOriginOfficialAgent: 'Official docs {n}',
+    acpOriginOfficialAll: 'Official / clients {n}',
+    acpOriginCommunity: 'Community {n}',
+    clientCatIde: 'IDE',
+    clientCatEditor: 'Editor',
+    clientCatDesktop: 'Desktop app',
+    clientCatTerminal: 'Terminal',
+    clientCatWeb: 'Web',
+    acpEmptyList: 'No matching ACP entries',
+    acpEmptyDetail: 'Select an ACP agent or client on the left, or adjust your search / filters.',
+    kindAgent: 'Agent',
+    kindClient: 'Client',
+    badgeRegistry: 'Official Registry',
+    badgeOfficial: 'Official docs',
+    badgeCommunity: 'Community bridge',
+    badgeLegacy: 'Legacy ID',
+    badgeBinding: 'Provider binding',
+    integrationBuiltin: 'Built-in',
+    integrationExtension: 'Extension',
+    integrationPlugin: 'Plugin',
+    integrationCli: 'CLI',
+    acpQuickTitle: 'Client config',
+    acpQuickHint: 'Pick where to write it; merge only the agent_servers entry.',
+    acpTargetLabel: 'Target client',
+    acpConfigPath: 'Config file: {path}',
+    acpConfigProjectPath: 'or project-level: {path}',
+    acpCopyJson: 'Copy config JSON',
+    acpCopyTemplate: 'Copy template',
+    acpCopyPrompt: 'Copy AI prompt',
+    acpCopyCommand: 'Copy command',
+    acpCopyInstall: 'Copy install command',
+    acpJsonCopied: 'Config copied',
+    acpPromptCopied: 'Prompt copied',
+    acpCommandCopied: 'Command copied',
+    acpShowIcons: 'Show icons',
+    acpLaunchTitle: 'Launch command',
+    acpLaunchNoInstall: 'npx entries need no manual install; the client fetches the pinned version on first launch.',
+    acpInstallTitle: 'Install',
+    acpInstallLabel: 'Install command',
+    acpInstallNoteTitle: 'Install note',
+    acpBindingTitle: 'Provider binding · {id}',
+    acpBindingNoneTitle: 'Provider binding',
+    acpNoBinding: 'This agent has no built-in third-party provider binding; models and auth are managed by the agent itself — follow its official docs.',
+    acpBindingWhere: 'Where it goes',
+    acpBindingProtocols: 'Accepted protocols',
+    acpBindingMapping: 'Mapping',
+    acpBindingUnsupported: 'Unsupported',
+    acpBindingTemplate: 'Binding template (reference, keys are placeholders)',
+    acpBindingSelected: 'Current Provider-mode selection: {name} ({id}) · model: {model}',
+    acpBindingNoProvider: 'Current Provider-mode selection: {name} ({id}) · no model ID yet',
+    acpBindingPickProvider: 'Pick a provider / model in Provider mode →',
+    acpBindingPromptNote: 'The copied AI prompt includes the current provider and model: the AI resolves the matching endpoint in providers.json, then applies the binding rules above.',
+    acpClientSetupTitle: 'How to enable ACP',
+    acpClientPromptHint: 'Hand this client, its setup notes and docs to your AI and let it finish the configuration.',
+    acpClientPromptBtn: 'Copy AI prompt',
+    acpClientWebsite: 'Website ↗',
+    acpClientDocs: 'Docs ↗',
+    acpClientPairTitle: 'Suggested ACP agents',
+    acpClientPairHint: 'Click to jump to that agent config; keys stay as placeholders.',
+    acpClientMeta: 'Type: {cat} · Integration: {integration}',
+    acpSourcesTitle: 'Sources',
+    acpRelatedTitle: 'Related links',
+    acpFootLeft: 'LLM Provider Kit · ACP data from {link} · MIT',
+    acpFootRight: 'ACP commands and versions come from the official Registry, Zed ACP directory and vendor docs; community bridges are labelled. Icons: ACP Registry, Simple Icons, Lobe Icons, vendor sites and GitHub avatars; trademarks belong to their owners.',
     listSep: ', ',
   },
 };
@@ -1308,6 +1578,36 @@ const FOOT_LINK_HTML = '<a href="https://github.com/lawson2019/llm-provider-kit/
 
 const DEMO_PARAMS = new URLSearchParams(location.search);
 
+// ============ ACP 目录数据（与 Provider 面板共用同一套列表/详情布局） ============
+const ACP = DATA.acp ?? { agents: [], clients: [], providerBindings: [], clientShapes: [], catalog: {} };
+const ACP_AGENTS = ACP.agents ?? [];
+const ACP_CLIENTS = ACP.clients ?? [];
+const ACP_BINDINGS = ACP.providerBindings ?? [];
+const ACP_ENTRIES = [
+  ...ACP_AGENTS.map((entry) => ({ ...entry, kind: 'agent', origin: entry.origin ?? (entry.registryId ? 'registry' : 'official') })),
+  ...ACP_CLIENTS.map((entry) => ({ ...entry, kind: 'client', origin: 'official' })),
+];
+const ACP_CLIENT_CAT_KEYS = {
+  ide: 'clientCatIde', editor: 'clientCatEditor', desktop: 'clientCatDesktop', terminal: 'clientCatTerminal', web: 'clientCatWeb',
+};
+const ACP_INTEGRATION_KEYS = {
+  builtin: 'integrationBuiltin', extension: 'integrationExtension', plugin: 'integrationPlugin', cli: 'integrationCli',
+};
+const clientCatLabel = (key) => t(ACP_CLIENT_CAT_KEYS[key] ?? 'kindClient');
+const acpIntegrationLabel = (key) => t(ACP_INTEGRATION_KEYS[key] ?? 'integrationBuiltin');
+const acpOriginBadge = (entry) => entry.origin === 'registry'
+  ? t('badgeRegistry')
+  : (entry.origin === 'community' ? t('badgeCommunity') : t('badgeOfficial'));
+
+const requestedMode = DEMO_PARAMS.get('mode') === 'acp' ? 'acp' : 'provider';
+const requestedAcp = DEMO_PARAMS.get('acp');
+const requestedAcpEntry = ACP_ENTRIES.find((entry) => entry.id === requestedAcp) ?? null;
+const requestedAcpScope = DEMO_PARAMS.get('acpScope');
+const initialAcpScope = ['all', 'agent', 'client'].includes(requestedAcpScope)
+  ? requestedAcpScope
+  : (requestedAcpEntry ? (requestedAcpEntry.kind === 'client' ? 'client' : 'agent') : 'all');
+const initialAcpTarget = DEMO_PARAMS.get('acpClient') === 'jetbrains' ? 'jetbrains' : 'zed';
+
 const ALL_PROVIDER_IDS = (DATA.providers ?? []).map((p) => p.id);
 const STARTER_TIER = (DATA.tiers ?? []).find((tier) => tier.id === 'starter');
 const COMMON_PROVIDER_IDS = STARTER_TIER?.providerIds?.length
@@ -1328,6 +1628,12 @@ const initialCustomIds = initialScope === 'custom'
   : (requestedProviders.length ? requestedProviders : COMMON_PROVIDER_IDS);
 
 const state = {
+  mode: requestedMode,
+  acpScope: initialAcpScope,
+  acpOrigin: '',
+  acpClientCategory: '',
+  selectedAcp: requestedAcpEntry?.id ?? ACP_AGENTS[0]?.id ?? ACP_CLIENTS[0]?.id ?? null,
+  acpTarget: initialAcpTarget,
   scope: initialScope,
   customIds: new Set(initialCustomIds),
   category: '',
@@ -1408,13 +1714,26 @@ function scopedProviders() {
 
 function syncUrl() {
   const url = new URL(location.href);
-  url.searchParams.set('scope', state.scope);
-  if (state.scope === 'custom') {
-    const ids = [...state.customIds];
-    if (ids.length) url.searchParams.set('providers', ids.join(','));
-    else url.searchParams.delete('providers');
+  if (state.mode === 'acp') {
+    url.searchParams.set('mode', 'acp');
+    if (state.selectedAcp) url.searchParams.set('acp', state.selectedAcp);
+    if (state.acpScope !== 'all') url.searchParams.set('acpScope', state.acpScope);
+    else url.searchParams.delete('acpScope');
+    if (state.acpTarget !== 'zed') url.searchParams.set('acpClient', state.acpTarget);
+    else url.searchParams.delete('acpClient');
   } else {
-    url.searchParams.delete('providers');
+    url.searchParams.delete('mode');
+    url.searchParams.delete('acp');
+    url.searchParams.delete('acpScope');
+    url.searchParams.delete('acpClient');
+    url.searchParams.set('scope', state.scope);
+    if (state.scope === 'custom') {
+      const ids = [...state.customIds];
+      if (ids.length) url.searchParams.set('providers', ids.join(','));
+      else url.searchParams.delete('providers');
+    } else {
+      url.searchParams.delete('providers');
+    }
   }
   if (state.showIcons) url.searchParams.delete('icons');
   else url.searchParams.set('icons', '0');
@@ -1422,6 +1741,10 @@ function syncUrl() {
 }
 
 function renderScope() {
+  if (state.mode === 'acp') {
+    renderAcpScope();
+    return;
+  }
   const label = document.getElementById('scopeLabel');
   if (label) label.textContent = t('scopeLabel');
   const seg = document.getElementById('scopeSeg');
@@ -1470,6 +1793,10 @@ function currentProviders() {
 }
 
 function renderChips() {
+  if (state.mode === 'acp') {
+    renderAcpChips();
+    return;
+  }
   const chips = document.getElementById('chips');
   chips.replaceChildren();
   const scopeProviders = scopedProviders();
@@ -2722,60 +3049,894 @@ function renderDetail() {
   renderProviderDetail();
 }
 
-function applyStaticTexts() {
-  document.title = t('title');
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) metaDesc.content = t('metaDesc');
-  const ogDesc = document.querySelector('meta[property="og:description"]');
-  if (ogDesc) ogDesc.content = t('ogDesc');
-  document.getElementById('subtitle').textContent = t('subtitle');
-  const endpoints = DATA.providers.reduce((n, provider) => n + (provider.endpoints?.length ?? 0), 0);
-  document.getElementById('introEyebrow').textContent = t('introEyebrow');
-  document.getElementById('introTitle').textContent = t('introTitle');
-  document.getElementById('introLede').textContent = t('introLede', {
-    p: DATA.providers.length,
-    e: endpoints,
+// ============ ACP 目录：范围 / 筛选 / 列表 / 详情 ============
+function acpEntriesForScope() {
+  if (state.acpScope === 'client') {
+    let list = ACP_ENTRIES.filter((entry) => entry.kind === 'client');
+    if (state.acpClientCategory) list = list.filter((entry) => entry.category === state.acpClientCategory);
+    return list;
+  }
+  let list = ACP_ENTRIES;
+  if (state.acpScope === 'agent') list = list.filter((entry) => entry.kind === 'agent');
+  if (state.acpOrigin) list = list.filter((entry) => entry.origin === state.acpOrigin);
+  return list;
+}
+
+function currentAcpEntries() {
+  const list = acpEntriesForScope();
+  const q = state.query.trim().toLowerCase();
+  if (!q) return list;
+  return list.filter((entry) => {
+    const hay = [
+      entry.id, entry.name, entry.description, entry.descriptionZh, entry.command,
+      ...(entry.args ?? []), entry.source, entry.website, entry.license, entry.registryId,
+      entry.origin, entry.category, entry.integration, entry.setup, entry.setupEn,
+      entry.providerBinding, ...(entry.notes ?? []), ...(entry.authors ?? []),
+    ].join(' ').toLowerCase();
+    return hay.includes(q);
   });
-  document.getElementById('introBrowse').textContent = t('introBrowse');
-  document.getElementById('introCopy').textContent = t('introCopy');
-  document.getElementById('introSkill').textContent = t('introSkill');
-  document.getElementById('introAcp').textContent = t('introAcp');
-  document.getElementById('introProviders').textContent = DATA.providers.length;
-  document.getElementById('introEndpoints').textContent = endpoints;
-  document.getElementById('introProvidersLabel').textContent = t('introProviders');
-  document.getElementById('introEndpointsLabel').textContent = t('introEndpoints');
-  document.getElementById('introUpdated').textContent = t('introUpdated', { date: DATA.updatedAt });
-  document.getElementById('introNote').textContent = t('introNote');
+}
+
+function currentAcpEntry() {
+  return ACP_ENTRIES.find((entry) => entry.id === state.selectedAcp) ?? null;
+}
+
+function renderAcpScope() {
+  const label = document.getElementById('scopeLabel');
+  if (label) label.textContent = t('acpScopeLabel');
+  const seg = document.getElementById('scopeSeg');
+  if (!seg) return;
+  seg.replaceChildren();
+  const acp = acpCatalogCounts();
+  const modes = [
+    ['all', t('acpScopeAll', { n: acp.total }), t('acpScopeAllHint')],
+    ['agent', t('acpScopeAgents', { n: acp.agents }), t('acpScopeAgentsHint')],
+    ['client', t('acpScopeClients', { n: acp.clients }), t('acpScopeClientsHint')],
+  ];
+  for (const [scope, text, hint] of modes) {
+    const btn = el('button', state.acpScope === scope ? 'on' : '', text);
+    btn.type = 'button';
+    btn.title = hint;
+    btn.setAttribute('aria-pressed', String(state.acpScope === scope));
+    btn.onclick = () => {
+      state.acpScope = scope;
+      state.acpOrigin = '';
+      state.acpClientCategory = '';
+      syncUrl();
+      renderAll();
+    };
+    seg.appendChild(btn);
+  }
+}
+
+function renderAcpChips() {
+  const chips = document.getElementById('chips');
+  chips.replaceChildren();
+  if (state.acpScope === 'client') {
+    const all = el('button', `chip${state.acpClientCategory === '' ? ' on' : ''}`, t('acpChipAll', { n: ACP_CLIENTS.length }));
+    all.onclick = () => {
+      state.acpClientCategory = '';
+      renderChips();
+      renderAcpList();
+      renderAcpDetail();
+    };
+    chips.appendChild(all);
+    for (const key of ['ide', 'editor', 'desktop', 'terminal', 'web']) {
+      const count = ACP_CLIENTS.filter((entry) => entry.category === key).length;
+      if (!count) continue;
+      const chip = el('button', `chip${state.acpClientCategory === key ? ' on' : ''}`, `${clientCatLabel(key)} ${count}`);
+      chip.onclick = () => {
+        state.acpClientCategory = state.acpClientCategory === key ? '' : key;
+        renderChips();
+        renderAcpList();
+        renderAcpDetail();
+      };
+      chips.appendChild(chip);
+    }
+    return;
+  }
+  const base = state.acpScope === 'agent' ? ACP_AGENTS : ACP_ENTRIES;
+  const all = el('button', `chip${state.acpOrigin === '' ? ' on' : ''}`, t('acpChipAll', { n: base.length }));
+  all.onclick = () => {
+    state.acpOrigin = '';
+    renderChips();
+    renderAcpList();
+    renderAcpDetail();
+  };
+  chips.appendChild(all);
+  for (const origin of ['registry', 'official', 'community']) {
+    const count = base.filter((entry) => entry.origin === origin).length;
+    if (!count) continue;
+    const labelKey = origin === 'registry'
+      ? 'acpOriginRegistry'
+      : (origin === 'community' ? 'acpOriginCommunity' : (state.acpScope === 'all' ? 'acpOriginOfficialAll' : 'acpOriginOfficialAgent'));
+    const chip = el('button', `chip${state.acpOrigin === origin ? ' on' : ''}`, t(labelKey, { n: count }));
+    chip.onclick = () => {
+      state.acpOrigin = state.acpOrigin === origin ? '' : origin;
+      renderChips();
+      renderAcpList();
+      renderAcpDetail();
+    };
+    chips.appendChild(chip);
+  }
+}
+
+function renderAcpList() {
+  const list = document.getElementById('list');
+  list.replaceChildren();
+  const entries = currentAcpEntries();
+  if (!entries.length) {
+    list.appendChild(el('div', 'empty', t('acpEmptyList')));
+    return;
+  }
+  if (!entries.some((entry) => entry.id === state.selectedAcp)) {
+    state.selectedAcp = entries[0].id;
+    syncUrl();
+  }
+  for (const entry of entries) {
+    const btn = el('button', `item${state.selectedAcp === entry.id ? ' on' : ''}`);
+    if (state.showIcons) btn.appendChild(logoNode(entry));
+    const body = el('div', 'body');
+    body.appendChild(el('div', 'name', entry.name));
+    const meta = el('div', 'meta');
+    if (entry.kind === 'agent') {
+      meta.appendChild(el('span', '', t('kindAgent')));
+      meta.appendChild(el('span', '', acpOriginBadge(entry)));
+      meta.appendChild(el('span', '', entry.install));
+    } else {
+      meta.appendChild(el('span', '', t('kindClient')));
+      meta.appendChild(el('span', '', clientCatLabel(entry.category)));
+      meta.appendChild(el('span', '', acpIntegrationLabel(entry.integration)));
+    }
+    body.appendChild(meta);
+    btn.appendChild(body);
+    btn.onclick = () => {
+      state.selectedAcp = entry.id;
+      syncUrl();
+      renderAcpList();
+      renderAcpDetail();
+    };
+    list.appendChild(btn);
+  }
+}
+
+function acpShape(targetId = state.acpTarget) {
+  const shapes = ACP.clientShapes ?? [];
+  return shapes.find((shape) => shape.id === targetId) ?? shapes[0] ?? {
+    id: 'zed', name: 'Zed', configPath: '~/.config/zed/settings.json', topLevelKey: 'agent_servers', entryRequiresType: 'custom',
+  };
+}
+
+function acpBindingFor(entry) {
+  return entry?.providerBinding ? (ACP_BINDINGS.find((binding) => binding.id === entry.providerBinding) ?? null) : null;
+}
+
+function acpBindingEnv(binding) {
+  if (!binding) return {};
+  if (binding.id === 'claude-agent' && binding.example?.env) return { ...binding.example.env };
+  if (binding.id === 'codex' && binding.exampleEnv) return { ...binding.exampleEnv };
+  if (binding.id === 'gemini-cli' && binding.example) return { ...binding.example };
+  if (binding.id === 'opencode' || binding.id === 'qwen-code') return { ACP_PROVIDER_API_KEY: '<YOUR_API_KEY>' };
+  return {};
+}
+
+function acpAgentEntry(entry, targetId = state.acpTarget) {
+  const shape = acpShape(targetId);
+  const item = {};
+  if (shape.entryRequiresType) item.type = shape.entryRequiresType;
+  item.command = entry.command;
+  item.args = [...(entry.args ?? [])];
+  const env = { ...(entry.env ?? {}), ...acpBindingEnv(acpBindingFor(entry)) };
+  if (Object.keys(env).length) item.env = env;
+  return { agent_servers: { [entry.name]: item } };
+}
+
+function acpConfigText(entry) {
+  return JSON.stringify(acpAgentEntry(entry), null, 2);
+}
+
+function acpCommandText(entry) {
+  const quote = (value) => (/[\s"'$`]/.test(value) ? JSON.stringify(value) : value);
+  return [entry.command, ...(entry.args ?? [])].map(quote).join(' ');
+}
+
+function acpSectionTitle(text) {
+  const wrap = el('div', 'section-title');
+  wrap.appendChild(el('h3', '', text));
+  return wrap;
+}
+
+function bindingSampleText(binding) {
+  if (binding.id === 'claude-agent' && binding.example?.env) return JSON.stringify(binding.example.env, null, 2);
+  if (binding.id === 'codex' && binding.exampleConfigToml) return binding.exampleConfigToml;
+  if (binding.example) return JSON.stringify(binding.example, null, 2);
+  return JSON.stringify(binding.mapping ?? {}, null, 2);
+}
+
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { copied = false; }
+    area.remove();
+    return copied;
+  }
+}
+
+async function copyWithFeedback(button, text, doneKey, resetKey) {
+  const ok = await copyToClipboard(text);
+  if (!ok) return;
+  clearTimeout(button.__copyTimer);
+  button.textContent = t(doneKey);
+  button.__copyTimer = setTimeout(() => { button.textContent = t(resetKey); }, 1800);
+}
+
+function selectedProviderSummary() {
+  const provider = currentProvider();
+  if (!provider) return null;
+  const values = state.values[provider.id] ?? {};
+  return {
+    name: provider.name,
+    id: provider.id,
+    endpoint: values.endpoint ? String(values.endpoint) : '',
+    model: values.model ? String(values.model) : '',
+  };
+}
+
+function buildAcpAgentPrompt(entry) {
+  const isEn = lang === 'en';
+  const shape = acpShape();
+  const binding = acpBindingFor(entry);
+  const provider = selectedProviderSummary();
+  const configPath = shape.configPath ?? (isEn ? '<client config file>' : '<客户端配置文件>');
+  const projectPath = shape.projectConfigPath ? (isEn ? ` (or project-level ${shape.projectConfigPath})` : `（或项目级 ${shape.projectConfigPath}）`) : '';
+  const selection = provider
+    ? (provider.model
+      ? (isEn ? `${provider.name} (${provider.id}), endpoint: ${provider.endpoint || 'default'}, model: ${provider.model}` : `${provider.name}（${provider.id}），接入点：${provider.endpoint || '默认'}，模型：${provider.model}`)
+      : (isEn ? `${provider.name} (${provider.id}), endpoint: ${provider.endpoint || 'default'}, model not set yet — ask me` : `${provider.name}（${provider.id}），接入点：${provider.endpoint || '默认'}，模型尚未填写——请先问我`))
+    : (isEn ? 'none selected in Provider mode' : 'Provider 面板尚未选择');
+  const sources = [...new Set([entry.source, entry.website, ...(binding?.sources ?? []), ...(entry.sources ?? [])].filter(Boolean))].join(', ');
+  if (isEn) {
+    return `You are configuring an ACP (Agent Client Protocol) coding agent for my project. Do NOT clone any repository; read only these public resources:
+- ACP guide: ${ACP_GUIDE_URL}
+- ACP catalog: ${ACP.canonical?.data ?? 'https://lawson2019.github.io/llm-provider-kit/acp.json'}
+- Provider registry: https://lawson2019.github.io/llm-provider-kit/data/providers.json (only if a third-party provider is involved)
+
+## My selection from the demo
+- ACP agent: ${entry.name} (${entry.id})${entry.version ? ` · v${entry.version}` : ''} · ${acpOriginBadge(entry)}
+- Source: ${sources || entry.source || '—'}
+- Target client: ${shape.name}
+- Config file: ${configPath}${projectPath}
+- Top-level key: ${shape.topLevelKey ?? 'agent_servers'}${shape.entryRequiresType ? ` (custom entries require "type": "${shape.entryRequiresType}")` : ''}
+- Launch command: ${acpCommandText(entry)}
+- Install type: ${entry.install}${entry.installCommand ? ` · install command: ${entry.installCommand}` : ''}
+- Reference agent_servers entry (keys are placeholders):
+${acpConfigText(entry)}
+${binding ? `- Provider binding: ${binding.id} · accepts: ${binding.acceptsProtocols.join(', ')}
+- Binding rules (follow exactly): ${JSON.stringify(binding.mapping)}
+- Where it goes: ${binding.where}
+- Binding sources: ${(binding.sources ?? []).join(', ')}
+- Current Provider-mode selection: ${selection}
+- Resolve the selected provider's endpoint from providers.json using the accepted protocols and the binding rules above. If no compatible endpoint exists, or the provider is one of the reserved IDs listed in unsupported, stop and tell me instead of forcing it.` : `- This agent has no built-in third-party provider binding. Configure models/auth per its official docs (${entry.source}); ask me when a model ID or API key is required.`}
+
+## Rules
+- Back up my client config first. Merge only the selected agent_servers entry; keep all existing keys and other agents.
+- Never print, log, or write real API keys into files or the repo. Keep <YOUR_API_KEY> placeholders in generated files and tell me where to put the real value (user-level config or gitignored file).
+- Do not invent versions, commands, endpoints, models, or compatibility. Use only acp.json, acp.md, providers.json and the sources above.
+- If my installed client or agent version differs, or the config shape does not match, stop and report instead of forcing it.
+- When done, tell me which files changed, how to verify the ACP connection, and how to roll back.`;
+  }
+  return `你正在为我的项目配置一个 ACP（Agent Client Protocol）编码 Agent。不要 clone 仓库；只读取这些公开资源：
+- ACP 指南：${ACP_GUIDE_URL}
+- ACP 目录：${ACP.canonical?.data ?? 'https://lawson2019.github.io/llm-provider-kit/acp.json'}
+- Provider 注册表：https://lawson2019.github.io/llm-provider-kit/data/providers.json（仅在涉及第三方 Provider 时需要）
+
+## 我在 Demo 中的选择
+- ACP Agent：${entry.name}（${entry.id}）${entry.version ? ` · v${entry.version}` : ''} · ${acpOriginBadge(entry)}
+- 来源：${sources || entry.source || '—'}
+- 目标客户端：${shape.name}
+- 配置文件：${configPath}${projectPath}
+- 顶层键：${shape.topLevelKey ?? 'agent_servers'}${shape.entryRequiresType ? `（自定义条目必须带 "type": "${shape.entryRequiresType}"）` : ''}
+- 启动命令：${acpCommandText(entry)}
+- 安装类型：${entry.install}${entry.installCommand ? ` · 安装命令：${entry.installCommand}` : ''}
+- 参考 agent_servers 条目（Key 为占位符）：
+${acpConfigText(entry)}
+${binding ? `- Provider 绑定：${binding.id} · 接受协议：${binding.acceptsProtocols.join('、')}
+- 绑定规则（严格照做）：${JSON.stringify(binding.mapping)}
+- 写到哪里：${binding.where}
+- 绑定来源：${(binding.sources ?? []).join('、')}
+- Provider 面板当前选择：${selection}
+- 按上面的接受协议与绑定规则，从 providers.json 里解析所选 Provider 的接入点；如果找不到兼容接入点，或属于 unsupported 中的保留 ID，请停下来告诉我，不要硬转协议。` : `- 该 Agent 没有内置第三方 Provider 绑定。模型与鉴权按官方文档（${entry.source}）配置；需要模型 ID 或 API Key 时先问我。`}
+
+## 规则
+- 先备份我的客户端配置；只合并选中的 agent_servers 条目，保留所有其它键和已有 Agent。
+- 不要把真实 API Key 打印、写日志或写进仓库；生成文件里只放 <YOUR_API_KEY> 占位符，并告诉我真实 Key 该放在哪里（用户级配置或已 gitignore 的文件）。
+- 不要编造版本、命令、端点、模型或兼容性；一切以 acp.json、acp.md、providers.json 和上面的来源为准。
+- 如果我已安装的客户端或 Agent 版本不同、配置形态对不上，停下来报告，不要强改。
+- 完成后告诉我：改了哪些文件、如何验证 ACP 连接、如何回滚。`;
+}
+
+function buildAcpClientPrompt(entry) {
+  const isEn = lang === 'en';
+  const setup = isEn ? (entry.setupEn ?? entry.setup) : entry.setup;
+  const sources = [...new Set([entry.docs, entry.website, ...(entry.sources ?? [])].filter(Boolean))].join(', ');
+  if (isEn) {
+    return `You are setting up an ACP (Agent Client Protocol) client for me. Do NOT clone repositories; read these public resources for the catalog and agent definitions:
+- ACP guide: ${ACP_GUIDE_URL}
+- ACP catalog: ${ACP.canonical?.data ?? 'https://lawson2019.github.io/llm-provider-kit/acp.json'}
+- Provider registry (only if a third-party provider is involved): https://lawson2019.github.io/llm-provider-kit/data/providers.json
+
+## My selection from the demo
+- ACP client: ${entry.name} (${entry.id}) · ${clientCatLabel(entry.category)} · ${acpIntegrationLabel(entry.integration)}
+- How to enable ACP: ${setup}
+${entry.configPath ? `- Config path: ${entry.configPath}${entry.projectConfigPath ? ` (or ${entry.projectConfigPath})` : ''}` : ''}
+- Docs / sources: ${sources || entry.docs || '—'}
+
+## Tasks
+- Check my environment (OS, client version, extension availability) and ask me which ACP agents from acp.json I want to connect if I have not said.
+- Follow the setup notes and the client's official docs to enable ACP and register the selected agents. If this client uses a plugin or extension instead of agent_servers, use the equivalent native settings and explain them.
+- If a selected agent needs a third-party provider, follow acp.json providerBindings and providers.json; do not invent endpoints, models, or compatibility.
+- Back up existing config first; merge only the needed keys; keep existing agents.
+- Keep API keys as <YOUR_API_KEY> placeholders; tell me where the real key goes. Never commit or print real keys.
+- When done, tell me which files changed, how to verify the ACP connection, and how to roll back.`;
+  }
+  return `你正在帮我在本机配置一个 ACP（Agent Client Protocol）客户端。不要 clone 仓库；读取这些公开资源来了解目录与 Agent 定义：
+- ACP 指南：${ACP_GUIDE_URL}
+- ACP 目录：${ACP.canonical?.data ?? 'https://lawson2019.github.io/llm-provider-kit/acp.json'}
+- Provider 注册表（仅涉及第三方 Provider 时）：https://lawson2019.github.io/llm-provider-kit/data/providers.json
+
+## 我在 Demo 中的选择
+- ACP 客户端：${entry.name}（${entry.id}）· ${clientCatLabel(entry.category)} · ${acpIntegrationLabel(entry.integration)}
+- 启用方式：${setup}
+${entry.configPath ? `- 配置文件：${entry.configPath}${entry.projectConfigPath ? `（或 ${entry.projectConfigPath}）` : ''}` : ''}
+- 文档 / 来源：${sources || entry.docs || '—'}
+
+## 需要你做的
+- 先确认我的环境（操作系统、客户端版本、是否支持对应扩展），如果我没说想接哪些 ACP Agent，先问我并从 acp.json 的 agents 里推荐。
+- 按启用方式和官方文档帮我开启 ACP 并注册所选 Agent；如果该客户端使用插件 / 扩展而不是 agent_servers，就用它对应的配置方式并向我解释。
+- 如果所选 Agent 需要接第三方 Provider，严格按 acp.json 的 providerBindings 和 providers.json 生成配置；不要编造端点、模型或兼容性。
+- 修改前备份现有配置，只合并需要的键，保留已有 Agent。
+- API Key 写成 <YOUR_API_KEY> 占位符并告诉我真实值放哪里；不要把真实 Key 写进仓库或打印出来。
+- 完成后告诉我：改了哪些文件、如何验证 ACP 连接、如何回滚。`;
+}
+
+function buildAcpIntroPrompt() {
+  const isEn = lang === 'en';
+  if (isEn) {
+    return `You are setting up ACP (Agent Client Protocol) for my project. Do NOT clone any repository; read only these public resources:
+1. ACP guide: ${ACP_GUIDE_URL}
+2. ACP catalog: ${ACP.canonical?.data ?? 'https://lawson2019.github.io/llm-provider-kit/acp.json'}
+3. Provider registry (if I want a third-party LLM provider): https://lawson2019.github.io/llm-provider-kit/data/providers.json
+
+First ask me:
+- Which ACP client I use (pick from acp.json clients — e.g. Zed, JetBrains AI Assistant, VS Code, Neovim, Emacs, Obsidian, TRAE, Cursor, Windsurf; there are ${ACP_CLIENTS.length} entries).
+- Which ACP agent(s) I want (pick from acp.json agents — ${ACP_AGENTS.length} entries, including the official Registry and vendor / community bridges such as TRAE CLI and ZCode).
+- If I want a third-party provider: which provider, endpoint, and model ID from providers.json. Do not guess the model ID.
+
+Rules:
+- Use only the command, args, env, client config path and providerBindings from acp.json / acp.md; do not invent commands, versions, endpoints, models, or compatibility.
+- Back up my client config first; merge only agent_servers entries (or the client's equivalent), keep other keys and agents.
+- API keys stay as <YOUR_API_KEY> placeholders in files; never write real keys to the repo, logs, or your output. Ask me where to put the real value.
+- If the selected endpoint protocol has no matching binding, stop and explain instead of forcing a protocol conversion.
+- When done, tell me which files changed, how to verify, and how to roll back.`;
+  }
+  return `请先读取以下公开文件，再为我的项目配置 ACP（Agent Client Protocol）：
+1. 指南：${ACP_GUIDE_URL}
+2. 目录：${ACP.canonical?.data ?? 'https://lawson2019.github.io/llm-provider-kit/acp.json'}
+3. Provider 注册表（如果我要接第三方 LLM Provider）：https://lawson2019.github.io/llm-provider-kit/data/providers.json
+
+开始前先问我：
+- 我用哪个 ACP 客户端（从 acp.json 的 clients 里选，例如 Zed、JetBrains AI Assistant、VS Code、Neovim、Emacs、Obsidian、TRAE、Cursor、Windsurf；共 ${ACP_CLIENTS.length} 个条目）。
+- 我要接入哪些 ACP Agent（从 acp.json 的 agents 里选，共 ${ACP_AGENTS.length} 个条目，含官方 Registry 与 TRAE CLI、ZCode 等厂商 / 社区桥接）。
+- 如果我要接第三方 Provider：让我从 providers.json 里选 Provider、接入点和模型 ID；模型 ID 我不知道就问我，不要编。
+
+要求：
+- 严格使用 acp.json / acp.md 里的 command、args、env、客户端配置位置与 providerBindings；不要自造命令、版本、端点、模型或兼容性。
+- 修改前备份我的客户端配置，只合并 agent_servers 条目（或该客户端等价的配置），保留其它键和已有 Agent。
+- API Key 只写 <YOUR_API_KEY> 占位符，不要把真实 Key 写进仓库、日志或输出里；告诉我真实值该放在哪里。
+- 如果所选接入点协议没有匹配绑定，停下来说明，不要硬转协议。
+- 完成后告诉我改了哪些文件、如何验证、如何回滚。`;
+}
+
+async function copyAcpIntroPrompt() {
+  const button = document.getElementById('introCopy');
+  const ok = await copyToClipboard(buildAcpIntroPrompt());
+  if (!ok) return;
+  clearTimeout(button.__acpCopyTimer);
+  button.textContent = t('introCopied');
+  button.__acpCopyTimer = setTimeout(() => {
+    if (state.mode === 'acp') button.textContent = t('acpIntroCopy');
+  }, 1800);
+}
+
+function appendAcpSources(panel, entry) {
+  const urls = [...new Set([entry.source, entry.website, entry.docs, ...(entry.sources ?? [])].filter(Boolean))];
+  if (!urls.length) return;
+  panel.appendChild(acpSectionTitle(t('acpSourcesTitle')));
+  const links = el('div', 'acp-links');
+  for (const url of urls) {
+    const a = el('a', '', url);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    links.appendChild(a);
+  }
+  panel.appendChild(links);
+}
+
+function appendAcpBinding(panel, entry) {
+  const binding = acpBindingFor(entry);
+  if (!binding) {
+    panel.appendChild(acpSectionTitle(t('acpBindingNoneTitle')));
+    panel.appendChild(el('div', 'banner', t('acpNoBinding')));
+    return;
+  }
+  panel.appendChild(acpSectionTitle(t('acpBindingTitle', { id: binding.id })));
+  const block = el('div', 'acp-block');
+  const tags = el('div', 'acp-inline-tags');
+  for (const protocol of binding.acceptsProtocols ?? []) tags.appendChild(el('span', '', protocol));
+  block.appendChild(tags);
+  const where = el('p');
+  const whereB = el('b', '', `${t('acpBindingWhere')}：`);
+  where.appendChild(whereB);
+  where.appendChild(document.createTextNode(binding.where));
+  block.appendChild(where);
+
+  const provider = selectedProviderSummary();
+  if (provider) {
+    block.appendChild(el('p', '', provider.model
+      ? t('acpBindingSelected', { name: provider.name, id: provider.id, model: provider.model })
+      : t('acpBindingNoProvider', { name: provider.name, id: provider.id })));
+  }
+  const pickRow = el('div', 'acp-banner-actions');
+  const pick = el('button', 'mini', t('acpBindingPickProvider'));
+  pick.type = 'button';
+  pick.onclick = () => {
+    setMode('provider');
+    const toolbar = document.querySelector('.toolbar');
+    if (toolbar) toolbar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  pickRow.appendChild(pick);
+  block.appendChild(pickRow);
+  block.appendChild(el('p', 'acp-meta-note', t('acpBindingPromptNote')));
+
+  const mapDetails = el('details');
+  mapDetails.style.marginTop = '8px';
+  mapDetails.appendChild(el('summary', '', t('acpBindingMapping')));
+  const mapPre = el('pre');
+  mapPre.textContent = JSON.stringify(binding.mapping ?? {}, null, 2);
+  mapDetails.appendChild(mapPre);
+  if (binding.unsupported?.length) {
+    const ul = el('ul');
+    for (const item of binding.unsupported) ul.appendChild(el('li', '', item));
+    mapDetails.appendChild(ul);
+  }
+  block.appendChild(mapDetails);
+  panel.appendChild(block);
+
+  const tpl = el('div', 'acp-json');
+  const head = el('div', 'acp-json-head');
+  head.appendChild(el('span', '', t('acpBindingTemplate')));
+  const sample = bindingSampleText(binding);
+  const copyTpl = el('button', 'mini', t('acpCopyTemplate'));
+  copyTpl.type = 'button';
+  copyTpl.onclick = () => copyWithFeedback(copyTpl, sample, 'acpJsonCopied', 'acpCopyTemplate');
+  head.appendChild(copyTpl);
+  const pre = el('pre');
+  pre.textContent = sample;
+  tpl.appendChild(head);
+  tpl.appendChild(pre);
+  panel.appendChild(tpl);
+}
+
+function appendAcpAgentBody(panel, entry) {
+  const quick = el('div', 'quick acp-quick');
+  const head = el('div', 'quick-head');
+  head.appendChild(el('h3', '', t('acpQuickTitle')));
+  head.appendChild(el('span', 'quick-hint', t('acpQuickHint')));
+  quick.appendChild(head);
+  const body = el('div', 'acp-quick-body');
+
+  const targetRow = el('div', 'acp-target-row');
+  targetRow.appendChild(el('span', 'scope-label', t('acpTargetLabel')));
+  const seg = el('div', 'acp-target-seg');
+  for (const shape of (ACP.clientShapes ?? [])) {
+    const btn = el('button', state.acpTarget === shape.id ? 'on' : '', shape.name);
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', String(state.acpTarget === shape.id));
+    btn.onclick = () => {
+      state.acpTarget = shape.id;
+      syncUrl();
+      renderAcpDetail();
+    };
+    seg.appendChild(btn);
+  }
+  targetRow.appendChild(seg);
+  const shape = acpShape();
+  if (shape.configPath) targetRow.appendChild(el('span', 'acp-target-path', t('acpConfigPath', { path: shape.configPath })));
+  if (shape.projectConfigPath) targetRow.appendChild(el('span', 'acp-target-path', t('acpConfigProjectPath', { path: shape.projectConfigPath })));
+  body.appendChild(targetRow);
+
+  const actions = el('div', 'acp-actions');
+  const copyJson = el('button', 'btn primary', t('acpCopyJson'));
+  copyJson.type = 'button';
+  copyJson.onclick = () => copyWithFeedback(copyJson, acpConfigText(entry), 'acpJsonCopied', 'acpCopyJson');
+  const copyPrompt = el('button', 'btn', t('acpCopyPrompt'));
+  copyPrompt.type = 'button';
+  copyPrompt.onclick = () => copyWithFeedback(copyPrompt, buildAcpAgentPrompt(entry), 'acpPromptCopied', 'acpCopyPrompt');
+  actions.appendChild(copyJson);
+  actions.appendChild(copyPrompt);
+  const iconLabel = el('label', 'quick-switch');
+  const iconCheck = document.createElement('input');
+  iconCheck.type = 'checkbox';
+  iconCheck.checked = state.showIcons;
+  iconCheck.onchange = () => {
+    state.showIcons = iconCheck.checked;
+    syncUrl();
+    renderAll();
+  };
+  iconLabel.appendChild(iconCheck);
+  iconLabel.appendChild(document.createTextNode(t('acpShowIcons')));
+  actions.appendChild(iconLabel);
+  body.appendChild(actions);
+
+  const jsonBox = el('div', 'acp-json');
+  const jsonHead = el('div', 'acp-json-head');
+  jsonHead.appendChild(el('span', '', `agent_servers · ${shape.name}`));
+  jsonHead.appendChild(el('span', '', shape.configPath ?? ''));
+  const pre = el('pre');
+  pre.textContent = acpConfigText(entry);
+  jsonBox.appendChild(jsonHead);
+  jsonBox.appendChild(pre);
+  body.appendChild(jsonBox);
+  quick.appendChild(body);
+  panel.appendChild(quick);
+
+  panel.appendChild(acpSectionTitle(t('acpLaunchTitle')));
+  const cmdBox = el('div', 'acp-command-box');
+  cmdBox.appendChild(el('code', '', acpCommandText(entry)));
+  const cmdBtn = el('button', 'mini', t('acpCopyCommand'));
+  cmdBtn.type = 'button';
+  cmdBtn.onclick = () => copyWithFeedback(cmdBtn, acpCommandText(entry), 'acpCommandCopied', 'acpCopyCommand');
+  cmdBox.appendChild(cmdBtn);
+  panel.appendChild(cmdBox);
+  if (entry.install === 'npx') panel.appendChild(el('div', 'acp-meta-note', t('acpLaunchNoInstall')));
+
+  if (entry.installCommand) {
+    panel.appendChild(acpSectionTitle(t('acpInstallLabel')));
+    const installBox = el('div', 'acp-command-box');
+    installBox.appendChild(el('code', '', entry.installCommand));
+    const installBtn = el('button', 'mini', t('acpCopyInstall'));
+    installBtn.type = 'button';
+    installBtn.onclick = () => copyWithFeedback(installBtn, entry.installCommand, 'acpCommandCopied', 'acpCopyInstall');
+    installBox.appendChild(installBtn);
+    panel.appendChild(installBox);
+  }
+  if (entry.installNote) {
+    panel.appendChild(acpSectionTitle(t('acpInstallNoteTitle')));
+    panel.appendChild(el('div', 'acp-meta-note', entry.installNote));
+  }
+  if (entry.notes?.length) {
+    const ul = el('ul');
+    ul.style.margin = '8px 0 0';
+    ul.style.paddingLeft = '18px';
+    ul.style.color = 'var(--muted)';
+    ul.style.fontSize = '11.5px';
+    ul.style.lineHeight = '1.65';
+    for (const note of entry.notes) ul.appendChild(el('li', '', note));
+    panel.appendChild(ul);
+  }
+  appendAcpBinding(panel, entry);
+  appendAcpSources(panel, entry);
+}
+
+function suggestedAcpAgentsForClient(entry) {
+  const preferred = {
+    zed: ['claude-acp', 'codex-acp', 'gemini', 'qwen-code', 'opencode', 'cursor', 'trae-cli', 'zcode'],
+    jetbrains: ['junie', 'claude-acp', 'codex-acp', 'qwen-code', 'gemini', 'opencode', 'zcode', 'trae-cli'],
+    trae: ['trae-cli', 'claude-acp', 'codex-acp', 'zcode', 'gemini', 'qwen-code'],
+    cursor: ['cursor', 'claude-acp', 'codex-acp', 'gemini', 'qwen-code', 'trae-cli'],
+    vscode: ['claude-acp', 'codex-acp', 'gemini', 'qwen-code', 'opencode', 'cline', 'trae-cli'],
+    windsurf: ['claude-acp', 'codex-acp', 'gemini', 'opencode', 'qwen-code'],
+  }[entry.id] ?? ['claude-acp', 'codex-acp', 'gemini', 'qwen-code', 'opencode', 'cursor', 'trae-cli', 'zcode'];
+  const agents = preferred.map((id) => ACP_AGENTS.find((agent) => agent.id === id)).filter(Boolean);
+  if (agents.length >= 6) return agents.slice(0, 8);
+  for (const agent of ACP_AGENTS) {
+    if (!agents.some((item) => item.id === agent.id)) agents.push(agent);
+    if (agents.length >= 8) break;
+  }
+  return agents;
+}
+
+function appendAcpClientBody(panel, entry) {
+  const quick = el('div', 'quick acp-client-quick');
+  const head = el('div', 'quick-head');
+  head.appendChild(el('h3', '', t('acpClientSetupTitle')));
+  head.appendChild(el('span', 'quick-hint', t('acpClientPromptHint')));
+  quick.appendChild(head);
+  const body = el('div', 'acp-quick-body');
+  body.appendChild(el('p', 'acp-setup-text', lang === 'en' ? (entry.setupEn ?? entry.setup) : entry.setup));
+  if (entry.configPath) {
+    const box = el('div', 'acp-command-box');
+    box.appendChild(el('code', '', entry.configPath + (entry.projectConfigPath ? `  ·  ${entry.projectConfigPath}` : '')));
+    body.appendChild(box);
+  }
+  const actions = el('div', 'acp-actions');
+  const copyPrompt = el('button', 'btn primary', t('acpClientPromptBtn'));
+  copyPrompt.type = 'button';
+  copyPrompt.onclick = () => copyWithFeedback(copyPrompt, buildAcpClientPrompt(entry), 'acpPromptCopied', 'acpClientPromptBtn');
+  actions.appendChild(copyPrompt);
+  if (entry.docs) {
+    const docsLink = el('a', 'btn', t('acpClientDocs'));
+    docsLink.href = entry.docs;
+    docsLink.target = '_blank';
+    docsLink.rel = 'noopener noreferrer';
+    actions.appendChild(docsLink);
+  }
+  const iconLabel = el('label', 'quick-switch');
+  const iconCheck = document.createElement('input');
+  iconCheck.type = 'checkbox';
+  iconCheck.checked = state.showIcons;
+  iconCheck.onchange = () => {
+    state.showIcons = iconCheck.checked;
+    syncUrl();
+    renderAll();
+  };
+  iconLabel.appendChild(iconCheck);
+  iconLabel.appendChild(document.createTextNode(t('acpShowIcons')));
+  actions.appendChild(iconLabel);
+  body.appendChild(actions);
+  quick.appendChild(body);
+  panel.appendChild(quick);
+
+  panel.appendChild(acpSectionTitle(t('acpClientPairTitle')));
+  panel.appendChild(el('div', 'acp-meta-note', t('acpClientPairHint')));
+  const pairs = el('div', 'acp-pair');
+  for (const agent of suggestedAcpAgentsForClient(entry)) {
+    const btn = el('button', '', agent.name);
+    btn.type = 'button';
+    btn.onclick = () => {
+      state.selectedAcp = agent.id;
+      state.acpScope = 'agent';
+      state.acpOrigin = '';
+      state.acpClientCategory = '';
+      state.query = '';
+      const search = document.getElementById('search');
+      if (search) search.value = '';
+      syncUrl();
+      renderAll();
+      const detail = document.getElementById('detail');
+      if (detail) detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    pairs.appendChild(btn);
+  }
+  panel.appendChild(pairs);
+  appendAcpSources(panel, entry);
+}
+
+function renderAcpDetail() {
+  const detail = document.getElementById('detail');
+  detail.replaceChildren();
+  const entries = currentAcpEntries();
+  if (!entries.length) {
+    detail.appendChild(el('div', 'empty', t('acpEmptyDetail')));
+    return;
+  }
+  const entry = currentAcpEntry();
+  if (!entry) {
+    detail.appendChild(el('div', 'empty', t('acpEmptyDetail')));
+    return;
+  }
+  const panel = el('div', 'detail acp-detail');
+  const head = el('div', 'd-head');
+  if (state.showIcons) head.appendChild(logoNode(entry, true));
+  const title = el('div', 'd-title');
+  title.appendChild(el('h2', '', entry.name));
+  const versionText = entry.version ? ` · v${entry.version}` : '';
+  title.appendChild(el('div', 'd-id', `${entry.id} · ${entry.kind === 'agent' ? t('kindAgent') : t('kindClient')}${versionText}`));
+  head.appendChild(title);
+  const primaryUrl = entry.website || entry.source || entry.docs;
+  if (primaryUrl) {
+    const link = el('a', 'd-link', t(entry.website ? 'acpClientWebsite' : 'acpClientDocs'));
+    link.href = primaryUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    head.appendChild(link);
+  }
+  panel.appendChild(head);
+
+  const badges = el('div', 'badges');
+  badges.appendChild(el('span', 'badge', entry.kind === 'agent' ? t('kindAgent') : t('kindClient')));
+  if (entry.kind === 'agent') {
+    badges.appendChild(el('span', 'badge', acpOriginBadge(entry)));
+    badges.appendChild(el('span', 'badge', entry.install));
+    if (entry.version) badges.appendChild(el('span', 'badge', `v${entry.version}`));
+    if (entry.license) badges.appendChild(el('span', 'badge', entry.license));
+    if (entry.providerBinding) badges.appendChild(el('span', 'badge', t('badgeBinding')));
+    if (entry.legacy) badges.appendChild(el('span', 'badge ses', t('badgeLegacy')));
+  } else {
+    badges.appendChild(el('span', 'badge', clientCatLabel(entry.category)));
+    badges.appendChild(el('span', 'badge', acpIntegrationLabel(entry.integration)));
+  }
+  panel.appendChild(badges);
+
+  const descText = lang === 'en' ? (entry.description || entry.descriptionZh) : (entry.descriptionZh || entry.description);
+  if (descText) panel.appendChild(el('p', 'acp-desc', descText));
+  if (entry.versionNote) panel.appendChild(el('div', 'acp-meta-note', entry.versionNote));
+
+  if (entry.kind === 'agent') appendAcpAgentBody(panel, entry);
+  else appendAcpClientBody(panel, entry);
+  detail.appendChild(panel);
+}
+
+const FOOT_ACP_LINK_HTML = '<a href="https://github.com/lawson2019/llm-provider-kit/blob/main/acp.json" target="_blank" rel="noopener">acp.json</a>';
+const SKILL_URL = 'https://lawson2019.github.io/llm-provider-kit/skills/llm-provider-kit/SKILL.md';
+const ACP_PAGE_URL = ACP.canonical?.page ?? 'https://lawson2019.github.io/llm-provider-kit/acp/';
+const ACP_GUIDE_URL = ACP.canonical?.guide ?? 'https://lawson2019.github.io/llm-provider-kit/acp.md';
+
+function acpCatalogCounts() {
+  const c = ACP.catalog ?? {};
+  return {
+    registry: c.registryAgents ?? ACP_AGENTS.filter((entry) => entry.origin === 'registry').length,
+    official: c.officialAgents ?? ACP_AGENTS.filter((entry) => entry.origin === 'official').length,
+    community: c.communityAgents ?? ACP_AGENTS.filter((entry) => entry.origin === 'community').length,
+    agents: ACP_AGENTS.length,
+    clients: ACP_CLIENTS.length,
+    total: ACP_ENTRIES.length,
+  };
+}
+
+function applyStaticTexts() {
+  const isAcp = state.mode === 'acp';
+  const endpoints = DATA.providers.reduce((n, provider) => n + (provider.endpoints?.length ?? 0), 0);
+  const acp = acpCatalogCounts();
+  document.body.dataset.mode = state.mode;
+  document.title = t(isAcp ? 'acpTitle' : 'title');
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.content = t(isAcp ? 'acpMetaDesc' : 'metaDesc');
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) ogDesc.content = t(isAcp ? 'acpOgDesc' : 'ogDesc');
+  document.getElementById('subtitle').textContent = t(isAcp ? 'acpSubtitle' : 'subtitle');
+
+  const introSkill = document.getElementById('introSkill');
+  const introAcp = document.getElementById('introAcp');
+  if (isAcp) {
+    document.getElementById('introEyebrow').textContent = t('acpIntroEyebrow');
+    document.getElementById('introTitle').textContent = t('acpIntroTitle');
+    document.getElementById('introLede').textContent = t('acpIntroLede', { a: acp.agents, c: acp.clients, r: acp.registry });
+    document.getElementById('introBrowse').textContent = t('acpIntroBrowse');
+    document.getElementById('introCopy').textContent = t('acpIntroCopy');
+    introSkill.textContent = t('acpIntroSkill');
+    introSkill.href = ACP_GUIDE_URL;
+    introSkill.target = '_blank';
+    introSkill.rel = 'noopener';
+    introAcp.textContent = t('acpIntroLink');
+    introAcp.href = ACP_PAGE_URL;
+    introAcp.target = '_blank';
+    introAcp.rel = 'noopener';
+    document.getElementById('introProviders').textContent = acp.agents;
+    document.getElementById('introEndpoints').textContent = acp.clients;
+    document.getElementById('introProvidersLabel').textContent = t('acpIntroAgents');
+    document.getElementById('introEndpointsLabel').textContent = t('acpIntroClients');
+    document.getElementById('introUpdated').textContent = t('introUpdated', { date: ACP.updatedAt ?? DATA.updatedAt });
+    document.getElementById('introNote').textContent = t('acpIntroNote', { r: acp.registry, o: acp.official, c: acp.community });
+    document.getElementById('stripLeft').textContent = t('acpStripLeft');
+    document.getElementById('stripMid').textContent = t('acpStripMid', { a: acp.agents, c: acp.clients, r: acp.registry, t: acp.total });
+    document.getElementById('stripRight').textContent = t('acpStripRight');
+    document.getElementById('search').placeholder = t('acpSearchPlaceholder');
+    document.getElementById('search').setAttribute('aria-label', t('acpSearchPlaceholder'));
+    document.getElementById('footLeft').innerHTML = t('acpFootLeft', { link: FOOT_ACP_LINK_HTML });
+    document.getElementById('footRight').textContent = t('acpFootRight');
+  } else {
+    document.getElementById('introEyebrow').textContent = t('introEyebrow');
+    document.getElementById('introTitle').textContent = t('introTitle');
+    document.getElementById('introLede').textContent = t('introLede', { p: DATA.providers.length, e: endpoints });
+    document.getElementById('introBrowse').textContent = t('introBrowse');
+    document.getElementById('introCopy').textContent = t('introCopy');
+    introSkill.textContent = t('introSkill');
+    introSkill.href = SKILL_URL;
+    introSkill.target = '_blank';
+    introSkill.rel = 'noopener';
+    introAcp.textContent = t('introAcp');
+    introAcp.href = '?mode=acp';
+    introAcp.target = '_self';
+    introAcp.rel = '';
+    document.getElementById('introProviders').textContent = DATA.providers.length;
+    document.getElementById('introEndpoints').textContent = endpoints;
+    document.getElementById('introProvidersLabel').textContent = t('introProviders');
+    document.getElementById('introEndpointsLabel').textContent = t('introEndpoints');
+    document.getElementById('introUpdated').textContent = t('introUpdated', { date: DATA.updatedAt });
+    document.getElementById('introNote').textContent = t('introNote');
+    document.getElementById('stripLeft').textContent = '[ ASCII + PIXELS ] / PROVIDER CONFIG';
+    document.getElementById('stripMid').textContent = `${DATA.providers.length} PROVIDERS · ${endpoints} ENDPOINTS · 5 STACKS · 0 RUNTIME DEPS`;
+    document.getElementById('stripRight').textContent = 'NO CLONE / NO STORED KEYS';
+    document.getElementById('search').placeholder = t('searchPlaceholder');
+    document.getElementById('search').setAttribute('aria-label', t('searchPlaceholder'));
+    document.getElementById('footLeft').innerHTML = t('footLeft', { link: FOOT_LINK_HTML });
+    document.getElementById('footRight').textContent = t('footRight');
+  }
+
+  // 模式切换条始终同步
+  document.getElementById('modeProviderTitle').textContent = t('modeProviderTitle');
+  document.getElementById('modeProviderSub').textContent = t('modeProviderSub', { p: DATA.providers.length, e: endpoints });
+  document.getElementById('modeAcpTitle').textContent = t('modeAcpTitle');
+  document.getElementById('modeAcpSub').textContent = t('modeAcpSub', { a: acp.agents, c: acp.clients });
+  const providerTab = document.getElementById('modeProvider');
+  const acpTab = document.getElementById('modeAcp');
+  providerTab.classList.toggle('on', !isAcp);
+  acpTab.classList.toggle('on', isAcp);
+  providerTab.setAttribute('aria-pressed', String(!isAcp));
+  acpTab.setAttribute('aria-pressed', String(isAcp));
+  document.getElementById('modeProviderState').textContent = !isAcp ? t('modeCurrent') : t('modeSwitch');
+  document.getElementById('modeAcpState').textContent = isAcp ? t('modeCurrent') : t('modeSwitch');
+
+  const tour = document.getElementById('tour');
+  if (tour) tour.hidden = isAcp;
   document.getElementById('tourEyebrow').textContent = t('tourEyebrow');
   document.getElementById('tourTitle').textContent = t('tourTitle');
   document.getElementById('tourNote').textContent = t('tourNote');
   const tourArt = document.querySelector('.tour-art');
   if (tourArt) tourArt.setAttribute('aria-label', t('tourAlt'));
-  document.getElementById('search').placeholder = t('searchPlaceholder');
   document.getElementById('themeBtn').title = t('themeTitle');
   const langBtn = document.getElementById('langBtn');
   langBtn.textContent = lang === 'zh' ? 'EN' : '中文';
   langBtn.title = t('langSwitchTo');
-  document.getElementById('footLeft').innerHTML = t('footLeft', { link: FOOT_LINK_HTML });
-  document.getElementById('footRight').textContent = t('footRight');
 }
 
 function renderAll() {
   applyStaticTexts();
   const endpoints = DATA.providers.reduce((n, provider) => n + (provider.endpoints?.length ?? 0), 0);
-  document.getElementById('stats').textContent = t('stats', { n: DATA.providers.length, e: endpoints });
-  renderScope();
-  renderChips();
-  renderList();
-  renderDetail();
+  if (state.mode === 'acp') {
+    const acp = acpCatalogCounts();
+    document.getElementById('stats').textContent = t('acpStats', { a: acp.agents, c: acp.clients });
+    renderScope();
+    renderChips();
+    renderAcpList();
+    renderAcpDetail();
+  } else {
+    document.getElementById('stats').textContent = t('stats', { n: DATA.providers.length, e: endpoints });
+    renderScope();
+    renderChips();
+    renderList();
+    renderDetail();
+  }
   const overlay = document.getElementById('pickerOverlay');
   if (overlay?.classList.contains('on')) renderPicker();
 }
 
+function setMode(mode) {
+  if (state.mode === mode) return;
+  state.mode = mode;
+  state.query = '';
+  const search = document.getElementById('search');
+  if (search) search.value = '';
+  state.acpOrigin = '';
+  state.acpClientCategory = '';
+  if (mode === 'acp' && !ACP_ENTRIES.some((entry) => entry.id === state.selectedAcp)) {
+    state.selectedAcp = ACP_AGENTS[0]?.id ?? ACP_CLIENTS[0]?.id ?? null;
+  }
+  syncUrl();
+  renderAll();
+}
+
 document.getElementById('search').addEventListener('input', (e) => {
   state.query = e.target.value;
-  renderList();
-  renderDetail();
+  if (state.mode === 'acp') {
+    renderAcpList();
+    renderAcpDetail();
+  } else {
+    renderList();
+    renderDetail();
+  }
 });
 document.getElementById('pickerSearch').addEventListener('input', (e) => {
   pickerQuery = e.target.value;
@@ -2864,7 +4025,18 @@ document.getElementById('introBrowse').addEventListener('click', () => {
   document.querySelector('.toolbar').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   document.getElementById('search').focus();
 });
-document.getElementById('introCopy').addEventListener('click', copyProviderPrompt);
+document.getElementById('introCopy').addEventListener('click', () => {
+  if (state.mode === 'acp') copyAcpIntroPrompt();
+  else copyProviderPrompt();
+});
+document.getElementById('introAcp').addEventListener('click', (event) => {
+  if (state.mode === 'acp') return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  setMode('acp');
+});
+document.getElementById('modeProvider').addEventListener('click', () => setMode('provider'));
+document.getElementById('modeAcp').addEventListener('click', () => setMode('acp'));
 
 applyLangState();
 renderAll();

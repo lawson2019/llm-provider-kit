@@ -143,6 +143,20 @@
   .noscript { margin: 16px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); color: var(--muted); }
   .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(10px); padding: 8px 14px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 50; }
   .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .agent-cell { display: flex; gap: 9px; align-items: center; min-width: 0; }
+  .agent-logo { width: 28px; height: 28px; border-radius: 8px; background: #fff; border: 1px solid var(--line); display: inline-grid; place-items: center; overflow: hidden; flex: none; }
+  .agent-logo img { width: 21px; height: 21px; object-fit: contain; display: block; }
+  .agent-logo.mono { background: var(--accent-soft); color: var(--accent); font-family: var(--mono); font-size: 10px; font-weight: 700; }
+  .client-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .client-card { padding: 14px 15px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .client-card-head { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .client-card h4 { margin: 0; font-size: 14.5px; }
+  .client-card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+  .client-card .client-meta { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .client-card .client-links { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; }
+  @media (max-width: 860px) {
+    .client-cards { grid-template-columns: 1fr; }
+  }
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
@@ -254,7 +268,7 @@
   <section class="section" aria-labelledby="agentsTitle">
     <div class="section-head">
       <div><p class="eyebrow">ACP Registry snapshot · 2026-12-28</p><h3 id="agentsTitle">ACP Agent 目录</h3></div>
-      <p>命令与版本来自官方 Registry；更新前先查 <a href="https://agentclientprotocol.com/get-started/registry" target="_blank" rel="noopener">Registry</a></p>
+      <p>官方 Registry 46 个 + 厂商文档 / 社区桥接条目；更新前先查 <a href="https://agentclientprotocol.com/get-started/registry" target="_blank" rel="noopener">Registry</a> 与各项目文档</p>
     </div>
     <div class="table-wrap">
       <table>
@@ -293,6 +307,14 @@
         <pre><code id="jbExample"></code></pre>
       </article>
     </div>
+  </section>
+
+  <section class="section" aria-labelledby="clientsTitle">
+    <div class="section-head">
+      <div><p class="eyebrow">ACP clients · hosts</p><h3 id="clientsTitle">ACP 客户端目录</h3></div>
+      <p>哪些编辑器 / 应用可以接入 ACP Agent；完整列表见 <a href="https://agentclientprotocol.com/get-started/clients" target="_blank" rel="noopener">官方 Clients 页</a></p>
+    </div>
+    <div class="client-cards" id="clientCards"></div>
   </section>
 
   <section class="section" aria-labelledby="safetyTitle">
@@ -374,7 +396,7 @@ function promptText() {
     '3. Provider 注册表：' + ACP.providerRegistry.providers,
     '',
     '要求：',
-    '- 先问我用哪个 ACP 客户端（Zed 或 JetBrains AI Assistant），以及要启用哪些 ACP Agent。',
+    '- 先问我用哪个 ACP 客户端（从 acp.json 的 clients 里选，例如 Zed、JetBrains AI Assistant、VS Code、Neovim、Emacs、Obsidian、TRAE、Cursor、Windsurf），以及要启用哪些 ACP Agent（从 agents 里选，含官方 Registry 与 TRAE CLI、ZCode 等）。',
     '- 如果我要用第三方 Provider，让我从 providers.json 里选 Provider、接入点和模型；模型 ID 我不知道就先问我，不要编。',
     '- 严格使用 acp.md / acp.json 里的 command、args、env 映射和客户端 JSON 形状；不要自造命令、版本、端点或兼容性。',
     '- 修改前备份我的客户端配置，只合并 agent_servers 条目，保留其它键。',
@@ -391,11 +413,23 @@ function renderStats() {
   $('statAgents').textContent = ACP.agents.length;
   $('statBindings').textContent = ACP.providerBindings.length;
   $('statProviders').textContent = STATS.providers;
-  $('stripMid').textContent = ACP.agents.length + ' AGENTS · ' + ACP.providerBindings.length + ' BINDINGS · ' + ACP.clientShapes.length + ' CLIENTS';
-  $('footMeta').textContent = 'ACP Registry snapshot ' + ACP.standard.registrySnapshot + ' · MIT';
+  $('stripMid').textContent = ACP.agents.length + ' AGENTS · ' + (ACP.clients?.length ?? 0) + ' CLIENTS · ' + ACP.providerBindings.length + ' BINDINGS · ' + ACP.clientShapes.length + ' SHAPES';
+  $('footMeta').textContent = 'ACP snapshot ' + ACP.standard.registrySnapshot + ' · MIT';
   $('entryUrl').textContent = ACP.canonical.guide;
   $('zedExample').textContent = JSON.stringify(ACP.clientShapes.find((c) => c.id === 'zed').example, null, 2);
   $('jbExample').textContent = JSON.stringify(ACP.clientShapes.find((c) => c.id === 'jetbrains').example, null, 2);
+}
+
+function initials(name) {
+  return String(name || '?').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || String(name || '?').slice(0, 1);
+}
+
+function iconHtml(item) {
+  const icon = item.icon || {};
+  const src = icon.url || '';
+  const mono = initials(item.name);
+  if (!src) return '<span class="agent-logo mono" aria-hidden="true">' + esc(mono) + '</span>';
+  return '<span class="agent-logo" aria-hidden="true"><img src="' + esc(src) + '" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'mono\');this.parentNode.textContent=\'' + esc(mono) + '\';"></span>';
 }
 
 function renderAgents() {
@@ -404,13 +438,15 @@ function renderAgents() {
     const binding = agent.providerBinding
       ? '<span class="tag accent">' + esc(agent.providerBinding) + '</span>'
       : '<span class="tag">—</span>';
-    const install = agent.install === 'npx' ? '<span class="tag ok">npx</span>' : '<span class="tag">binary</span>';
+    const installClass = agent.install === 'npx' || agent.install === 'uvx' ? ' tag ok' : ' tag';
+    const install = '<span class="' + installClass + '">' + esc(agent.install) + '</span>';
+    const origin = agent.origin === 'community' ? ' <span class="tag accent">社区桥接</span>' : (agent.origin === 'official' ? ' <span class="tag">厂商文档</span>' : '');
     const source = agent.source
       ? '<a href="' + esc(safeUrl(agent.source)) + '" target="_blank" rel="noopener">' + (agent.source.includes('github.com') ? 'repo' : 'docs') + ' ↗</a>'
       : '—';
     return '<tr>' +
-      '<td><span class="agent-name">' + esc(agent.name) + '</span><div class="tag">' + esc(agent.id) + '</div></td>' +
-      '<td><code>' + esc(agent.version) + '</code></td>' +
+      '<td><div class="agent-cell">' + iconHtml(agent) + '<div><span class="agent-name">' + esc(agent.name) + '</span>' + origin + '<div class="tag">' + esc(agent.id) + '</div></div></div></td>' +
+      '<td><code>' + esc(agent.version || '—') + '</code></td>' +
       '<td><span class="cmd">' + esc(cmd) + '</span> <button class="copy-btn" type="button" data-copy-text="' + esc(cmd) + '">复制</button></td>' +
       '<td>' + install + '</td>' +
       '<td>' + binding + '</td>' +
@@ -418,6 +454,26 @@ function renderAgents() {
       '</tr>';
   });
   $('agentRows').innerHTML = rows.join('');
+}
+
+const CLIENT_CAT = { ide: 'IDE', editor: '编辑器', desktop: '桌面应用', terminal: '终端', web: 'Web' };
+const CLIENT_INT = { builtin: '内置', extension: '扩展', plugin: '插件', cli: 'CLI' };
+
+function renderClients() {
+  const cards = (ACP.clients || []).map((client) => {
+    const tags = '<span class="tag">' + esc(CLIENT_CAT[client.category] || client.category) + '</span><span class="tag">' + esc(CLIENT_INT[client.integration] || client.integration) + '</span>';
+    const links = [];
+    if (client.docs) links.push('<a href="' + esc(safeUrl(client.docs)) + '" target="_blank" rel="noopener">文档 ↗</a>');
+    if (client.website && client.website !== client.docs) links.push('<a href="' + esc(safeUrl(client.website)) + '" target="_blank" rel="noopener">官网 ↗</a>');
+    return '<article class="card client-card">' +
+      '<div class="client-card-head">' + iconHtml(client) + '<h4>' + esc(client.name) + '</h4></div>' +
+      '<div class="client-meta">' + tags + '</div>' +
+      '<p>' + esc(client.descriptionZh || client.description || '') + '</p>' +
+      '<p>' + esc(client.setup || '') + '</p>' +
+      '<div class="client-links">' + links.join('') + '</div>' +
+      '</article>';
+  });
+  $('clientCards').innerHTML = cards.join('');
 }
 
 function bindingSample(binding) {
@@ -473,6 +529,7 @@ function initTheme() {
 
 renderStats();
 renderAgents();
+renderClients();
 renderBindings();
 renderSafety();
 initTheme();

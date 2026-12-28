@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.9.0
+
+### Added（2026-12-28 ACP 目录扩充 + Demo 双模式）
+
+- **Demo 内 Provider ↔ ACP 切换**：同一页面顶部新增模式切换；ACP 模式沿用 Provider 的列表 + 详情交互，显示真实图标 / monogram（66 个图标内嵌 + 5 个字母 fallback）、搜索、按来源（官方 Registry / 厂商文档 / 社区桥接）与客户端分类筛选、徽章、Zed / JetBrains 目标切换、复制配置 JSON、复制 AI 提示词、绑定 Provider 模板与客户端详情；URL 支持 `?mode=acp&acp=<id>&acpScope=agent|client`。
+- **ACP Agent 目录扩至 52 个**：完整纳入官方 ACP Registry 2026-12-28 的 46 个 Agent，并补充 5 个厂商文档条目（TRAE CLI、OpenHands、Blackbox AI、Docker Agent、AgentPool）与 1 个社区桥接条目（ZCode，使用 `zcode-acp-server`，非官方内置）。`install` 类型扩展为 `npx` / `uvx` / `npm` / `pip` / `binary` / `manual`，非 Registry 条目的 `version` 可为空并在详情注明来源。
+- **ACP 客户端目录（19 个）**：新增 `clients[]`（Zed、JetBrains、VS Code、Neovim、Emacs、Obsidian、Sublime Text、Qt Creator、TRAE、Cursor、Windsurf、AionUi、Anycode、DeepChat、acpx、ACP UI、Codeg、Agent Canvas、Toad），含分类、集成方式、配置路径、启用说明与文档链接；独立 `/acp/` 页同步展示客户端卡片。
+- **图标资源**：`assets/acp-icons/agents/`（51 个文件）与 `assets/acp-icons/clients/`（15 个文件）；新增 `scripts/acp-icons.mjs` 在构建时把图标内嵌为 data URI，`acp.json` 新增 `iconBase`、`catalog` 统计。
+- **指南与校验**：`acp.md` 重写 Agent 表（52 行）、新增客户端表（19 行）与来源；`scripts/test-acp.mjs` 校验目录计数、图标文件存在、安装类型、客户端分类 / 集成方式、指南与 Demo 同步。
+
+### Changed
+
+- 版本 `0.8.0` → `0.9.0`；`manifest.json` 新增 `counts.acp` 与 `resources.acpMode`，更新 `acpPrompt` 与说明；`llms.txt`、`SKILL.md`、README、`docs/install.md`、`docs/integration.md`、`docs/platforms.md` 同步。
+- `build-demo.mjs` 把完整 ACP 数据（含内嵌图标）注入 Demo 单文件；`build-acp.mjs` 复用同一图标内嵌模块。
+
+
 ## 0.8.0
 
 ### Added（2026-12-28 ACP 配置）

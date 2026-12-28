@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-28",
-  "name": "LLM Provider Kit — ACP configs",
+  "name": "LLM Provider Kit — ACP configs & directory",
   "canonical": {
     "page": "https://lawson2019.github.io/llm-provider-kit/acp/",
     "guide": "https://lawson2019.github.io/llm-provider-kit/acp.md",
@@ -24,6 +24,15 @@
     "fallbackProviders": "https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/data/providers.json",
     "note": "从 providers.json 选 Provider 与接入点（endpoint）；使用 endpoint.baseURL、endpoint.path、endpoint.protocol 与有效鉴权 endpoint.auth ?? provider.auth。不要编造端点、模型、Key 或兼容性。"
   },
+  "catalog": {
+    "registryAgents": 46,
+    "officialAgents": 5,
+    "communityAgents": 1,
+    "agents": 52,
+    "clients": 19,
+    "total": 71
+  },
+  "iconBase": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/",
   "clientShapes": [
     {
       "id": "zed",
@@ -86,176 +95,696 @@
       "name": "Claude Agent",
       "version": "0.120.1",
       "description": "ACP wrapper for Anthropic's Claude",
+      "descriptionZh": "Anthropic Claude 的 ACP 适配器",
       "source": "https://github.com/agentclientprotocol/claude-agent-acp",
+      "website": "https://github.com/agentclientprotocol/claude-agent-acp",
       "license": "proprietary",
+      "authors": [
+        "Anthropic",
+        "Zed Industries",
+        "JetBrains"
+      ],
       "registryId": "claude-acp",
+      "origin": "registry",
       "providerBinding": "claude-agent",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/claude-acp.svg"
+      },
       "install": "npx",
       "command": "npx",
       "args": [
         "-y",
         "@agentclientprotocol/claude-agent-acp@0.120.1"
-      ]
+      ],
+      "licenseUrl": "https://github.com/agentclientprotocol/claude-agent-acp/blob/main/LICENSE"
     },
     {
       "id": "codex-acp",
       "name": "Codex",
       "version": "2.18.0",
       "description": "ACP adapter for OpenAI's coding assistant",
+      "descriptionZh": "OpenAI 编码助手 Codex 的 ACP 适配器",
       "source": "https://github.com/agentclientprotocol/codex-acp",
+      "website": "https://github.com/agentclientprotocol/codex-acp",
       "license": "Apache-2.0",
+      "authors": [
+        "OpenAI",
+        "JetBrains s.r.o",
+        "Zed Industries"
+      ],
       "registryId": "codex-acp",
+      "origin": "registry",
       "providerBinding": "codex",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/codex-acp.svg"
+      },
       "install": "npx",
       "command": "npx",
       "args": [
         "-y",
         "@agentclientprotocol/codex-acp@2.18.0"
+      ],
+      "licenseUrl": "https://github.com/agentclientprotocol/codex-acp/blob/main/LICENSE"
+    },
+    {
+      "id": "trae-cli",
+      "name": "TRAE CLI",
+      "version": null,
+      "description": "ByteDance TRAE CLI with ACP mode (traecli acp serve)",
+      "descriptionZh": "字节跳动 TRAE CLI 的 ACP 模式：在终端里以 traecli acp serve 启动，可直接接入 Zed / JetBrains 等 ACP 客户端。",
+      "source": "https://docs.trae.cn/cli_agent-client-protocol",
+      "website": "https://www.trae.cn",
+      "license": "proprietary",
+      "authors": [
+        "ByteDance / TRAE"
+      ],
+      "registryId": null,
+      "origin": "official",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/trae-cli.png"
+      },
+      "install": "binary",
+      "command": "traecli",
+      "args": [
+        "acp",
+        "serve"
+      ],
+      "installNote": "按 TRAE 官方文档安装 TRAE CLI，并确保 traecli 在 PATH 中；首次使用先在终端登录 / 配置 API Key。",
+      "notes": [
+        "命令来自 TRAE 官方 CLI 文档：traecli acp serve。",
+        "可选环境变量 RUST_LOG=error 可减少日志输出。"
       ]
+    },
+    {
+      "id": "zcode",
+      "name": "ZCode",
+      "version": "0.120.1",
+      "versionNote": "此处为社区桥接包 zcode-acp-server 的版本；ZCode 本体版本请以官网为准。",
+      "description": "ZCode via community zcode-acp-server bridge (not built into the desktop app)",
+      "descriptionZh": "智谱 ZCode 的 ACP 接入目前来自社区桥接 zcode-acp-server（非官方内置）：安装桥接后，Zed / JetBrains 即可把 ZCode 当作 ACP Agent 调用。",
+      "source": "https://github.com/william0wang/zcode-acp",
+      "website": "https://zcode.z.ai",
+      "license": "MIT",
+      "authors": [
+        "william0wang"
+      ],
+      "registryId": null,
+      "origin": "community",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/zcode.png"
+      },
+      "install": "npm",
+      "command": "zcode-acp-server",
+      "args": [],
+      "installCommand": "npm install -g zcode-acp-server@0.120.1",
+      "installNote": "需要先安装并登录 ZCode 桌面端 / CLI；桥接需要 Node.js >= 22（或 Bun），命令名 zcode-acp-server。",
+      "notes": [
+        "社区项目，非智谱官方内置 ACP；升级 ZCode 后如桥接失效，请先查看上游 README。",
+        "默认会自动查找 ZCode 可执行文件；如找不到，在 agent_servers 的 env 里设置 ZCODE_BIN 指向 ZCode 可执行文件。",
+        "凭证沿用本机 ZCode 登录状态（~/.zcode），不需要在配置里写 API Key。"
+      ]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "version": "2026.12.23",
+      "description": "Cursor's coding agent",
+      "descriptionZh": "Cursor 的编码 Agent",
+      "source": "https://cursor.com/docs/cli/acp",
+      "website": "https://cursor.com/docs/cli/acp",
+      "license": "proprietary",
+      "authors": [
+        "Cursor"
+      ],
+      "registryId": "cursor",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/cursor.svg"
+      },
+      "install": "binary",
+      "command": "cursor-agent",
+      "args": [
+        "acp"
+      ],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://cursor.com/terms-of-service"
     },
     {
       "id": "gemini",
       "name": "Gemini CLI",
       "version": "0.74.1",
       "description": "Google's official CLI for Gemini",
+      "descriptionZh": "Google 官方 Gemini CLI",
       "source": "https://github.com/google-gemini/gemini-cli",
+      "website": "https://geminicli.com",
       "license": "Apache-2.0",
+      "authors": [
+        "Google"
+      ],
       "registryId": "gemini",
+      "origin": "registry",
       "providerBinding": "gemini-cli",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/gemini.svg"
+      },
       "install": "npx",
       "command": "npx",
       "args": [
         "-y",
         "@google/gemini-cli@0.74.1",
         "--acp"
-      ]
+      ],
+      "licenseUrl": "https://github.com/google-gemini/gemini-cli/blob/main/LICENSE"
     },
     {
       "id": "qwen-code",
       "name": "Qwen Code",
       "version": "0.33.1",
       "description": "Alibaba's Qwen coding assistant",
+      "descriptionZh": "阿里巴巴的通义千问编码助手",
       "source": "https://github.com/QwenLM/qwen-code",
+      "website": "https://qwenlm.github.io/qwen-code-docs/en/users/overview",
       "license": "Apache-2.0",
+      "authors": [
+        "Alibaba Qwen Team"
+      ],
       "registryId": "qwen-code",
+      "origin": "registry",
       "providerBinding": "qwen-code",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/qwen-code.svg"
+      },
       "install": "npx",
       "command": "npx",
       "args": [
         "-y",
         "@qwen-code/qwen-code@0.33.1",
         "--acp"
-      ]
+      ],
+      "licenseUrl": "https://github.com/QwenLM/qwen-code/blob/main/LICENSE"
     },
     {
       "id": "opencode",
       "name": "OpenCode",
       "version": "2.6.7",
       "description": "The open source coding agent",
+      "descriptionZh": "开源编码 Agent",
       "source": "https://github.com/anomalyco/opencode",
+      "website": "https://opencode.ai",
       "license": "MIT",
+      "authors": [
+        "Anomaly"
+      ],
       "registryId": "opencode",
+      "origin": "registry",
       "providerBinding": "opencode",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/opencode.svg"
+      },
       "install": "binary",
       "command": "opencode",
       "args": [
         "acp"
       ],
-      "installNote": "Install the official binary from the ACP Registry / project docs and make sure this command is on PATH."
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/anomalyco/opencode/blob/dev/LICENSE"
+    },
+    {
+      "id": "openhands",
+      "name": "OpenHands",
+      "version": "1.16.0",
+      "description": "OpenHands CLI with built-in ACP mode (openhands acp)",
+      "descriptionZh": "OpenHands 官方 CLI 内置 ACP 模式，安装并登录后即可用 openhands acp 接入编辑器。",
+      "source": "https://github.com/All-Hands-AI/OpenHands",
+      "website": "https://openhands.dev",
+      "license": "MIT",
+      "authors": [
+        "All Hands AI"
+      ],
+      "registryId": null,
+      "origin": "official",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/openhands.svg"
+      },
+      "install": "pip",
+      "command": "openhands",
+      "args": [
+        "acp"
+      ],
+      "installCommand": "uv tool install openhands --python 3.12",
+      "installNote": "按官方文档安装 OpenHands CLI，运行 openhands login 登录，并用 /settings 配置模型；也可 pip install openhands。",
+      "notes": [
+        "命令来自 Zed ACP 目录与 OpenHands 官方文档：command = openhands，args = [\"acp\"]。",
+        "版本号来自 PyPI 最新发布记录（2026-12-28）；以实际安装为准。"
+      ]
     },
     {
       "id": "github-copilot-cli",
       "name": "GitHub Copilot",
       "version": "1.0.129",
       "description": "GitHub's AI pair programmer",
+      "descriptionZh": "GitHub 的 AI 结对编程助手",
       "source": "https://github.com/github/copilot-cli",
+      "website": "https://github.com/features/copilot/cli/",
       "license": "proprietary",
+      "authors": [
+        "GitHub"
+      ],
       "registryId": "github-copilot-cli",
+      "origin": "registry",
       "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/github-copilot-cli.svg"
+      },
       "install": "npx",
       "command": "npx",
       "args": [
         "-y",
         "@github/copilot@1.0.129",
         "--acp"
-      ]
+      ],
+      "licenseUrl": "https://github.com/github/copilot-cli/blob/main/LICENSE.md"
     },
     {
       "id": "codebuddy-code",
       "name": "Codebuddy Code",
       "version": "2.192.0",
       "description": "Tencent Cloud's official intelligent coding tool",
+      "descriptionZh": "腾讯云官方智能编码工具",
       "source": "https://www.codebuddy.cn/cli/",
+      "website": "https://www.codebuddy.cn/cli/",
       "license": "Proprietary",
+      "authors": [
+        "Tencent Cloud"
+      ],
       "registryId": "codebuddy-code",
+      "origin": "registry",
       "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/codebuddy-code.svg"
+      },
       "install": "npx",
       "command": "npx",
       "args": [
         "-y",
         "@tencent-ai/codebuddy-code@2.192.0",
         "--acp"
-      ]
+      ],
+      "licenseUrl": "https://www.codebuddy.cn/agreement/"
     },
     {
       "id": "kimi-code",
       "name": "Kimi Code",
       "version": "2.11.1",
       "description": "Moonshot AI's next-gen coding agent",
+      "descriptionZh": "Moonshot AI 的新一代编码 Agent",
       "source": "https://github.com/MoonshotAI/kimi-code",
+      "website": "https://moonshotai.github.io/kimi-code/",
       "license": "MIT",
+      "authors": [
+        "Moonshot AI"
+      ],
       "registryId": "kimi-code",
+      "origin": "registry",
       "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/kimi-code.svg"
+      },
       "install": "npx",
       "command": "npx",
       "args": [
         "-y",
         "@moonshot-ai/kimi-code@2.11.1",
         "acp"
-      ]
+      ],
+      "licenseUrl": "https://github.com/MoonshotAI/kimi-code/blob/main/LICENSE"
+    },
+    {
+      "id": "amp-acp",
+      "name": "Amp",
+      "version": "0.14.0",
+      "description": "ACP wrapper for Amp - the frontier coding agent",
+      "descriptionZh": "Amp（前沿编码 Agent）的 ACP 封装",
+      "source": "https://github.com/tao12345666333/amp-acp",
+      "website": "https://github.com/tao12345666333/amp-acp",
+      "license": "Apache-2.0",
+      "authors": [
+        "tao12345666333"
+      ],
+      "registryId": "amp-acp",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/amp-acp.svg"
+      },
+      "install": "binary",
+      "command": "amp-acp",
+      "args": [],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/tao12345666333/amp-acp/blob/main/LICENSE"
+    },
+    {
+      "id": "antigravity-acp",
+      "name": "Google Antigravity",
+      "version": "1.6.2",
+      "description": "Google’s AI coding agent",
+      "descriptionZh": "Google 的 AI 编码 Agent",
+      "source": "https://antigravity.google/docs/ide/extensions",
+      "website": "https://antigravity.google/docs/ide/extensions",
+      "license": "proprietary",
+      "authors": [
+        "Google LLC"
+      ],
+      "registryId": "antigravity-acp",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/antigravity-acp.svg"
+      },
+      "install": "binary",
+      "command": "antigravity",
+      "args": [
+        "acp",
+        "--process-per-session"
+      ],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://antigravity.google/terms"
+    },
+    {
+      "id": "auggie",
+      "name": "Auggie CLI",
+      "version": "1.3.1",
+      "description": "Augment Code's powerful software agent, backed by industry-leading context engine",
+      "descriptionZh": "Augment Code 的编码 Agent，底层使用其上下文引擎",
+      "source": "https://github.com/augmentcode/auggie",
+      "website": "https://www.augmentcode.com/",
+      "license": "proprietary",
+      "authors": [
+        "Augment Code <support@augmentcode.com>"
+      ],
+      "registryId": "auggie",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/auggie.svg"
+      },
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@augmentcode/auggie@1.3.1",
+        "--acp"
+      ],
+      "env": {
+        "AUGMENT_DISABLE_AUTO_UPDATE": "1"
+      },
+      "licenseUrl": "https://github.com/augmentcode/auggie/blob/main/LICENSE.md"
+    },
+    {
+      "id": "autohand",
+      "name": "Autohand Code",
+      "version": "0.9.16",
+      "description": "Autohand Code CLI with native ACP support",
+      "descriptionZh": "原生支持 ACP 的 Autohand Code CLI",
+      "source": "https://github.com/autohandai/code-cli",
+      "website": "https://github.com/autohandai/code-cli/blob/main/docs/guides/ACP.md",
+      "license": "Apache-2.0",
+      "authors": [
+        "Autohand AI"
+      ],
+      "registryId": "autohand",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/autohand.svg"
+      },
+      "install": "binary",
+      "command": "autohand",
+      "args": [
+        "--acp"
+      ],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/autohandai/code-cli/blob/main/LICENSE"
+    },
+    {
+      "id": "bob",
+      "name": "Bob",
+      "version": "2.2.0",
+      "description": "IBM Bob is your AI-Powered Development Partner",
+      "descriptionZh": "IBM Bob：AI 驱动的开发助手",
+      "source": "https://bob.ibm.com",
+      "website": "https://bob.ibm.com",
+      "license": "proprietary",
+      "authors": [
+        "IBM"
+      ],
+      "registryId": "bob",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/bob.svg"
+      },
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@ibm/bob@2.2.0",
+        "acp"
+      ],
+      "licenseUrl": "https://www.ibm.com/support/customer/csol/terms/?id=L-EBQG-R9G8MA"
     },
     {
       "id": "cline",
       "name": "Cline",
       "version": "3.0.77",
       "description": "Autonomous coding agent CLI - capable of creating/editing files, running commands, using the browser, and more",
+      "descriptionZh": "自主编码 Agent CLI：可读写文件、执行命令、使用浏览器等",
       "source": "https://github.com/cline/cline",
+      "website": "https://cline.bot/cli",
       "license": "Apache-2.0",
+      "authors": [
+        "Cline Bot Inc."
+      ],
       "registryId": "cline",
+      "origin": "registry",
       "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/cline.svg"
+      },
       "install": "npx",
       "command": "npx",
       "args": [
         "-y",
         "cline@3.0.77",
         "--acp"
-      ]
+      ],
+      "licenseUrl": "https://github.com/cline/cline/blob/main/LICENSE"
     },
     {
-      "id": "glm-acp-agent",
-      "name": "GLM Agent",
-      "version": "1.21.1",
-      "description": "ACP agent powered by Zhipu AI's GLM Coding Plan models (glm-5.1, glm-5-turbo, glm-4.7, glm-4.5-air). Supports streaming, tool calls, mid-session model switching, image input via Z.AI Coding Plan Vision MCP, and session load/fork/resume with on-disk persistence.",
-      "source": "https://github.com/stefandevo/glm-acp-agent",
-      "license": "Apache-2.0",
-      "registryId": "glm-acp-agent",
+      "id": "cortex-code",
+      "name": "Cortex Code",
+      "version": "1.0.73",
+      "description": "Snowflake's Cortex Code coding agent",
+      "descriptionZh": "Snowflake 的 Cortex Code 编码 Agent",
+      "source": "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code",
+      "website": "https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code",
+      "license": "proprietary",
+      "authors": [
+        "Snowflake"
+      ],
+      "registryId": "cortex-code",
+      "origin": "registry",
       "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/cortex-code.svg"
+      },
+      "install": "binary",
+      "command": "cortex",
+      "args": [
+        "acp",
+        "serve"
+      ],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://www.snowflake.com/en/legal/terms-of-service/"
+    },
+    {
+      "id": "corust-agent",
+      "name": "Corust Agent",
+      "version": "0.6.0",
+      "description": "Co-building with a seasoned Rust partner.",
+      "descriptionZh": "与经验丰富的 Rust 搭档协同开发",
+      "source": "https://github.com/Corust-ai/corust-agent-release",
+      "website": "https://corust.ai/",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Corust AI <support@corust.ai>"
+      ],
+      "registryId": "corust-agent",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/corust-agent.svg"
+      },
+      "install": "binary",
+      "command": "corust-agent-acp",
+      "args": [],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/Corust-ai/corust-agent-release/blob/main/LICENSE"
+    },
+    {
+      "id": "crow-cli",
+      "name": "crow-cli",
+      "version": "0.1.56",
+      "description": "Minimal ACP Native Coding Agent",
+      "descriptionZh": "极简的 ACP 原生编码 Agent",
+      "source": "https://github.com/crow-cli/crow-cli",
+      "website": "https://crow-ai.dev",
+      "license": "MIT",
+      "authors": [
+        "Thomas Wood"
+      ],
+      "registryId": "crow-cli",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/crow-cli.svg"
+      },
+      "install": "binary",
+      "command": "crow-cli",
+      "args": [
+        "acp"
+      ],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/crow-cli/crow-cli/blob/main/LICENSE.md"
+    },
+    {
+      "id": "deepagents",
+      "name": "DeepAgents",
+      "version": "0.1.7",
+      "description": "Batteries-included AI coding and general purpose agent powered by LangChain.",
+      "descriptionZh": "基于 LangChain、开箱即用的编码与通用 Agent",
+      "source": "https://github.com/langchain-ai/deepagentsjs",
+      "website": "https://docs.langchain.com/oss/javascript/deepagents/overview",
+      "license": "MIT",
+      "authors": [
+        "LangChain"
+      ],
+      "registryId": "deepagents",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/deepagents.svg"
+      },
       "install": "npx",
       "command": "npx",
       "args": [
         "-y",
-        "glm-acp-agent@1.21.1"
-      ]
+        "deepagents-acp@0.1.7"
+      ],
+      "licenseUrl": "https://github.com/langchain-ai/deepagentsjs/blob/main/LICENSE"
+    },
+    {
+      "id": "devin",
+      "name": "Devin",
+      "version": "3000.18.13",
+      "description": "Devin CLI coding agent by Cognition",
+      "descriptionZh": "Cognition 的 Devin CLI 编码 Agent",
+      "source": "https://github.com/CognitionAI/devin-cli",
+      "website": "https://docs.devin.ai/cli",
+      "license": "proprietary",
+      "authors": [
+        "Cognition"
+      ],
+      "registryId": "devin",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/devin.svg"
+      },
+      "install": "binary",
+      "command": "devin",
+      "args": [
+        "acp"
+      ],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://cognition.com/legal/platform-terms-of-service"
+    },
+    {
+      "id": "dimcode",
+      "name": "DimCode",
+      "version": "0.5.50",
+      "description": "A coding agent that puts leading models at your command.",
+      "descriptionZh": "让前沿模型听你调遣的编码 Agent",
+      "source": "https://dimagent.cn/",
+      "website": "https://dimagent.cn/",
+      "license": "proprietary",
+      "authors": [
+        "ArcShips"
+      ],
+      "registryId": "dimcode",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/dimcode.svg"
+      },
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "dimcode@0.5.50",
+        "acp"
+      ],
+      "licenseUrl": "https://dimagent.cn/terms"
+    },
+    {
+      "id": "dirac",
+      "name": "Dirac",
+      "version": "0.6.9",
+      "description": "Reduces API costs by more than 50%, produces better and faster work. Uses Hash anchored parallel edits, AST manipulation and a whole lot of neat optimizations. Fully Open Source.",
+      "descriptionZh": "开源编码 Agent：用并行编辑与 AST 优化降低 API 成本、提高速度",
+      "source": "https://github.com/dirac-run/dirac",
+      "website": "https://dirac.run",
+      "license": "Apache-2.0",
+      "authors": [
+        "Dirac Delta Labs"
+      ],
+      "registryId": "dirac",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/dirac.svg"
+      },
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "dirac-cli@0.6.9",
+        "--acp"
+      ],
+      "licenseUrl": "https://github.com/dirac-run/dirac/blob/master/LICENSE"
     },
     {
       "id": "factory-droid",
       "name": "Factory Droid",
       "version": "1.42.0",
       "description": "Factory Droid - AI coding agent powered by Factory AI",
+      "descriptionZh": "Factory AI 的编码 Agent",
       "source": "https://factory.ai/product/cli",
+      "website": "https://factory.ai/product/cli",
       "license": "proprietary",
+      "authors": [
+        "Factory AI"
+      ],
       "registryId": "factory-droid",
+      "origin": "registry",
       "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/factory-droid.svg"
+      },
       "install": "npx",
       "command": "npx",
       "args": [
@@ -268,72 +797,1093 @@
       "env": {
         "DROID_DISABLE_AUTO_UPDATE": "true",
         "FACTORY_DROID_AUTO_UPDATE_ENABLED": "false"
-      }
+      },
+      "licenseUrl": "https://factory.ai/legal/terms"
     },
     {
-      "id": "kilo",
-      "name": "Kilo",
-      "version": "7.8.32",
-      "description": "The open source coding agent",
-      "source": "https://github.com/Kilo-Org/kilocode",
-      "license": "MIT",
-      "registryId": "kilo",
+      "id": "fast-agent",
+      "name": "fast-agent",
+      "version": "0.10.66",
+      "description": "Code and build agents with comprehensive multi-provider support",
+      "descriptionZh": "支持多 Provider 的 Agent 构建框架",
+      "source": "https://github.com/evalstate/fast-agent",
+      "website": "https://fast-agent.ai",
+      "license": "Apache 2.0",
+      "authors": [
+        "enquiries@fast-agent.ai"
+      ],
+      "registryId": "fast-agent",
+      "origin": "registry",
       "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/fast-agent.svg"
+      },
+      "install": "uvx",
+      "command": "uvx",
+      "args": [
+        "fast-agent-acp==0.10.66",
+        "-x"
+      ],
+      "env": {
+        "FAST_AGENT_MODEL": "codexplan"
+      },
+      "licenseUrl": "https://github.com/evalstate/fast-agent/blob/main/LICENSE"
+    },
+    {
+      "id": "gitlab-duo",
+      "name": "GitLab Duo",
+      "version": "10.11.0",
+      "description": "Use the GitLab Duo CLI as a coding agent in your editor (experimental)",
+      "descriptionZh": "在编辑器中把 GitLab Duo CLI 当作编码 Agent（实验性）",
+      "source": "https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp",
+      "website": "https://docs.gitlab.com/user/gitlab_duo_cli/use/#use-the-gitlab-duo-cli-in-an-acp-client",
+      "license": "MIT",
+      "authors": [
+        "GitLab"
+      ],
+      "registryId": "gitlab-duo",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/gitlab-duo.svg"
+      },
+      "install": "binary",
+      "command": "duo",
+      "args": [
+        "acp"
+      ],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/blob/main/LICENSE"
+    },
+    {
+      "id": "glm-acp-agent",
+      "name": "GLM Agent",
+      "version": "1.21.1",
+      "description": "ACP agent powered by Zhipu AI's GLM Coding Plan models (glm-5.1, glm-5-turbo, glm-4.7, glm-4.5-air). Supports streaming, tool calls, mid-session model switching, image input via Z.AI Coding Plan Vision MCP, and session load/fork/resume with on-disk persistence.",
+      "descriptionZh": "基于智谱 GLM Coding Plan 模型的 ACP Agent，支持流式输出、工具调用、会话中切换模型与图片输入",
+      "source": "https://github.com/stefandevo/glm-acp-agent",
+      "website": "https://github.com/stefandevo/glm-acp-agent",
+      "license": "Apache-2.0",
+      "authors": [
+        "Stefan de Vogelaere"
+      ],
+      "registryId": "glm-acp-agent",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/glm-acp-agent.svg"
+      },
       "install": "npx",
       "command": "npx",
       "args": [
         "-y",
-        "@kilocode/cli@7.8.32",
-        "acp"
-      ]
+        "glm-acp-agent@1.21.1"
+      ],
+      "licenseUrl": "https://github.com/stefandevo/glm-acp-agent/blob/main/LICENSE"
     },
     {
       "id": "goose",
       "name": "goose",
       "version": "1.64.0",
       "description": "A local, extensible, open source AI agent that automates engineering tasks",
+      "descriptionZh": "本地、可扩展的开源 AI Agent，用于自动化工程任务",
       "source": "https://github.com/block/goose",
+      "website": "https://block.github.io/goose/",
       "license": "Apache-2.0",
+      "authors": [
+        "Block"
+      ],
       "registryId": "goose",
+      "origin": "registry",
       "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/goose.svg"
+      },
       "install": "binary",
       "command": "goose",
       "args": [
         "acp"
       ],
-      "installNote": "Install the official binary from the ACP Registry / project docs and make sure this command is on PATH."
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/block/goose/blob/main/LICENSE"
     },
     {
-      "id": "cursor",
-      "name": "Cursor",
-      "version": "2026.12.23",
-      "description": "Cursor's coding agent",
-      "source": "https://cursor.com/docs/cli/acp",
+      "id": "grok-build",
+      "name": "Grok Build",
+      "version": "1.0.122",
+      "description": "xAI's coding agent and CLI",
+      "descriptionZh": "xAI 的编码 Agent 与 CLI",
+      "source": "https://x.ai/cli",
+      "website": "https://x.ai/cli",
       "license": "proprietary",
-      "registryId": "cursor",
+      "authors": [
+        "xAI"
+      ],
+      "registryId": "grok-build",
+      "origin": "registry",
       "providerBinding": null,
-      "install": "binary",
-      "command": "cursor-agent",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/grok-build.svg"
+      },
+      "install": "npx",
+      "command": "npx",
       "args": [
+        "-y",
+        "@xai-official/grok@1.0.122",
+        "agent",
+        "stdio"
+      ],
+      "licenseUrl": "https://x.ai/legal/terms-of-service"
+    },
+    {
+      "id": "harn",
+      "name": "Harn",
+      "version": "0.10.205",
+      "description": "Harn runs .harn agent pipelines as a native ACP coding agent over stdio.",
+      "descriptionZh": "通过 stdio 以原生 ACP 方式运行 .harn Agent 流水线",
+      "source": "https://github.com/burin-labs/harn",
+      "website": "https://harnlang.com",
+      "license": "Apache-2.0",
+      "authors": [
+        "Burin Labs"
+      ],
+      "registryId": "harn",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/harn.svg"
+      },
+      "install": "binary",
+      "command": "harn",
+      "args": [
+        "serve",
         "acp"
       ],
-      "installNote": "Install the official binary from the ACP Registry / project docs and make sure this command is on PATH."
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/burin-labs/harn/blob/main/LICENSE-APACHE"
     },
     {
       "id": "junie",
       "name": "Junie",
       "version": "4327.12.0",
       "description": "AI Coding Agent by JetBrains",
+      "descriptionZh": "JetBrains 的 AI 编码 Agent",
       "source": "https://github.com/JetBrains/junie-acp-release",
+      "website": "https://junie.jetbrains.com",
       "license": "proprietary",
+      "authors": [
+        "JetBrains"
+      ],
       "registryId": "junie",
+      "origin": "registry",
       "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/junie.svg"
+      },
       "install": "binary",
       "command": "junie",
       "args": [
         "--acp=true"
       ],
-      "installNote": "Install the official binary from the ACP Registry / project docs and make sure this command is on PATH."
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://www.jetbrains.com/legal/docs/terms/jetbrains-ai-service/"
+    },
+    {
+      "id": "kilo",
+      "name": "Kilo",
+      "version": "7.8.32",
+      "description": "The open source coding agent",
+      "descriptionZh": "开源编码 Agent",
+      "source": "https://github.com/Kilo-Org/kilocode",
+      "website": "https://kilo.ai/",
+      "license": "MIT",
+      "authors": [
+        "Kilo Code"
+      ],
+      "registryId": "kilo",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/kilo.svg"
+      },
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@kilocode/cli@7.8.32",
+        "acp"
+      ],
+      "licenseUrl": "https://github.com/Kilo-Org/kilocode/blob/main/LICENSE"
+    },
+    {
+      "id": "kimchi",
+      "name": "Kimchi",
+      "version": "1.70.1",
+      "description": "Coding agent powered by multi-model orchestration",
+      "descriptionZh": "多模型编排驱动的编码 Agent",
+      "source": "https://github.com/getkimchi/kimchi",
+      "website": "https://kimchi.dev",
+      "license": "Apache-2.0",
+      "authors": [
+        "Kimchi"
+      ],
+      "registryId": "kimchi",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/kimchi.svg"
+      },
+      "install": "binary",
+      "command": "kimchi",
+      "args": [
+        "--mode",
+        "acp"
+      ],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/getkimchi/kimchi/blob/master/LICENSE"
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi CLI (Legacy)",
+      "version": "1.52.0",
+      "description": "Archived by Moonshot AI. Use Kimi Code instead",
+      "descriptionZh": "Kimi CLI 旧版（已归档），请改用 Kimi Code",
+      "source": "https://github.com/MoonshotAI/kimi-cli",
+      "website": "https://moonshotai.github.io/kimi-cli/",
+      "license": "MIT",
+      "authors": [
+        "Moonshot AI"
+      ],
+      "registryId": "kimi",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/kimi.svg"
+      },
+      "install": "binary",
+      "command": "kimi",
+      "args": [
+        "acp"
+      ],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/MoonshotAI/kimi-cli/blob/main/LICENSE",
+      "legacy": true,
+      "notes": [
+        "旧版 / 兼容条目；新项目请优先使用同系列的新 ID。"
+      ]
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro CLI",
+      "version": "3.14.0",
+      "description": "The Kiro coding agent",
+      "descriptionZh": "Kiro 编码 Agent",
+      "source": "https://github.com/kirodotdev/Kiro",
+      "website": "https://kiro.dev/docs/cli/acp/",
+      "license": "proprietary",
+      "authors": [
+        "Amazon"
+      ],
+      "registryId": "kiro",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/kiro.svg"
+      },
+      "install": "binary",
+      "command": "kiro-cli",
+      "args": [
+        "acp"
+      ],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://kiro.dev/license/"
+    },
+    {
+      "id": "minimax-code",
+      "name": "MiniMax Code",
+      "version": "0.9.2",
+      "description": "MiniMax Code is an AI coding agent with Agent Client Protocol support.",
+      "descriptionZh": "支持 Agent Client Protocol 的 MiniMax AI 编码 Agent",
+      "source": "https://agent.minimax.io",
+      "website": "https://agent.minimax.io",
+      "license": "MIT",
+      "authors": [
+        "MiniMax"
+      ],
+      "registryId": "minimax-code",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/minimax-code.svg"
+      },
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@minimax-ai/code-acp@0.9.2",
+        "acp"
+      ],
+      "licenseUrl": "https://agent.minimax.io/doc/en/terms-of-service.html"
+    },
+    {
+      "id": "minion-code",
+      "name": "Minion Code",
+      "version": "0.1.44",
+      "description": "An enhanced AI code assistant built on the Minion framework with rich development tools",
+      "descriptionZh": "基于 Minion 框架增强的 AI 编码助手，内置丰富开发工具",
+      "source": "https://github.com/femto/minion-code",
+      "website": "https://github.com/femto/minion-code",
+      "license": "AGPL-3.0",
+      "authors": [
+        "femto"
+      ],
+      "registryId": "minion-code",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/minion-code.svg"
+      },
+      "install": "uvx",
+      "command": "uvx",
+      "args": [
+        "minion-code@0.1.44",
+        "acp"
+      ],
+      "licenseUrl": "https://github.com/femto/minion-code/blob/main/LICENSE"
+    },
+    {
+      "id": "mistral-vibe",
+      "name": "Mistral Vibe",
+      "version": "3.2.8",
+      "description": "Mistral's open-source coding assistant",
+      "descriptionZh": "Mistral 的开源编码助手",
+      "source": "https://github.com/mistralai/mistral-vibe",
+      "website": "https://mistral.ai/products/vibe",
+      "license": "Apache-2.0",
+      "authors": [
+        "Mistral AI"
+      ],
+      "registryId": "mistral-vibe",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/mistral-vibe.svg"
+      },
+      "install": "binary",
+      "command": "vibe-acp",
+      "args": [],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/mistralai/mistral-vibe/blob/main/LICENSE"
+    },
+    {
+      "id": "muse-code",
+      "name": "Muse Code",
+      "version": "1.5.5",
+      "description": "Meta's coding agent, built for Muse Spark",
+      "descriptionZh": "Meta 的编码 Agent，为 Muse Spark 打造",
+      "source": "https://dev.meta.ai/docs/muse-code",
+      "website": "https://dev.meta.ai/docs/muse-code",
+      "license": "proprietary",
+      "authors": [
+        "Meta"
+      ],
+      "registryId": "muse-code",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/muse-code.svg"
+      },
+      "install": "binary",
+      "command": "muse",
+      "args": [
+        "acp"
+      ],
+      "env": {
+        "MUSE_EXPERIMENTAL_ACP": "on"
+      },
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://dev.meta.ai/legal/terms-of-service"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "version": "1.1.71",
+      "description": "Nova by Compass AI - a fully-fledged software engineer at your command",
+      "descriptionZh": "Compass AI 的 Nova：可直接交付的软件工程师",
+      "source": "https://github.com/Compass-Agentic-Platform/nova",
+      "website": "https://www.compassap.ai/portfolio/nova.html",
+      "license": "proprietary",
+      "authors": [
+        "Compass AI"
+      ],
+      "registryId": "nova",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/nova.svg"
+      },
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@compass-ai/nova@1.1.71",
+        "acp"
+      ],
+      "licenseUrl": "https://github.com/Compass-Agentic-Platform/nova/blob/main/LICENSE"
+    },
+    {
+      "id": "opencode-v2",
+      "name": "OpenCode (legacy ID)",
+      "version": "2.6.7",
+      "description": "Compatibility entry for existing opencode-v2 installations. Select OpenCode (opencode) for new installations.",
+      "descriptionZh": "为既有 opencode-v2 安装保留的兼容 ID；新安装请选择 OpenCode（opencode）",
+      "source": "https://github.com/anomalyco/opencode",
+      "website": "https://opencode.ai",
+      "license": "MIT",
+      "authors": [
+        "Anomaly"
+      ],
+      "registryId": "opencode-v2",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/opencode-v2.svg"
+      },
+      "install": "binary",
+      "command": "opencode",
+      "args": [
+        "acp"
+      ],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/anomalyco/opencode/blob/dev/LICENSE",
+      "legacy": true,
+      "notes": [
+        "旧版 / 兼容条目；新项目请优先使用同系列的新 ID。"
+      ]
+    },
+    {
+      "id": "pi-acp",
+      "name": "pi ACP",
+      "version": "0.0.36",
+      "description": "ACP adapter for pi coding agent",
+      "descriptionZh": "pi 编码 Agent 的 ACP 适配器",
+      "source": "https://github.com/svkozak/pi-acp",
+      "website": "https://github.com/svkozak/pi-acp",
+      "license": "MIT",
+      "authors": [
+        "Sergii Kozak <svkozak@gmail.com>"
+      ],
+      "registryId": "pi-acp",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/pi-acp.svg"
+      },
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "pi-acp@0.0.36"
+      ],
+      "licenseUrl": "https://github.com/svkozak/pi-acp/blob/main/LICENSE"
+    },
+    {
+      "id": "poolside",
+      "name": "Poolside",
+      "version": "1.0.16",
+      "description": "Poolside's coding agent",
+      "descriptionZh": "Poolside 的编码 Agent",
+      "source": "https://github.com/poolsideai/pool",
+      "website": "https://poolside.ai",
+      "license": "proprietary",
+      "authors": [
+        "Poolside <feedback@poolside.ai>"
+      ],
+      "registryId": "poolside",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/poolside.svg"
+      },
+      "install": "binary",
+      "command": "pool",
+      "args": [
+        "acp"
+      ],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/poolsideai/pool/blob/main/LICENSE.md"
+    },
+    {
+      "id": "qoder",
+      "name": "Qoder CLI",
+      "version": "1.2.6",
+      "description": "AI coding assistant with agentic capabilities",
+      "descriptionZh": "具备 Agent 能力的 AI 编码助手",
+      "source": "https://qoder.com",
+      "website": "https://qoder.com",
+      "license": "proprietary",
+      "authors": [
+        "Qoder AI"
+      ],
+      "registryId": "qoder",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/qoder.svg"
+      },
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@qoder-ai/qodercli@1.2.6",
+        "--acp"
+      ],
+      "licenseUrl": "https://qoder.com/product-service?lang=en"
+    },
+    {
+      "id": "sigit",
+      "name": "siGit Code",
+      "version": "1.7.13",
+      "description": "Local-first coding agent. Runs entirely on your machine with optional on-device LLM inference via Onde.",
+      "descriptionZh": "本地优先的编码 Agent，完全在本机运行，可选通过 Onde 做端侧推理",
+      "source": "https://github.com/getsigit/sigit",
+      "website": "https://github.com/getsigit/sigit",
+      "license": "Apache-2.0",
+      "authors": [
+        "smbCloud"
+      ],
+      "registryId": "sigit",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/sigit.svg"
+      },
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@smbcloud/sigit@1.7.13"
+      ],
+      "licenseUrl": "https://github.com/getsigit/sigit/blob/main/LICENSE"
+    },
+    {
+      "id": "stakpak",
+      "name": "Stakpak",
+      "version": "0.3.88",
+      "description": "Open-source DevOps agent in Rust with enterprise-grade security",
+      "descriptionZh": "Rust 编写的开源 DevOps Agent，具备企业级安全能力",
+      "source": "https://github.com/stakpak/agent",
+      "website": "https://stakpak.dev",
+      "license": "Apache-2.0",
+      "authors": [
+        "Stakpak Team <contact@stakpak.dev>"
+      ],
+      "registryId": "stakpak",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/stakpak.svg"
+      },
+      "install": "binary",
+      "command": "stakpak",
+      "args": [
+        "acp"
+      ],
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/stakpak/agent/blob/main/LICENSE"
+    },
+    {
+      "id": "vtcode",
+      "name": "VT Code",
+      "version": "0.96.14",
+      "description": "An open-source coding agent with LLM-native code understanding and robust shell safety. Supports multiple LLM providers with automatic failover and efficient context management.",
+      "descriptionZh": "开源编码 Agent：LLM 原生代码理解、Shell 安全、多 Provider 自动故障转移",
+      "source": "https://github.com/vinhnx/VTCode",
+      "website": "https://github.com/vinhnx/VTCode/blob/main/docs/guides/zed-acp.md",
+      "license": "MIT",
+      "authors": [
+        "vinhnx"
+      ],
+      "registryId": "vtcode",
+      "origin": "registry",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/vtcode.svg"
+      },
+      "install": "binary",
+      "command": "vtcode",
+      "args": [
+        "acp"
+      ],
+      "env": {
+        "VT_ACP_ENABLED": "1",
+        "VT_ACP_ZED_ENABLED": "1"
+      },
+      "installNote": "按项目官方文档安装 CLI 并确保该命令在 PATH 中；也可在支持的客户端里直接从 ACP Registry 安装。",
+      "licenseUrl": "https://github.com/vinhnx/VTCode/blob/main/LICENSE"
+    },
+    {
+      "id": "blackbox-ai",
+      "name": "Blackbox AI",
+      "version": null,
+      "description": "Blackbox AI CLI with experimental ACP mode",
+      "descriptionZh": "Blackbox AI 的终端 CLI，提供实验性 ACP 模式。",
+      "source": "https://zed.dev/acp/agent/blackbox-ai",
+      "website": "https://www.blackbox.ai",
+      "license": "proprietary",
+      "authors": [
+        "Blackbox AI"
+      ],
+      "registryId": null,
+      "origin": "official",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/blackbox.png"
+      },
+      "install": "manual",
+      "command": "blackbox",
+      "args": [
+        "--experimental-acp"
+      ],
+      "installNote": "按 Blackbox AI 官方文档安装 CLI 并登录 / 配置 API Key；在 agent_servers 的 env 中传入 API Key（变量名以官方文档为准）。",
+      "notes": [
+        "ACP 模式由 Blackbox CLI 直接提供，标记为 --experimental-acp；如遇参数变更请以官方文档为准。"
+      ]
+    },
+    {
+      "id": "docker-agent",
+      "name": "Docker Agent (cagent)",
+      "version": null,
+      "description": "Docker cagent multi-agent runtime with ACP server mode",
+      "descriptionZh": "Docker 的 cagent 多 Agent 运行时，可用 ACP 模式接入编辑器并编排 YAML 中的 Agent 团队。",
+      "source": "https://docker.github.io/docker-agent/features/acp/",
+      "website": "https://www.docker.com",
+      "license": "Apache-2.0",
+      "authors": [
+        "Docker"
+      ],
+      "registryId": null,
+      "origin": "official",
+      "providerBinding": null,
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/agents/docker-agent.svg"
+      },
+      "install": "binary",
+      "command": "cagent",
+      "args": [
+        "acp",
+        "./your-agent.yaml"
+      ],
+      "installCommand": "brew install cagent",
+      "installNote": "Docker Desktop 4.49+ 自带 cagent，或 brew install cagent / 从 GitHub Releases 安装；需要准备一个 agent YAML 配置文件。",
+      "notes": [
+        "命令来自 Zed ACP 目录：command = cagent，args = [\"acp\", \"./your-agent.yaml\"]；请把 ./your-agent.yaml 换成你的配置文件。"
+      ]
+    },
+    {
+      "id": "agentpool",
+      "name": "AgentPool",
+      "version": null,
+      "description": "Agent orchestration hub with ACP entry (serve-acp)",
+      "descriptionZh": "统一的 Agent 编排中心，可通过 uvx 运行 serve-acp 并读取 YAML 配置。",
+      "source": "https://github.com/phil65/agentpool",
+      "website": "https://phil65.github.io/agentpool/",
+      "license": "MIT",
+      "authors": [
+        "phil65"
+      ],
+      "registryId": null,
+      "origin": "official",
+      "providerBinding": null,
+      "icon": {
+        "url": "",
+        "color": "#6d28d9",
+        "source": "monogram"
+      },
+      "install": "uvx",
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.13",
+        "agentpool@latest",
+        "serve-acp",
+        "agents.yml"
+      ],
+      "installNote": "需要安装 uv；先准备 agents.yml（定义角色、模型与工具），把路径替换成你的配置。",
+      "notes": [
+        "命令来自 Zed ACP 目录：uvx --python 3.13 agentpool@latest serve-acp --help；运行前准备 agents.yml。"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "id": "zed",
+      "name": "Zed",
+      "category": "ide",
+      "integration": "builtin",
+      "description": "Zed editor with built-in ACP and ACP Registry support",
+      "descriptionZh": "Zed 编辑器内置 ACP，可从 ACP Registry 一键安装 Agent，也可在 settings.json 的 agent_servers 中添加自定义 Agent。",
+      "setup": "内置 ACP。在 Agent Panel 中从 Registry 添加 Agent，或编辑 ~/.config/zed/settings.json（或项目 .zed/settings.json）的 agent_servers；自定义条目必须带 \"type\": \"custom\"。",
+      "setupEn": "Built-in ACP. Add agents from the ACP Registry in the Agent Panel, or edit agent_servers in ~/.config/zed/settings.json (or project .zed/settings.json); custom entries must include \"type\": \"custom\".",
+      "website": "https://zed.dev",
+      "docs": "https://zed.dev/docs/ai/external-agents",
+      "configPath": "~/.config/zed/settings.json",
+      "projectConfigPath": ".zed/settings.json",
+      "topLevelKey": "agent_servers",
+      "entryRequiresType": "custom",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/zed.jpg"
+      },
+      "sources": [
+        "https://zed.dev/docs/ai/external-agents",
+        "https://zed.dev/acp"
+      ]
+    },
+    {
+      "id": "jetbrains",
+      "name": "JetBrains AI Assistant",
+      "category": "ide",
+      "integration": "builtin",
+      "description": "JetBrains IDEs with built-in ACP support in AI Assistant",
+      "descriptionZh": "JetBrains 系列 IDE（IntelliJ IDEA、PyCharm、WebStorm 等）的 AI Assistant 内置 ACP，配置文件为 ~/.jetbrains/acp.json。",
+      "setup": "内置 ACP。在 AI Assistant 设置中启用 ACP，或写入 ~/.jetbrains/acp.json 的 agent_servers；条目写 command / args / env，不加 type。",
+      "setupEn": "Built-in ACP. Enable ACP in AI Assistant settings, or write agent_servers in ~/.jetbrains/acp.json; entries use command / args / env without type.",
+      "website": "https://www.jetbrains.com/ai-assistant/",
+      "docs": "https://www.jetbrains.com/help/ai-assistant/acp.html",
+      "configPath": "~/.jetbrains/acp.json",
+      "topLevelKey": "agent_servers",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/jetbrains.svg"
+      },
+      "sources": [
+        "https://www.jetbrains.com/help/ai-assistant/acp.html"
+      ]
+    },
+    {
+      "id": "vscode",
+      "name": "Visual Studio Code",
+      "category": "editor",
+      "integration": "extension",
+      "description": "VS Code with ACP client extensions",
+      "descriptionZh": "VS Code 通过扩展接入 ACP：ACP Client、ACP Pro、Exo、Multicoder、Poolside Assistant 等。",
+      "setup": "安装 ACP Client（formulahendry/vscode-acp）或 ACP Pro 等扩展，在扩展设置中添加 Agent 启动命令；具体字段以扩展页面说明为准。",
+      "setupEn": "Install an ACP client extension such as ACP Client (formulahendry/vscode-acp) or ACP Pro, then add the agent command in the extension settings; see the extension page for exact fields.",
+      "website": "https://code.visualstudio.com",
+      "docs": "https://github.com/formulahendry/vscode-acp",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/vscode.png"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients",
+        "https://github.com/formulahendry/vscode-acp"
+      ]
+    },
+    {
+      "id": "neovim",
+      "name": "Neovim",
+      "category": "editor",
+      "integration": "plugin",
+      "description": "Neovim with ACP plugins (CodeCompanion, avante.nvim, agentic.nvim, hermes.nvim)",
+      "descriptionZh": "Neovim 通过插件接入 ACP：CodeCompanion、avante.nvim、agentic.nvim、hermes.nvim 等。",
+      "setup": "选择 ACP 插件（CodeCompanion / avante.nvim / agentic.nvim / hermes.nvim），在插件配置里指定 Agent 的 command 与 args。",
+      "setupEn": "Use an ACP plugin (CodeCompanion / avante.nvim / agentic.nvim / hermes.nvim) and set the agent command and args in its config.",
+      "website": "https://neovim.io",
+      "docs": "https://agentclientprotocol.com/get-started/clients",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/neovim.svg"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients"
+      ]
+    },
+    {
+      "id": "emacs",
+      "name": "Emacs",
+      "category": "editor",
+      "integration": "plugin",
+      "description": "Emacs with agent-shell.el or emagent",
+      "descriptionZh": "Emacs 通过 agent-shell.el 或 emagent 等包接入 ACP Agent。",
+      "setup": "安装 agent-shell.el 或 emagent，在配置中指定 Agent 命令并启动会话。",
+      "setupEn": "Install agent-shell.el or emagent, then configure the agent command and start a session.",
+      "website": "https://www.gnu.org/software/emacs/",
+      "docs": "https://agentclientprotocol.com/get-started/clients",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/emacs.svg"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients"
+      ]
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "category": "desktop",
+      "integration": "plugin",
+      "description": "Obsidian with ACP plugins such as Agent Client or Agent Console",
+      "descriptionZh": "Obsidian 通过 Agent Client、Agent Console、Copilot for Obsidian 等社区插件连接 ACP Agent。",
+      "setup": "在 Obsidian 社区插件市场安装 Agent Client / Agent Console / Copilot for Obsidian 等插件，在插件设置里连接 ACP Agent。",
+      "setupEn": "Install a community plugin such as Agent Client, Agent Console or Copilot for Obsidian from the plugin store, then connect the ACP agent in its settings.",
+      "website": "https://obsidian.md",
+      "docs": "https://agentclientprotocol.com/get-started/clients",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/obsidian.svg"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients"
+      ]
+    },
+    {
+      "id": "sublime",
+      "name": "Sublime Text",
+      "category": "editor",
+      "integration": "plugin",
+      "description": "Sublime Text with the Sublime ACP plugin",
+      "descriptionZh": "Sublime Text 通过 Sublime ACP 插件接入 ACP Agent。",
+      "setup": "通过 Package Control 安装 Sublime ACP 插件，在命令面板或设置中启动 ACP Agent。",
+      "setupEn": "Install the Sublime ACP plugin via Package Control and start an ACP agent from the command palette or settings.",
+      "website": "https://www.sublimetext.com",
+      "docs": "https://agentclientprotocol.com/get-started/clients",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/sublime.png"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients"
+      ]
+    },
+    {
+      "id": "qtcreator",
+      "name": "Qt Creator",
+      "category": "ide",
+      "integration": "plugin",
+      "description": "Qt Creator with the ACP Client Plugin",
+      "descriptionZh": "Qt Creator 通过 ACP Client Plugin 接入 ACP Agent。",
+      "setup": "安装 Qt Creator 的 ACP Client Plugin，在插件设置里添加 Agent 命令。",
+      "setupEn": "Install the ACP Client Plugin for Qt Creator and add the agent command in its settings.",
+      "website": "https://www.qt.io/product/development-tools",
+      "docs": "https://agentclientprotocol.com/get-started/clients",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/qtcreator.svg"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients"
+      ]
+    },
+    {
+      "id": "trae",
+      "name": "TRAE",
+      "category": "ide",
+      "integration": "extension",
+      "description": "TRAE editor with ACP Pro extension (Open VSX)",
+      "descriptionZh": "TRAE（VS Code 兼容编辑器）可通过 Open VSX 的 ACP Pro 扩展接入外部 ACP Agent；TRAE CLI 本身也可作为 ACP Agent 被其他编辑器调用。",
+      "setup": "从 Open VSX 安装 ACP Pro 扩展，在扩展设置中添加 ACP Agent 的启动命令。",
+      "setupEn": "Install the ACP Pro extension from Open VSX and add the ACP agent launch command in its settings.",
+      "website": "https://www.trae.cn",
+      "docs": "https://open-vsx.org/extension/duclvz/acp-pro",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/trae.png"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients",
+        "https://open-vsx.org/extension/duclvz/acp-pro"
+      ]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "category": "ide",
+      "integration": "extension",
+      "description": "Cursor editor with ACP Pro extension on Open VSX",
+      "descriptionZh": "Cursor 编辑器可通过 Open VSX 的 ACP Pro 扩展接入外部 ACP Agent；Cursor CLI 本身也提供 ACP。",
+      "setup": "从 Open VSX 安装 ACP Pro 扩展，在扩展设置中添加 Agent 命令；或直接使用 Cursor CLI（cursor-agent acp）。",
+      "setupEn": "Install ACP Pro from Open VSX and add the agent command in its settings; or use Cursor CLI directly (cursor-agent acp).",
+      "website": "https://cursor.com",
+      "docs": "https://open-vsx.org/extension/duclvz/acp-pro",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/cursor.svg"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients",
+        "https://cursor.com/docs/cli/acp"
+      ]
+    },
+    {
+      "id": "windsurf",
+      "name": "Windsurf",
+      "category": "ide",
+      "integration": "extension",
+      "description": "Windsurf editor with ACP Pro extension on Open VSX",
+      "descriptionZh": "Windsurf 可通过 Open VSX 的 ACP Pro 扩展接入外部 ACP Agent。",
+      "setup": "从 Open VSX 安装 ACP Pro 扩展，在扩展设置中添加 Agent 命令。",
+      "setupEn": "Install ACP Pro from Open VSX and add the agent command in its settings.",
+      "website": "https://windsurf.com",
+      "docs": "https://open-vsx.org/extension/duclvz/acp-pro",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/windsurf.svg"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients",
+        "https://open-vsx.org/extension/duclvz/acp-pro"
+      ]
+    },
+    {
+      "id": "aionui",
+      "name": "AionUi",
+      "category": "desktop",
+      "integration": "builtin",
+      "description": "AionUi desktop app with built-in ACP agent sessions",
+      "descriptionZh": "AionUi 桌面应用内置 ACP Agent 会话，可并排打开多个 Agent。",
+      "setup": "安装 AionUi 后直接使用内置的 ACP Agent 会话；具体配置以项目 README 为准。",
+      "setupEn": "Install AionUi and use its built-in ACP agent sessions; see the project README for configuration.",
+      "website": "https://github.com/iOfficeAI/AionUi",
+      "docs": "https://github.com/iOfficeAI/AionUi",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/aionui.png"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients",
+        "https://github.com/iOfficeAI/AionUi"
+      ]
+    },
+    {
+      "id": "anycode",
+      "name": "Anycode",
+      "category": "web",
+      "integration": "builtin",
+      "description": "Anycode web IDE with built-in agent sessions",
+      "descriptionZh": "Anycode Web IDE，内置 Agent 会话，可作为 ACP 客户端使用。",
+      "setup": "启动 Anycode 后在内置 Agent 会话里选择并连接 ACP Agent；以项目 README 为准。",
+      "setupEn": "Start Anycode and connect an ACP agent from its built-in agent session; see the project README.",
+      "website": "https://github.com/anycode-ade/anycode",
+      "docs": "https://github.com/anycode-ade/anycode",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/anycode.png"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients",
+        "https://github.com/anycode-ade/anycode"
+      ]
+    },
+    {
+      "id": "deepchat",
+      "name": "DeepChat",
+      "category": "desktop",
+      "integration": "builtin",
+      "description": "DeepChat desktop app for ACP agents, MCP tools and local models",
+      "descriptionZh": "DeepChat 桌面客户端，统一管理 ACP Agent 会话、MCP 工具与本地模型。",
+      "setup": "安装 DeepChat 后在 Agent 设置里添加 ACP Agent；以项目 README 为准。",
+      "setupEn": "Install DeepChat and add an ACP agent in its agent settings; see the project README.",
+      "website": "https://github.com/ThinkInAIXYZ/deepchat",
+      "docs": "https://github.com/ThinkInAIXYZ/deepchat",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/deepchat.png"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients",
+        "https://github.com/ThinkInAIXYZ/deepchat"
+      ]
+    },
+    {
+      "id": "acpx",
+      "name": "acpx",
+      "category": "terminal",
+      "integration": "cli",
+      "description": "Headless, scriptable ACP CLI client",
+      "descriptionZh": "无头、可脚本化的 ACP 命令行客户端，适合自动化流程或 Agent 之间的调用。",
+      "setup": "安装 @openclaw/acpx 后使用 acpx 命令连接 ACP Agent；具体用法见项目 README。",
+      "setupEn": "Install @openclaw/acpx and use the acpx command to talk to an ACP agent; see the project README.",
+      "website": "https://github.com/openclaw/acpx",
+      "docs": "https://github.com/openclaw/acpx",
+      "icon": {
+        "url": "https://lawson2019.github.io/llm-provider-kit/assets/acp-icons/clients/acpx.jpg"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients",
+        "https://github.com/openclaw/acpx"
+      ]
+    },
+    {
+      "id": "acp-ui",
+      "name": "ACP UI",
+      "category": "desktop",
+      "integration": "builtin",
+      "description": "Universal ACP chat UI for desktop, mobile and web",
+      "descriptionZh": "ACP UI：桌面、手机与 Web 通用聊天界面，用于连接 ACP Agent。",
+      "setup": "安装 ACP UI 后在设置中添加 Agent 命令；具体以项目 README 为准。",
+      "setupEn": "Install ACP UI and add the agent command in settings; see the project README.",
+      "website": "https://github.com/formulahendry/acp-ui",
+      "docs": "https://github.com/formulahendry/acp-ui",
+      "icon": {
+        "url": "",
+        "color": "#2563eb",
+        "source": "monogram"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients",
+        "https://github.com/formulahendry/acp-ui"
+      ]
+    },
+    {
+      "id": "codeg",
+      "name": "Codeg",
+      "category": "desktop",
+      "integration": "builtin",
+      "description": "Desktop workspace that aggregates multiple coding agent sessions",
+      "descriptionZh": "Codeg：把多个 ACP 编码 Agent 的会话汇总在一个桌面工作台里。",
+      "setup": "安装 Codeg 后添加 ACP Agent 并开启会话；具体以项目 README 为准。",
+      "setupEn": "Install Codeg, add your ACP agents and start sessions; see the project README.",
+      "website": "https://github.com/xintaofei/codeg",
+      "docs": "https://github.com/xintaofei/codeg",
+      "icon": {
+        "url": "",
+        "color": "#0f766e",
+        "source": "monogram"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients",
+        "https://github.com/xintaofei/codeg"
+      ]
+    },
+    {
+      "id": "agent-canvas",
+      "name": "Agent Canvas",
+      "category": "web",
+      "integration": "builtin",
+      "description": "Web UI to launch ACP agents and watch multiple coding sessions",
+      "descriptionZh": "Agent Canvas：在浏览器中启动 ACP Agent，并同时查看多个编码会话。",
+      "setup": "启动 Agent Canvas 后添加并启动 ACP Agent；具体以项目 README 为准。",
+      "setupEn": "Run Agent Canvas, then add and launch ACP agents; see the project README.",
+      "website": "https://github.com/tianyurx/agent-canvas",
+      "docs": "https://github.com/tianyurx/agent-canvas",
+      "icon": {
+        "url": "",
+        "color": "#b45309",
+        "source": "monogram"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients",
+        "https://github.com/tianyurx/agent-canvas"
+      ]
+    },
+    {
+      "id": "toad",
+      "name": "Toad",
+      "category": "terminal",
+      "integration": "cli",
+      "description": "Terminal interface for ACP agents with an agent store",
+      "descriptionZh": "Toad：终端里的统一 Agent 界面，支持 ACP Agent 商店与多 Agent 会话。",
+      "setup": "安装 Toad 后在终端中启动，通过 Agent 商店或配置连接 ACP Agent；具体以官网文档为准。",
+      "setupEn": "Install Toad, launch it in a terminal and connect an ACP agent via the agent store or config; see the official docs.",
+      "website": "https://www.batrachian.ai/",
+      "docs": "https://www.batrachian.ai/",
+      "icon": {
+        "url": "",
+        "color": "#16a34a",
+        "source": "monogram"
+      },
+      "sources": [
+        "https://agentclientprotocol.com/get-started/clients",
+        "https://www.batrachian.ai/"
+      ]
     }
   ],
   "providerBindings": [

@@ -50,15 +50,16 @@
 
 ## ACP 配置（给编码 Agent 的链接）
 
-要把 Zed、JetBrains AI Assistant 等支持 ACP（Agent Client Protocol）的客户端配好，把这一条链接交给你的编码 Agent 即可：
+要把 Zed、JetBrains AI Assistant、VS Code、TRAE、Cursor 等支持 ACP（Agent Client Protocol）的客户端配好，把这一条链接交给你的编码 Agent 即可：
 
 <https://lawson2019.github.io/llm-provider-kit/acp.md>
 
-它同时读取 [`acp.json`](https://lawson2019.github.io/llm-provider-kit/acp.json) 后，会按你的客户端写入 `agent_servers`（`command` / `args` / `env`），并在需要时把 Claude Agent、Codex、OpenCode、Qwen Code、Gemini CLI 接到注册表里的第三方 Provider：
+它同时读取 [`acp.json`](https://lawson2019.github.io/llm-provider-kit/acp.json) 后，会从 **52 个 ACP Agent**（官方 Registry 46 个 + 厂商文档 5 个 + ZCode 社区桥接 1 个）与 **19 个 ACP 客户端**（Zed、JetBrains、VS Code、Neovim、Emacs、Obsidian、TRAE、Cursor、Windsurf 等）中选择并写入对应配置（`command` / `args` / `env`），并在需要时把 Claude Agent、Codex、OpenCode、Qwen Code、Gemini CLI 接到注册表里的第三方 Provider：
 
-- [ACP 说明页](https://lawson2019.github.io/llm-provider-kit/acp/)：可复制给 AI 的提示词、Agent 目录与绑定模板。
+- [在线 Demo 的 ACP 模式](https://lawson2019.github.io/llm-provider-kit/?mode=acp)：页面顶部可在「Provider 配置 / ACP 配置」间切换，展示全部 Agent 与客户端图标、搜索、筛选、复制配置 JSON / AI 提示词。
+- [ACP 说明页](https://lawson2019.github.io/llm-provider-kit/acp/)：可复制给 AI 的提示词、Agent 与客户端目录、绑定模板。
 - [acp.md](https://lawson2019.github.io/llm-provider-kit/acp.md)：给 Agent 读的完整规则（2026-12-28 官方 ACP Registry 快照）。
-- [acp.json](https://lawson2019.github.io/llm-provider-kit/acp.json)：机器可读目录（15 个 Agent、5 种 Provider 绑定、Zed / JetBrains 配置形态）。
+- [acp.json](https://lawson2019.github.io/llm-provider-kit/acp.json)：机器可读目录（52 个 Agent、19 个客户端、5 种 Provider 绑定、客户端配置形态）。
 
 > ACP 是客户端 ↔ 编码 Agent 的协议，不是 MCP。配置里的真实 API Key 不要写进仓库；仓库文件只用 `<YOUR_API_KEY>` 占位符。
 
