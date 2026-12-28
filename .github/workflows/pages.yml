@@ -35,11 +35,12 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir -p _site/data _site/skills/llm-provider-kit _site/schemas _site/acp
+          mkdir -p _site/data _site/skills/llm-provider-kit _site/schemas _site/acp _site/assets/acp-icons
           cp demo/index.html _site/index.html
           cp docs/x-card.png _site/x-card.png
           cp manifest.json llms.txt acp.md acp.json _site/
           cp acp/index.html _site/acp/index.html
+          cp -R assets/acp-icons/. _site/assets/acp-icons/
           cp schemas/provider.schema.json _site/schemas/provider.schema.json
           cp data/providers.json data/tiers.json _site/data/
           cp skills/llm-provider-kit/SKILL.md _site/skills/llm-provider-kit/SKILL.md
