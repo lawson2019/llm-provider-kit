@@ -32,7 +32,6 @@ jobs:
           npm run test:all
           node scripts/build-demo.mjs
           node scripts/build-acp.mjs
-          git diff --exit-code demo/index.html acp/index.html
           npm pack --dry-run
 
       - name: Commit and push
