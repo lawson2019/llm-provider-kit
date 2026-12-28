@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-28",
+  "name": "LLM Provider Kit — ACP configs",
+  "canonical": {
+    "page": "https://lawson2019.github.io/llm-provider-kit/acp/",
+    "guide": "https://lawson2019.github.io/llm-provider-kit/acp.md",
+    "data": "https://lawson2019.github.io/llm-provider-kit/acp.json",
+    "fallbackGuide": "https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/acp.md",
+    "fallbackData": "https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/acp.json"
+  },
+  "standard": {
+    "name": "Agent Client Protocol (ACP)",
+    "url": "https://agentclientprotocol.com",
+    "registryPage": "https://agentclientprotocol.com/get-started/registry",
+    "registryJson": "https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json",
+    "registrySnapshot": "2026-12-28",
+    "definition": "ACP 标准化代码编辑器 / IDE（客户端）与编码 Agent 之间的 stdio JSON-RPC 通信；ACP 不是 MCP，也不是 Agent 之间的协作协议。"
+  },
+  "providerRegistry": {
+    "manifest": "https://lawson2019.github.io/llm-provider-kit/manifest.json",
+    "providers": "https://lawson2019.github.io/llm-provider-kit/data/providers.json",
+    "schema": "https://lawson2019.github.io/llm-provider-kit/schemas/provider.schema.json",
+    "fallbackProviders": "https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/data/providers.json",
+    "note": "从 providers.json 选 Provider 与接入点（endpoint）；使用 endpoint.baseURL、endpoint.path、endpoint.protocol 与有效鉴权 endpoint.auth ?? provider.auth。不要编造端点、模型、Key 或兼容性。"
+  },
+  "clientShapes": [
+    {
+      "id": "zed",
+      "name": "Zed",
+      "configPath": "~/.config/zed/settings.json",
+      "projectConfigPath": ".zed/settings.json",
+      "topLevelKey": "agent_servers",
+      "entryRequiresType": "custom",
+      "example": {
+        "agent_servers": {
+          "Claude Agent": {
+            "type": "custom",
+            "command": "npx",
+            "args": [
+              "-y",
+              "@agentclientprotocol/claude-agent-acp@0.120.1"
+            ],
+            "env": {
+              "ANTHROPIC_BASE_URL": "https://api.deepseek.com/anthropic",
+              "ANTHROPIC_API_KEY": "<YOUR_API_KEY>",
+              "ANTHROPIC_MODEL": "<MODEL_ID>"
+            }
+          }
+        }
+      },
+      "sources": [
+        "https://zed.dev/docs/ai/external-agents"
+      ]
+    },
+    {
+      "id": "jetbrains",
+      "name": "JetBrains AI Assistant",
+      "configPath": "~/.jetbrains/acp.json",
+      "topLevelKey": "agent_servers",
+      "entryRequiresType": null,
+      "example": {
+        "agent_servers": {
+          "Claude Agent": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@agentclientprotocol/claude-agent-acp@0.120.1"
+            ],
+            "env": {
+              "ANTHROPIC_BASE_URL": "https://api.deepseek.com/anthropic",
+              "ANTHROPIC_API_KEY": "<YOUR_API_KEY>",
+              "ANTHROPIC_MODEL": "<MODEL_ID>"
+            }
+          }
+        }
+      },
+      "sources": [
+        "https://www.jetbrains.com/help/ai-assistant/acp.html"
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "claude-acp",
+      "name": "Claude Agent",
+      "version": "0.120.1",
+      "description": "ACP wrapper for Anthropic's Claude",
+      "source": "https://github.com/agentclientprotocol/claude-agent-acp",
+      "license": "proprietary",
+      "registryId": "claude-acp",
+      "providerBinding": "claude-agent",
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@agentclientprotocol/claude-agent-acp@0.120.1"
+      ]
+    },
+    {
+      "id": "codex-acp",
+      "name": "Codex",
+      "version": "2.18.0",
+      "description": "ACP adapter for OpenAI's coding assistant",
+      "source": "https://github.com/agentclientprotocol/codex-acp",
+      "license": "Apache-2.0",
+      "registryId": "codex-acp",
+      "providerBinding": "codex",
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@agentclientprotocol/codex-acp@2.18.0"
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "version": "0.74.1",
+      "description": "Google's official CLI for Gemini",
+      "source": "https://github.com/google-gemini/gemini-cli",
+      "license": "Apache-2.0",
+      "registryId": "gemini",
+      "providerBinding": "gemini-cli",
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@google/gemini-cli@0.74.1",
+        "--acp"
+      ]
+    },
+    {
+      "id": "qwen-code",
+      "name": "Qwen Code",
+      "version": "0.33.1",
+      "description": "Alibaba's Qwen coding assistant",
+      "source": "https://github.com/QwenLM/qwen-code",
+      "license": "Apache-2.0",
+      "registryId": "qwen-code",
+      "providerBinding": "qwen-code",
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@qwen-code/qwen-code@0.33.1",
+        "--acp"
+      ]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "version": "2.6.7",
+      "description": "The open source coding agent",
+      "source": "https://github.com/anomalyco/opencode",
+      "license": "MIT",
+      "registryId": "opencode",
+      "providerBinding": "opencode",
+      "install": "binary",
+      "command": "opencode",
+      "args": [
+        "acp"
+      ],
+      "installNote": "Install the official binary from the ACP Registry / project docs and make sure this command is on PATH."
+    },
+    {
+      "id": "github-copilot-cli",
+      "name": "GitHub Copilot",
+      "version": "1.0.129",
+      "description": "GitHub's AI pair programmer",
+      "source": "https://github.com/github/copilot-cli",
+      "license": "proprietary",
+      "registryId": "github-copilot-cli",
+      "providerBinding": null,
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@github/copilot@1.0.129",
+        "--acp"
+      ]
+    },
+    {
+      "id": "codebuddy-code",
+      "name": "Codebuddy Code",
+      "version": "2.192.0",
+      "description": "Tencent Cloud's official intelligent coding tool",
+      "source": "https://www.codebuddy.cn/cli/",
+      "license": "Proprietary",
+      "registryId": "codebuddy-code",
+      "providerBinding": null,
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@tencent-ai/codebuddy-code@2.192.0",
+        "--acp"
+      ]
+    },
+    {
+      "id": "kimi-code",
+      "name": "Kimi Code",
+      "version": "2.11.1",
+      "description": "Moonshot AI's next-gen coding agent",
+      "source": "https://github.com/MoonshotAI/kimi-code",
+      "license": "MIT",
+      "registryId": "kimi-code",
+      "providerBinding": null,
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@moonshot-ai/kimi-code@2.11.1",
+        "acp"
+      ]
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "version": "3.0.77",
+      "description": "Autonomous coding agent CLI - capable of creating/editing files, running commands, using the browser, and more",
+      "source": "https://github.com/cline/cline",
+      "license": "Apache-2.0",
+      "registryId": "cline",
+      "providerBinding": null,
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "cline@3.0.77",
+        "--acp"
+      ]
+    },
+    {
+      "id": "glm-acp-agent",
+      "name": "GLM Agent",
+      "version": "1.21.1",
+      "description": "ACP agent powered by Zhipu AI's GLM Coding Plan models (glm-5.1, glm-5-turbo, glm-4.7, glm-4.5-air). Supports streaming, tool calls, mid-session model switching, image input via Z.AI Coding Plan Vision MCP, and session load/fork/resume with on-disk persistence.",
+      "source": "https://github.com/stefandevo/glm-acp-agent",
+      "license": "Apache-2.0",
+      "registryId": "glm-acp-agent",
+      "providerBinding": null,
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "glm-acp-agent@1.21.1"
+      ]
+    },
+    {
+      "id": "factory-droid",
+      "name": "Factory Droid",
+      "version": "1.42.0",
+      "description": "Factory Droid - AI coding agent powered by Factory AI",
+      "source": "https://factory.ai/product/cli",
+      "license": "proprietary",
+      "registryId": "factory-droid",
+      "providerBinding": null,
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "droid@1.42.0",
+        "exec",
+        "--output-format",
+        "acp-daemon"
+      ],
+      "env": {
+        "DROID_DISABLE_AUTO_UPDATE": "true",
+        "FACTORY_DROID_AUTO_UPDATE_ENABLED": "false"
+      }
+    },
+    {
+      "id": "kilo",
+      "name": "Kilo",
+      "version": "7.8.32",
+      "description": "The open source coding agent",
+      "source": "https://github.com/Kilo-Org/kilocode",
+      "license": "MIT",
+      "registryId": "kilo",
+      "providerBinding": null,
+      "install": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@kilocode/cli@7.8.32",
+        "acp"
+      ]
+    },
+    {
+      "id": "goose",
+      "name": "goose",
+      "version": "1.64.0",
+      "description": "A local, extensible, open source AI agent that automates engineering tasks",
+      "source": "https://github.com/block/goose",
+      "license": "Apache-2.0",
+      "registryId": "goose",
+      "providerBinding": null,
+      "install": "binary",
+      "command": "goose",
+      "args": [
+        "acp"
+      ],
+      "installNote": "Install the official binary from the ACP Registry / project docs and make sure this command is on PATH."
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "version": "2026.12.23",
+      "description": "Cursor's coding agent",
+      "source": "https://cursor.com/docs/cli/acp",
+      "license": "proprietary",
+      "registryId": "cursor",
+      "providerBinding": null,
+      "install": "binary",
+      "command": "cursor-agent",
+      "args": [
+        "acp"
+      ],
+      "installNote": "Install the official binary from the ACP Registry / project docs and make sure this command is on PATH."
+    },
+    {
+      "id": "junie",
+      "name": "Junie",
+      "version": "4327.12.0",
+      "description": "AI Coding Agent by JetBrains",
+      "source": "https://github.com/JetBrains/junie-acp-release",
+      "license": "proprietary",
+      "registryId": "junie",
+      "providerBinding": null,
+      "install": "binary",
+      "command": "junie",
+      "args": [
+        "--acp=true"
+      ],
+      "installNote": "Install the official binary from the ACP Registry / project docs and make sure this command is on PATH."
+    }
+  ],
+  "providerBindings": [
+    {
+      "id": "claude-agent",
+      "name": "Claude Agent (claude-acp)",
+      "agentIds": [
+        "claude-acp"
+      ],
+      "acceptsProtocols": [
+        "anthropic-messages"
+      ],
+      "where": "ACP agent_servers 条目的 env（或 ~/.claude/settings.json 的 env；不要写进会提交的项目 .claude/settings.json）。",
+      "mapping": {
+        "ANTHROPIC_BASE_URL": "endpoint.baseURL; if endpoint.path starts with \"/messages\" and baseURL ends with \"/v1\", strip the trailing \"/v1\" (Claude Code appends /v1/messages). If endpoint.path contains \"?\" (for example /messages?beta=true), report that this env-based binding cannot express it.",
+        "ANTHROPIC_MODEL": "selected model id",
+        "credential": "effective auth = endpoint.auth ?? provider.auth. scheme=bearer -> ANTHROPIC_AUTH_TOKEN=<key>; scheme=api-key-header and headerName=x-api-key -> ANTHROPIC_API_KEY=<key>; scheme=api-key-header with another headerName (for example api-key) -> ANTHROPIC_CUSTOM_HEADERS=\"<headerName>: <key>\" and do not also set ANTHROPIC_API_KEY; scheme=none -> no key variable.",
+        "otherHeaders": "If effective auth.extraHeaders or endpoint.headers declares required non-auth headers (for example anthropic-version), Claude Code sends anthropic-version itself; do not put placeholder values like {siteUrl} or {appName} into config — ask the user."
+      },
+      "unsupported": [
+        "bearer / api-key-header / none 之外的鉴权 scheme",
+        "endpoint.path 带查询串（例如 /messages?beta=true）"
+      ],
+      "exampleClient": "zed",
+      "example": {
+        "type": "custom",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@agentclientprotocol/claude-agent-acp@0.120.1"
+        ],
+        "env": {
+          "ANTHROPIC_BASE_URL": "https://api.deepseek.com/anthropic",
+          "ANTHROPIC_API_KEY": "<YOUR_API_KEY>",
+          "ANTHROPIC_MODEL": "<MODEL_ID>"
+        }
+      },
+      "sources": [
+        "https://code.claude.com/docs/en/llm-gateway-connect",
+        "https://code.claude.com/docs/en/env-vars"
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "Codex (codex-acp)",
+      "agentIds": [
+        "codex-acp"
+      ],
+      "acceptsProtocols": [
+        "openai-responses"
+      ],
+      "where": "用户级 ~/.codex/config.toml 定义 Provider；ACP agent_servers 条目负责传入 env_key 指向的环境变量。",
+      "mapping": {
+        "model": "selected model id",
+        "model_provider": "provider.id (must not be the reserved built-in ids openai / ollama / lmstudio; if the user picked one of those, stop and ask)",
+        "[model_providers.<provider.id>]": "name = provider.name; base_url = endpoint.baseURL; env_key = \"ACP_PROVIDER_API_KEY\"; wire_api = \"responses\"",
+        "env": "ACP_PROVIDER_API_KEY=<key> in the ACP agent_servers env"
+      },
+      "unsupported": [
+        "没有 openai-responses 接入点的 Provider",
+        "path 不是 /responses 的 openai-responses 接入点（例如 Perplexity 的 /agent）",
+        "把保留 ID openai / ollama / lmstudio 当作自定义 Provider ID"
+      ],
+      "exampleClient": "jetbrains",
+      "exampleConfigToml": "model = \"<MODEL_ID>\"\nmodel_provider = \"vercel-ai-gateway\"\n\n[model_providers.vercel-ai-gateway]\nname = \"Vercel AI Gateway\"\nbase_url = \"https://ai-gateway.vercel.sh/v1\"\nenv_key = \"ACP_PROVIDER_API_KEY\"\nwire_api = \"responses\"",
+      "exampleEnv": {
+        "ACP_PROVIDER_API_KEY": "<YOUR_API_KEY>"
+      },
+      "example": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@agentclientprotocol/codex-acp@2.18.0"
+        ],
+        "env": {
+          "ACP_PROVIDER_API_KEY": "<YOUR_API_KEY>"
+        }
+      },
+      "sources": [
+        "https://developers.openai.com/codex/config-advanced",
+        "https://developers.openai.com/codex/config-reference"
+      ]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "agentIds": [
+        "opencode"
+      ],
+      "acceptsProtocols": [
+        "openai-chat",
+        "openai-responses"
+      ],
+      "where": "项目 opencode.json（或 ~/.config/opencode/opencode.json）；ACP agent_servers 条目传入 ACP_PROVIDER_API_KEY。",
+      "mapping": {
+        "npm": "openai-chat -> @ai-sdk/openai-compatible; openai-responses -> @ai-sdk/openai (only when endpoint.path is /responses)",
+        "options.baseURL": "endpoint.baseURL",
+        "options.apiKey": "{env:ACP_PROVIDER_API_KEY}",
+        "models": "{ \"<MODEL_ID>\": { \"name\": \"<MODEL_ID>\" } }",
+        "model": "<provider.id>/<MODEL_ID>"
+      },
+      "unsupported": [
+        "openai-chat / openai-responses 之外的协议",
+        "path 不是 /responses 的 openai-responses 接入点"
+      ],
+      "example": {
+        "$schema": "https://opencode.ai/config.json",
+        "model": "deepseek/<MODEL_ID>",
+        "provider": {
+          "deepseek": {
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "DeepSeek",
+            "options": {
+              "baseURL": "https://api.deepseek.com/v1",
+              "apiKey": "{env:ACP_PROVIDER_API_KEY}"
+            },
+            "models": {
+              "<MODEL_ID>": {
+                "name": "<MODEL_ID>"
+              }
+            }
+          }
+        }
+      },
+      "sources": [
+        "https://opencode.ai/docs/providers/"
+      ]
+    },
+    {
+      "id": "qwen-code",
+      "name": "Qwen Code",
+      "agentIds": [
+        "qwen-code"
+      ],
+      "acceptsProtocols": [
+        "openai-chat",
+        "openai-responses",
+        "anthropic-messages"
+      ],
+      "where": "用户级 ~/.qwen/settings.json；ACP agent_servers 条目传入 ACP_PROVIDER_API_KEY。",
+      "mapping": {
+        "modelProviders.<openai|anthropic>": "array entry: id=<MODEL_ID>, name=<MODEL_ID>, baseUrl=<endpoint.baseURL>, envKey=\"ACP_PROVIDER_API_KEY\". For openai-responses add wireApi=\"responses\". For anthropic-messages, if endpoint.path starts with \"/messages\" and baseURL ends with \"/v1\", strip the trailing \"/v1\".",
+        "security.auth.selectedType": "openai for openai-chat/openai-responses; anthropic for anthropic-messages",
+        "model.name": "<MODEL_ID>"
+      },
+      "unsupported": [
+        "gemini-native（本绑定未覆盖；需要时按 Qwen Code 官方文档单独配置）",
+        "endpoint.path 带查询串（例如 /messages?beta=true）"
+      ],
+      "example": {
+        "modelProviders": {
+          "openai": [
+            {
+              "id": "<MODEL_ID>",
+              "name": "<MODEL_ID>",
+              "baseUrl": "https://api.deepseek.com/v1",
+              "envKey": "ACP_PROVIDER_API_KEY"
+            }
+          ]
+        },
+        "security": {
+          "auth": {
+            "selectedType": "openai"
+          }
+        },
+        "model": {
+          "name": "<MODEL_ID>"
+        }
+      },
+      "sources": [
+        "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/"
+      ]
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "agentIds": [
+        "gemini"
+      ],
+      "acceptsProtocols": [
+        "gemini-native"
+      ],
+      "where": "ACP agent_servers 条目的 env。",
+      "mapping": {
+        "GEMINI_API_KEY": "<key>",
+        "GEMINI_MODEL": "selected model id",
+        "GOOGLE_GEMINI_BASE_URL": "Only for a custom gemini-native gateway: gateway root with any trailing /v1 or /v1beta removed (Gemini CLI appends the API version path). For the official google-gemini provider, omit it."
+      },
+      "unsupported": [
+        "gemini-native 之外的协议",
+        "未实现 Gemini 原生 generateContent 的网关"
+      ],
+      "example": {
+        "GEMINI_API_KEY": "<YOUR_API_KEY>",
+        "GEMINI_MODEL": "<MODEL_ID>"
+      },
+      "sources": [
+        "https://geminicli.com/docs/reference/configuration/",
+        "https://www.npmjs.com/package/gemini-agent-acp"
+      ]
+    }
+  ],
+  "safety": [
+    "真实 API Key 绝不写进仓库、Prompt、日志或截图；仓库文件只写 <YOUR_API_KEY> 占位符，真实值放 ACP agent_servers[].env、用户级配置或已 gitignore 的本地文件。",
+    "修改前备份现有客户端配置；只合并 agent_servers 条目，保留无关键与其它 Agent。",
+    "不编造 ACP 命令、版本、Provider 端点、模型 ID 或兼容性；一切以 acp.json、providers.json 与列出的官方文档为准。",
+    "选中的 Provider 接入点协议没有匹配绑定时，停下并说明缺哪种协议，不要硬转协议。",
+    "需要联网安装 npx 包或下载 binary 时先告诉用户将执行的命令，不要静默安装。"
+  ],
+  "sources": [
+    "https://agentclientprotocol.com/get-started/registry",
+    "https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json",
+    "https://zed.dev/docs/ai/external-agents",
+    "https://www.jetbrains.com/help/ai-assistant/acp.html"
+  ]
+}

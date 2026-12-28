@@ -1,7 +1,7 @@
 ---
 name: llm-provider-kit
 display_name: "LLM Provider 配置页生成"
-description: "从公开的 LLM Provider 注册表生成可运行的模型 Key / Provider 配置界面。适用于：给 AI 应用、编程助手或模型网关添加 Provider Key 表单；按项目技术栈（React / Vue / Svelte / 原生 JS / 纯静态 HTML）生成对应表单；需要多 Provider 切换、多接入面选择与脱敏请求预览；需要按 Starter / Mainstream / Full 分层选择 Provider。表单字段、端点、鉴权头与请求预览全部由注册表数据推导，不手写死字段。触发词：Provider 配置页、模型 Key 表单、API Key 配置、Provider Registry、接入大模型、生成配置页、多 Provider 切换、请求预览。"
+description: "从公开的 LLM Provider 注册表生成可运行的模型 Key / Provider 配置界面。适用于：给 AI 应用、编程助手或模型网关添加 Provider Key 表单；按项目技术栈（React / Vue / Svelte / 原生 JS / 纯静态 HTML）生成对应表单；需要多 Provider 切换、多接入面选择与脱敏请求预览；需要按 Starter / Mainstream / Full 分层选择 Provider。表单字段、端点、鉴权头与请求预览全部由注册表数据推导，不手写死字段。触发词：Provider 配置页、模型 Key 表单、API Key 配置、Provider Registry、接入大模型、生成配置页、多 Provider 切换、请求预览、ACP 配置、agent_servers、Zed / JetBrains ACP。"
 ---
 
 # llm-provider-kit · Provider 配置页生成
@@ -211,10 +211,29 @@ node skills/llm-provider-kit/scripts/scaffold.mjs \
 - **会话 / 订阅型不是静态 Key**：`kind=session`、订阅边界、Cookie / OAuth 条目只做状态说明与登录引导，不要渲染成“粘贴 API Key”的表单。
 - **安全边界**：生成页只负责配置 UI 与预览；除用户明确点击“拉取模型列表”外不发起网络请求。不持久化密钥，不提交任何真实 Key / JWT / Cookie；敏感值不进入 DOM 文本、复制内容、URL 参数或日志。
 
-## 7. 参考
+## 7. 生成 ACP 配置（可选）
+
+当用户要求给 Zed、JetBrains AI Assistant 等支持 ACP（Agent Client Protocol）的客户端配置编码 Agent，或把 ACP Agent 接到第三方 LLM Provider 时，不要临场猜命令，直接读 ACP 配置目录：
+
+| 文件 | Pages URL（优先） | raw URL（回退） |
+|---|---|---|
+| ACP 指南（给 Agent 读） | `https://lawson2019.github.io/llm-provider-kit/acp.md` | `https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/acp.md` |
+| ACP 机器可读目录 | `https://lawson2019.github.io/llm-provider-kit/acp.json` | `https://raw.githubusercontent.com/lawson2019/llm-provider-kit/main/acp.json` |
+| ACP 可视化说明页 | `https://lawson2019.github.io/llm-provider-kit/acp/` | — |
+
+要点（完整规则以 `acp.md` 为准）：
+
+- **客户端配置**：Zed 用 `~/.config/zed/settings.json` 或 `.zed/settings.json` 的 `agent_servers`，自定义条目带 `"type": "custom"`；JetBrains AI Assistant 用 `~/.jetbrains/acp.json` 的 `agent_servers`，不带 `type`。
+- **Agent 命令**：只用 `acp.json` 的 `agents[]`（2026-12-28 官方 ACP Registry 快照）里给出的 `command` + `args`；`binary` 型需先安装并确认在 `PATH`。
+- **Provider 绑定**：只按 `endpoint.protocol` 匹配 `providerBindings[]`（Claude Agent → `anthropic-messages`；Codex → `openai-responses` 且 path 为 `/responses`；OpenCode → `openai-chat` / `openai-responses`；Qwen Code → `openai-chat` / `openai-responses` / `anthropic-messages`；Gemini CLI → `gemini-native`）。不匹配就停下说明，不要硬转协议。
+- **模型 ID**：注册表不存模型目录，问用户或让用户从 Provider 官方文档选，不要编造。
+- **安全**：修改前备份客户端配置，只合并 `agent_servers`；真实 Key 不写进仓库 / Prompt / 日志，只在 ACP `env` 或用户级 / gitignored 本地配置里用；仓库内写 `<YOUR_API_KEY>` 占位符。
+
+## 8. 参考
 
 - 字段 / 枚举 / 协议 / 鉴权速查表：[`reference.md`](./reference.md)
 - 需求 → 生成结果示例：[`examples/README.md`](./examples/README.md)
 - 生成器：`scripts/scaffold.mjs`（wrapper）→ 根目录 `scripts/scaffold.mjs`
 - 模板：`assets/react/`、`assets/vue/`、`assets/svelte/`、`assets/vanilla/`、`assets/html/`
 - 核心纯函数：仓库 `src/fields.mjs`、`src/registry.mjs`、`src/tiers.mjs`
+- ACP 配置：`acp.md`、`acp.json`（仓库根目录）
