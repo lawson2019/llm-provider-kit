@@ -24,11 +24,16 @@ jobs:
       - name: Demo config parity and secret masking
         run: npm run test:demo
 
-      - name: Build demo
-        run: node scripts/build-demo.mjs
+      - name: Build demo and ACP page
+        run: |
+          node scripts/build-demo.mjs
+          node scripts/build-acp.mjs
 
-      - name: Check demo is in sync
-        run: git diff --exit-code demo/index.html
+      - name: Check demo and ACP page are in sync
+        run: git diff --exit-code demo/index.html acp/index.html
+
+      - name: ACP config regression
+        run: npm run test:acp
 
       - name: Scaffold tiers regression
         run: npm run test:scaffold
