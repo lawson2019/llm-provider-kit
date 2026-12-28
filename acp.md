@@ -1,6 +1,6 @@
 # ACP 配置指南（Agent Client Protocol）
 
-> 给编码 Agent 的入口：读完本页，用 [`acp.json`](https://lawson2019.github.io/llm-provider-kit/acp.json) 与 [`providers.json`](https://lawson2019.github.io/llm-provider-kit/data/providers.json) 为当前项目生成可用的 ACP 配置。
+> 给编码 Agent 的入口：读完本页，用 [`acp.json`](https://lawson2019.github.io/llm-provider-kit/acp.json) 与 [`providers.json`](https://lawson2019.github.io/llm-provider-kit/data/providers.json) 为当前项目生成可用的 ACP 配置。当前目录：**52 个 ACP Agent / 19 个 ACP 客户端**（官方 Registry 46 + 厂商文档 5 + 社区桥接 1）。
 >
 > - 本页（给 Agent 读）：<https://lawson2019.github.io/llm-provider-kit/acp.md>
 > - 机器可读目录：<https://lawson2019.github.io/llm-provider-kit/acp.json>
@@ -21,10 +21,10 @@
 3. Provider 注册表：https://lawson2019.github.io/llm-provider-kit/data/providers.json
 
 要求：
-- 先问我用哪个 ACP 客户端（Zed 或 JetBrains AI Assistant），以及要启用哪些 ACP Agent。
+- 先问我用哪个 ACP 客户端（从 acp.json 的 clients 里选：Zed、JetBrains AI Assistant、VS Code、Neovim、Emacs、Obsidian、Sublime Text、Qt Creator、TRAE、Cursor、Windsurf、AionUi、DeepChat、acpx 等），以及要启用哪些 ACP Agent（从 acp.json 的 agents 里选，含官方 Registry 及 TRAE CLI、ZCode、OpenHands 等）。
 - 如果我要用第三方 Provider，让我从 providers.json 里选 Provider、接入点和模型；模型 ID 我不知道就先问我，不要编。
-- 严格使用 acp.md / acp.json 里的 command、args、env 映射和客户端 JSON 形状；不要自造命令、版本、端点或兼容性。
-- 修改前备份我的客户端配置，只合并 agent_servers 条目，保留其它键。
+- 严格使用 acp.md / acp.json 里的 command、args、env 映射、客户端配置位置和 providerBindings；不要自造命令、版本、端点或兼容性。
+- 修改前备份我的客户端配置，只合并 agent_servers 条目（或该客户端等价的配置），保留其它键与已有 Agent。
 - API Key 用占位符或用户级/已 gitignore 的本地配置，不要写进仓库，不要在输出里打印真实 Key。
 - 完成后告诉我改了哪些文件、如何验证、如何回滚。
 ```
@@ -43,6 +43,8 @@
 |---|---|---|---|---|
 | Zed | `~/.config/zed/settings.json` | `.zed/settings.json` | `agent_servers` | 自定义 Agent 条目必须带 `"type": "custom"` |
 | JetBrains AI Assistant | `~/.jetbrains/acp.json` | — | `agent_servers` | 条目写 `command` / `args` / `env`，不加 `type` |
+
+> 不只用 Zed / JetBrains：`acp.json` 的 `clients` 字段还收录了 VS Code、Neovim、Emacs、Obsidian、Sublime Text、Qt Creator、TRAE、Cursor、Windsurf、AionUi、Anycode、DeepChat、acpx、ACP UI、Codeg、Agent Canvas、Toad 等 19 个客户端的接入方式，见第 3.1 节。
 
 Zed 示例（`npx` 型 Agent；`env` 为可选的 Provider 绑定）：
 
@@ -83,32 +85,97 @@ JetBrains `~/.jetbrains/acp.json` 示例（同样的 Agent，去掉 `type`）：
 
 > 合并规则：读取现有 JSON → 只新增/更新目标 `agent_servers.<显示名>` → 保留其他键与条目 → 写回前备份（如 `settings.json.bak`）。不要覆盖整份配置。
 
-## 3. 选一个 ACP Agent
+## 3. 选一个 ACP Agent 或客户端
 
-以下命令来自官方 ACP Registry 快照（2026-12-28，[registry.json](https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json)）。`npx` 型可以直接写进 `agent_servers`；`binary` 型需要先按来源文档安装并确保命令在 `PATH` 中。
+### 3.0 ACP Agent 目录（52 个）
+
+数据来自官方 ACP Registry 快照（2026-12-28，[registry.json](https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json)）以及厂商官方文档 / 社区桥接项目；社区条目已在表中标注。`npx` / `uvx` / `npm` / `pip` 型按对应命令安装或直接写进 `agent_servers`；`binary` 型需要先按来源文档安装并确保命令在 `PATH` 中；`manual` 型按其官方文档安装。
 
 | Agent（显示名） | ACP ID / 版本 | 启动命令（`command` + `args`） | 安装 | 第三方 Provider 绑定 | 来源 |
 |---|---|---|---|---|---|
-| Claude Agent | `claude-acp` · 0.120.1 | `npx` `-y @agentclientprotocol/claude-agent-acp@0.120.1` | npx | `claude-agent` | [repo](https://github.com/agentclientprotocol/claude-agent-acp) |
-| Codex | `codex-acp` · 2.18.0 | `npx` `-y @agentclientprotocol/codex-acp@2.18.0` | npx | `codex` | [repo](https://github.com/agentclientprotocol/codex-acp) |
-| Gemini CLI | `gemini` · 0.74.1 | `npx` `-y @google/gemini-cli@0.74.1 --acp` | npx | `gemini-cli` | [repo](https://github.com/google-gemini/gemini-cli) |
-| Qwen Code | `qwen-code` · 0.33.1 | `npx` `-y @qwen-code/qwen-code@0.33.1 --acp` | npx | `qwen-code` | [repo](https://github.com/QwenLM/qwen-code) |
-| OpenCode | `opencode` · 2.6.7 | `opencode` `acp` | binary | `opencode` | [repo](https://github.com/anomalyco/opencode) |
-| GitHub Copilot | `github-copilot-cli` · 1.0.129 | `npx` `-y @github/copilot@1.0.129 --acp` | npx | — | [repo](https://github.com/github/copilot-cli) |
-| CodeBuddy Code | `codebuddy-code` · 2.192.0 | `npx` `-y @tencent-ai/codebuddy-code@2.192.0 --acp` | npx | — | [site](https://www.codebuddy.cn/cli/) |
-| Kimi Code | `kimi-code` · 2.11.1 | `npx` `-y @moonshot-ai/kimi-code@2.11.1 acp` | npx | — | [repo](https://github.com/MoonshotAI/kimi-code) |
-| Cline | `cline` · 3.0.77 | `npx` `-y cline@3.0.77 --acp` | npx | — | [repo](https://github.com/cline/cline) |
-| GLM Agent | `glm-acp-agent` · 1.21.1 | `npx` `-y glm-acp-agent@1.21.1` | npx | — | [repo](https://github.com/stefandevo/glm-acp-agent) |
-| Factory Droid | `factory-droid` · 1.42.0 | `npx` `-y droid@1.42.0 exec --output-format acp-daemon` | npx | — | [site](https://factory.ai/product/cli) |
-| Kilo | `kilo` · 7.8.32 | `npx` `-y @kilocode/cli@7.8.32 acp` | npx | — | [repo](https://github.com/Kilo-Org/kilocode) |
-| goose | `goose` · 1.64.0 | `goose` `acp` | binary | — | [repo](https://github.com/block/goose) |
-| Cursor | `cursor` · 2026.12.23 | `cursor-agent` `acp` | binary | — | [docs](https://cursor.com/docs/cli/acp) |
-| Junie | `junie` · 4327.12.0 | `junie` `--acp=true` | binary | — | [repo](https://github.com/JetBrains/junie-acp-release) |
+| Claude Agent | `claude-acp` · 0.120.1<br><sub>Registry</sub> | `npx` `-y` `@agentclientprotocol/claude-agent-acp@0.120.1` | npx | `claude-agent` | [repo](https://github.com/agentclientprotocol/claude-agent-acp) |
+| Codex | `codex-acp` · 2.18.0<br><sub>Registry</sub> | `npx` `-y` `@agentclientprotocol/codex-acp@2.18.0` | npx | `codex` | [repo](https://github.com/agentclientprotocol/codex-acp) |
+| TRAE CLI | `trae-cli`<br><sub>厂商文档</sub> | `traecli` `acp` `serve` | binary | — | [docs](https://docs.trae.cn/cli_agent-client-protocol) |
+| ZCode | `zcode` · 0.120.1<br><sub>社区桥接</sub> | `zcode-acp-server` | npm | — | [repo](https://github.com/william0wang/zcode-acp) |
+| Cursor | `cursor` · 2026.12.23<br><sub>Registry</sub> | `cursor-agent` `acp` | binary | — | [docs](https://cursor.com/docs/cli/acp) |
+| Gemini CLI | `gemini` · 0.74.1<br><sub>Registry</sub> | `npx` `-y` `@google/gemini-cli@0.74.1` `--acp` | npx | `gemini-cli` | [repo](https://github.com/google-gemini/gemini-cli) |
+| Qwen Code | `qwen-code` · 0.33.1<br><sub>Registry</sub> | `npx` `-y` `@qwen-code/qwen-code@0.33.1` `--acp` | npx | `qwen-code` | [repo](https://github.com/QwenLM/qwen-code) |
+| OpenCode | `opencode` · 2.6.7<br><sub>Registry</sub> | `opencode` `acp` | binary | `opencode` | [repo](https://github.com/anomalyco/opencode) |
+| OpenHands | `openhands` · 1.16.0<br><sub>厂商文档</sub> | `openhands` `acp` | pip | — | [repo](https://github.com/All-Hands-AI/OpenHands) |
+| GitHub Copilot | `github-copilot-cli` · 1.0.129<br><sub>Registry</sub> | `npx` `-y` `@github/copilot@1.0.129` `--acp` | npx | — | [repo](https://github.com/github/copilot-cli) |
+| Codebuddy Code | `codebuddy-code` · 2.192.0<br><sub>Registry</sub> | `npx` `-y` `@tencent-ai/codebuddy-code@2.192.0` `--acp` | npx | — | [docs](https://www.codebuddy.cn/cli/) |
+| Kimi Code | `kimi-code` · 2.11.1<br><sub>Registry</sub> | `npx` `-y` `@moonshot-ai/kimi-code@2.11.1` `acp` | npx | — | [repo](https://github.com/MoonshotAI/kimi-code) |
+| Amp | `amp-acp` · 0.14.0<br><sub>Registry</sub> | `amp-acp` | binary | — | [repo](https://github.com/tao12345666333/amp-acp) |
+| Google Antigravity | `antigravity-acp` · 1.6.2<br><sub>Registry</sub> | `antigravity` `acp` `--process-per-session` | binary | — | [docs](https://antigravity.google/docs/ide/extensions) |
+| Auggie CLI | `auggie` · 1.3.1<br><sub>Registry</sub> | `npx` `-y` `@augmentcode/auggie@1.3.1` `--acp` | npx | — | [repo](https://github.com/augmentcode/auggie) |
+| Autohand Code | `autohand` · 0.9.16<br><sub>Registry</sub> | `autohand` `--acp` | binary | — | [repo](https://github.com/autohandai/code-cli) |
+| Bob | `bob` · 2.2.0<br><sub>Registry</sub> | `npx` `-y` `@ibm/bob@2.2.0` `acp` | npx | — | [docs](https://bob.ibm.com) |
+| Cline | `cline` · 3.0.77<br><sub>Registry</sub> | `npx` `-y` `cline@3.0.77` `--acp` | npx | — | [repo](https://github.com/cline/cline) |
+| Cortex Code | `cortex-code` · 1.0.73<br><sub>Registry</sub> | `cortex` `acp` `serve` | binary | — | [docs](https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code) |
+| Corust Agent | `corust-agent` · 0.6.0<br><sub>Registry</sub> | `corust-agent-acp` | binary | — | [repo](https://github.com/Corust-ai/corust-agent-release) |
+| crow-cli | `crow-cli` · 0.1.56<br><sub>Registry</sub> | `crow-cli` `acp` | binary | — | [repo](https://github.com/crow-cli/crow-cli) |
+| DeepAgents | `deepagents` · 0.1.7<br><sub>Registry</sub> | `npx` `-y` `deepagents-acp@0.1.7` | npx | — | [repo](https://github.com/langchain-ai/deepagentsjs) |
+| Devin | `devin` · 3000.18.13<br><sub>Registry</sub> | `devin` `acp` | binary | — | [repo](https://github.com/CognitionAI/devin-cli) |
+| DimCode | `dimcode` · 0.5.50<br><sub>Registry</sub> | `npx` `-y` `dimcode@0.5.50` `acp` | npx | — | [docs](https://dimagent.cn/) |
+| Dirac | `dirac` · 0.6.9<br><sub>Registry</sub> | `npx` `-y` `dirac-cli@0.6.9` `--acp` | npx | — | [repo](https://github.com/dirac-run/dirac) |
+| Factory Droid | `factory-droid` · 1.42.0<br><sub>Registry</sub> | `npx` `-y` `droid@1.42.0` `exec` `--output-format` `acp-daemon` | npx | — | [docs](https://factory.ai/product/cli) |
+| fast-agent | `fast-agent` · 0.10.66<br><sub>Registry</sub> | `uvx` `fast-agent-acp==0.10.66` `-x` | uvx | — | [repo](https://github.com/evalstate/fast-agent) |
+| GitLab Duo | `gitlab-duo` · 10.11.0<br><sub>Registry</sub> | `duo` `acp` | binary | — | [docs](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp) |
+| GLM Agent | `glm-acp-agent` · 1.21.1<br><sub>Registry</sub> | `npx` `-y` `glm-acp-agent@1.21.1` | npx | — | [repo](https://github.com/stefandevo/glm-acp-agent) |
+| goose | `goose` · 1.64.0<br><sub>Registry</sub> | `goose` `acp` | binary | — | [repo](https://github.com/block/goose) |
+| Grok Build | `grok-build` · 1.0.122<br><sub>Registry</sub> | `npx` `-y` `@xai-official/grok@1.0.122` `agent` `stdio` | npx | — | [docs](https://x.ai/cli) |
+| Harn | `harn` · 0.10.205<br><sub>Registry</sub> | `harn` `serve` `acp` | binary | — | [repo](https://github.com/burin-labs/harn) |
+| Junie | `junie` · 4327.12.0<br><sub>Registry</sub> | `junie` `--acp=true` | binary | — | [repo](https://github.com/JetBrains/junie-acp-release) |
+| Kilo | `kilo` · 7.8.32<br><sub>Registry</sub> | `npx` `-y` `@kilocode/cli@7.8.32` `acp` | npx | — | [repo](https://github.com/Kilo-Org/kilocode) |
+| Kimchi | `kimchi` · 1.70.1<br><sub>Registry</sub> | `kimchi` `--mode` `acp` | binary | — | [repo](https://github.com/getkimchi/kimchi) |
+| Kimi CLI (Legacy)（旧版） | `kimi` · 1.52.0<br><sub>Registry</sub> | `kimi` `acp` | binary | — | [repo](https://github.com/MoonshotAI/kimi-cli) |
+| Kiro CLI | `kiro` · 3.14.0<br><sub>Registry</sub> | `kiro-cli` `acp` | binary | — | [repo](https://github.com/kirodotdev/Kiro) |
+| MiniMax Code | `minimax-code` · 0.9.2<br><sub>Registry</sub> | `npx` `-y` `@minimax-ai/code-acp@0.9.2` `acp` | npx | — | [docs](https://agent.minimax.io) |
+| Minion Code | `minion-code` · 0.1.44<br><sub>Registry</sub> | `uvx` `minion-code@0.1.44` `acp` | uvx | — | [repo](https://github.com/femto/minion-code) |
+| Mistral Vibe | `mistral-vibe` · 3.2.8<br><sub>Registry</sub> | `vibe-acp` | binary | — | [repo](https://github.com/mistralai/mistral-vibe) |
+| Muse Code | `muse-code` · 1.5.5<br><sub>Registry</sub> | `muse` `acp` | binary | — | [docs](https://dev.meta.ai/docs/muse-code) |
+| Nova | `nova` · 1.1.71<br><sub>Registry</sub> | `npx` `-y` `@compass-ai/nova@1.1.71` `acp` | npx | — | [repo](https://github.com/Compass-Agentic-Platform/nova) |
+| OpenCode (legacy ID)（旧版） | `opencode-v2` · 2.6.7<br><sub>Registry</sub> | `opencode` `acp` | binary | — | [repo](https://github.com/anomalyco/opencode) |
+| pi ACP | `pi-acp` · 0.0.36<br><sub>Registry</sub> | `npx` `-y` `pi-acp@0.0.36` | npx | — | [repo](https://github.com/svkozak/pi-acp) |
+| Poolside | `poolside` · 1.0.16<br><sub>Registry</sub> | `pool` `acp` | binary | — | [repo](https://github.com/poolsideai/pool) |
+| Qoder CLI | `qoder` · 1.2.6<br><sub>Registry</sub> | `npx` `-y` `@qoder-ai/qodercli@1.2.6` `--acp` | npx | — | [docs](https://qoder.com) |
+| siGit Code | `sigit` · 1.7.13<br><sub>Registry</sub> | `npx` `-y` `@smbcloud/sigit@1.7.13` | npx | — | [repo](https://github.com/getsigit/sigit) |
+| Stakpak | `stakpak` · 0.3.88<br><sub>Registry</sub> | `stakpak` `acp` | binary | — | [repo](https://github.com/stakpak/agent) |
+| VT Code | `vtcode` · 0.96.14<br><sub>Registry</sub> | `vtcode` `acp` | binary | — | [repo](https://github.com/vinhnx/VTCode) |
+| Blackbox AI | `blackbox-ai`<br><sub>厂商文档</sub> | `blackbox` `--experimental-acp` | manual | — | [docs](https://zed.dev/acp/agent/blackbox-ai) |
+| Docker Agent (cagent) | `docker-agent`<br><sub>厂商文档</sub> | `cagent` `acp` `./your-agent.yaml` | binary | — | [docs](https://docker.github.io/docker-agent/features/acp/) |
+| AgentPool | `agentpool`<br><sub>厂商文档</sub> | `uvx` `--python` `3.13` `agentpool@latest` `serve-acp` `agents.yml` | uvx | — | [repo](https://github.com/phil65/agentpool) |
 
 补充：
 
-- `Factory Droid` 的 Registry 默认 env 为 `{"DROID_DISABLE_AUTO_UPDATE":"true","FACTORY_DROID_AUTO_UPDATE_ENABLED":"false"}`，建议原样带上。
-- 未列出的 Agent 请看官方 Registry；不要猜命令。表中没有 `providerBinding` 的 Agent 只保证 ACP 启动命令，不提供第三方 Provider 映射。
+- 官方 Registry 共 46 个 Agent；另外收录 5 个厂商文档条目（TRAE CLI、OpenHands、Blackbox AI、Docker Agent、AgentPool）与 1 个社区桥接条目（ZCode）。
+- `TRAE CLI` 来自 TRAE 官方 CLI 文档：`traecli acp serve`；`ZCode` 使用社区桥接 `zcode-acp-server`（非智谱官方内置），需要本机已安装并登录 ZCode。
+- 带 `legacy` 标记的是兼容 / 旧版 ID（`opencode-v2`、`kimi`），新项目请优先选同系列的新 ID。
+- 完整字段（含 `env`、`installCommand`、`installNote`、`notes`、`icon`、`descriptionZh`）以 `acp.json` 为准；不要猜命令。
+
+### 3.1 ACP 客户端目录（19 个）
+
+| 客户端 | ID / 类型 | 启用方式 | 文档 |
+|---|---|---|---|
+| Zed | `zed`<br><sub>IDE · 内置</sub> | 内置 ACP。在 Agent Panel 中从 Registry 添加 Agent，或编辑 ~/.config/zed/settings.json（或项目 .zed/settings.json）的 agent_servers；自定义条目必须带 "type": "custom"。 | [docs](https://zed.dev/docs/ai/external-agents) |
+| JetBrains AI Assistant | `jetbrains`<br><sub>IDE · 内置</sub> | 内置 ACP。在 AI Assistant 设置中启用 ACP，或写入 ~/.jetbrains/acp.json 的 agent_servers；条目写 command / args / env，不加 type。 | [docs](https://www.jetbrains.com/help/ai-assistant/acp.html) |
+| Visual Studio Code | `vscode`<br><sub>编辑器 · 扩展</sub> | 安装 ACP Client（formulahendry/vscode-acp）或 ACP Pro 等扩展，在扩展设置中添加 Agent 启动命令；具体字段以扩展页面说明为准。 | [docs](https://github.com/formulahendry/vscode-acp) |
+| Neovim | `neovim`<br><sub>编辑器 · 插件</sub> | 选择 ACP 插件（CodeCompanion / avante.nvim / agentic.nvim / hermes.nvim），在插件配置里指定 Agent 的 command 与 args。 | [docs](https://agentclientprotocol.com/get-started/clients) |
+| Emacs | `emacs`<br><sub>编辑器 · 插件</sub> | 安装 agent-shell.el 或 emagent，在配置中指定 Agent 命令并启动会话。 | [docs](https://agentclientprotocol.com/get-started/clients) |
+| Obsidian | `obsidian`<br><sub>桌面应用 · 插件</sub> | 在 Obsidian 社区插件市场安装 Agent Client / Agent Console / Copilot for Obsidian 等插件，在插件设置里连接 ACP Agent。 | [docs](https://agentclientprotocol.com/get-started/clients) |
+| Sublime Text | `sublime`<br><sub>编辑器 · 插件</sub> | 通过 Package Control 安装 Sublime ACP 插件，在命令面板或设置中启动 ACP Agent。 | [docs](https://agentclientprotocol.com/get-started/clients) |
+| Qt Creator | `qtcreator`<br><sub>IDE · 插件</sub> | 安装 Qt Creator 的 ACP Client Plugin，在插件设置里添加 Agent 命令。 | [docs](https://agentclientprotocol.com/get-started/clients) |
+| TRAE | `trae`<br><sub>IDE · 扩展</sub> | 从 Open VSX 安装 ACP Pro 扩展，在扩展设置中添加 ACP Agent 的启动命令。 | [docs](https://open-vsx.org/extension/duclvz/acp-pro) |
+| Cursor | `cursor`<br><sub>IDE · 扩展</sub> | 从 Open VSX 安装 ACP Pro 扩展，在扩展设置中添加 Agent 命令；或直接使用 Cursor CLI（cursor-agent acp）。 | [docs](https://open-vsx.org/extension/duclvz/acp-pro) |
+| Windsurf | `windsurf`<br><sub>IDE · 扩展</sub> | 从 Open VSX 安装 ACP Pro 扩展，在扩展设置中添加 Agent 命令。 | [docs](https://open-vsx.org/extension/duclvz/acp-pro) |
+| AionUi | `aionui`<br><sub>桌面应用 · 内置</sub> | 安装 AionUi 后直接使用内置的 ACP Agent 会话；具体配置以项目 README 为准。 | [docs](https://github.com/iOfficeAI/AionUi) |
+| Anycode | `anycode`<br><sub>Web · 内置</sub> | 启动 Anycode 后在内置 Agent 会话里选择并连接 ACP Agent；以项目 README 为准。 | [docs](https://github.com/anycode-ade/anycode) |
+| DeepChat | `deepchat`<br><sub>桌面应用 · 内置</sub> | 安装 DeepChat 后在 Agent 设置里添加 ACP Agent；以项目 README 为准。 | [docs](https://github.com/ThinkInAIXYZ/deepchat) |
+| acpx | `acpx`<br><sub>终端 · CLI</sub> | 安装 @openclaw/acpx 后使用 acpx 命令连接 ACP Agent；具体用法见项目 README。 | [docs](https://github.com/openclaw/acpx) |
+| ACP UI | `acp-ui`<br><sub>桌面应用 · 内置</sub> | 安装 ACP UI 后在设置中添加 Agent 命令；具体以项目 README 为准。 | [docs](https://github.com/formulahendry/acp-ui) |
+| Codeg | `codeg`<br><sub>桌面应用 · 内置</sub> | 安装 Codeg 后添加 ACP Agent 并开启会话；具体以项目 README 为准。 | [docs](https://github.com/xintaofei/codeg) |
+| Agent Canvas | `agent-canvas`<br><sub>Web · 内置</sub> | 启动 Agent Canvas 后添加并启动 ACP Agent；具体以项目 README 为准。 | [docs](https://github.com/tianyurx/agent-canvas) |
+| Toad | `toad`<br><sub>终端 · CLI</sub> | 安装 Toad 后在终端中启动，通过 Agent 商店或配置连接 ACP Agent；具体以官网文档为准。 | [docs](https://www.batrachian.ai/) |
 
 ## 4. 把 Provider 接上（按协议，不按品牌）
 
@@ -228,8 +295,8 @@ wire_api = "responses"
 
 ## 5. Agent 执行清单
 
-1. **确认客户端**：Zed 还是 JetBrains AI Assistant？读取对应配置文件，备份副本。
-2. **确认 Agent**：从第 3 节表格选一个或多个；直接用表中的 `command` + `args`。binary 型先检查 `command -v`，不在 `PATH` 就提示安装方式。
+1. **确认客户端**：从第 3.1 节或 `acp.json` 的 `clients` 里选客户端（Zed / JetBrains / VS Code / TRAE / Cursor / Windsurf 等），读取对应配置，先备份副本。
+2. **确认 Agent**：从第 3.0 节表格或 `acp.json` 的 `agents` 里选一个或多个；直接用表中的 `command` + `args`。`binary` 型先检查 `command -v`，`npm` / `pip` / `uvx` 型按 `installCommand` 安装，不在 `PATH` 就提示安装方式。
 3. **是否需要第三方 Provider**：
    - 不需要：只写 `agent_servers` 条目即可。
    - 需要：从 `providers.json` 选 Provider + 接入点，按第 4 节匹配绑定；协议不匹配就停下说明；模型 ID 问用户。
@@ -271,5 +338,12 @@ wire_api = "responses"
 - OpenCode Providers：<https://opencode.ai/docs/providers/>
 - Qwen Code Model Providers：<https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/>
 - Gemini CLI 配置：<https://geminicli.com/docs/reference/configuration/>
+- ACP 官方 Clients 列表：<https://agentclientprotocol.com/get-started/clients>
+- Zed ACP 目录：<https://zed.dev/acp>
+- TRAE CLI ACP 文档：<https://docs.trae.cn/cli_agent-client-protocol>
+- ZCode 社区桥接：<https://github.com/william0wang/zcode-acp>
+- OpenHands：<https://github.com/All-Hands-AI/OpenHands>；CLI/IDE 文档：<https://docs.openhands.dev/openhands/usage/cli/ide/overview.md>
+- Docker Agent ACP：<https://docker.github.io/docker-agent/features/acp/>
+- AgentPool：<https://github.com/phil65/agentpool>
 
 机器可读版本：[`acp.json`](https://lawson2019.github.io/llm-provider-kit/acp.json) · 可视化页：[`/acp/`](https://lawson2019.github.io/llm-provider-kit/acp/) · 返回 [README](https://github.com/lawson2019/llm-provider-kit#readme)
