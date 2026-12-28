@@ -1,0 +1,27 @@
+name: release-0.8.0
+
+on:
+  push:
+    paths:
+      - .github/workflows/release-0.8.0.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tag and release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET: 6d4adbfcc63e9847849012b9c4bca54eed645bcb
+        run: |
+          git tag -a v0.8.0 "$TARGET" -m "v0.8.0 — ACP configs"
+          git push origin v0.8.0
+          gh release create v0.8.0 --verify-tag --target "$TARGET" --title "v0.8.0 — ACP 配置" --notes-file docs/release-0.8.0.md
