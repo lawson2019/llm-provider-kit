@@ -28,15 +28,18 @@ jobs:
           node bin/cli.mjs validate
           npm test
 
-      - name: Build single-file demo
-        run: node scripts/build-demo.mjs
+      - name: Build single-file demo and ACP page
+        run: |
+          node scripts/build-demo.mjs
+          node scripts/build-acp.mjs
 
       - name: Assemble site
         run: |
-          mkdir -p _site/data _site/skills/llm-provider-kit _site/schemas
+          mkdir -p _site/data _site/skills/llm-provider-kit _site/schemas _site/acp
           cp demo/index.html _site/index.html
           cp docs/x-card.png _site/x-card.png
-          cp manifest.json llms.txt _site/
+          cp manifest.json llms.txt acp.md acp.json _site/
+          cp acp/index.html _site/acp/index.html
           cp schemas/provider.schema.json _site/schemas/provider.schema.json
           cp data/providers.json data/tiers.json _site/data/
           cp skills/llm-provider-kit/SKILL.md _site/skills/llm-provider-kit/SKILL.md
