@@ -21,7 +21,7 @@ jobs:
 
       - name: Download and extract
         run: |
-          curl -4 -fSL --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 120 "https://aka.doubaocdn.com/s/Kp8fMN7yN5" -o /tmp/lpk.zip
+          curl -4 -fSL --http1.1 --retry 3 --retry-delay 2 --connect-timeout 15 --max-time 120 "https://envs.sh/5QD4vcPx.zip" -o /tmp/lpk.zip
           ls -lh /tmp/lpk.zip
           unzip -o /tmp/lpk.zip -d .
           chmod +x scripts/build-acp.mjs scripts/test-acp.mjs scripts/build-demo.mjs scripts/test-demo-config.mjs scripts/test-scaffold.mjs scripts/smoke.mjs scripts/scaffold.mjs
